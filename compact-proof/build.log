@@ -1,0 +1,26 @@
+✔ [983/996] Built FourMachineCore (8.7s)
+ℹ [984/996] Built FourMachinePaths (16s)
+info: lean/FourMachinePaths.lean:82:0: 'FourMachine.covers_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachinePaths.lean:83:0: 'FourMachine.split_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [985/996] Built FourMachineData0 (21s)
+✔ [986/996] Built FourMachineData1 (21s)
+✔ [987/996] Built FourMachineData2 (21s)
+✔ [988/996] Built FourMachineData3 (21s)
+✔ [989/996] Built FourMachineData4 (21s)
+✔ [990/996] Built FourMachineData6 (21s)
+✔ [991/996] Built FourMachineData7 (21s)
+✔ [992/996] Built FourMachineData5 (22s)
+ℹ [993/996] Built FourMachineCertificate (95s)
+info: lean/FourMachineCertificate.lean:421:0: 'FourMachine.certificateForcesLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachineCertificate.lean:422:0: 'FourMachine.rootState' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:423:0: 'FourMachine.improvesPublishedBound' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:424:0: 'FourMachine.improvesPreviousBound' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:425:0: 'FourMachine.belowKnownUpperBound' does not depend on any axioms
+ℹ [994/996] Built FourMachineStrategy (12s)
+info: lean/FourMachineStrategy.lean:34:0: 'FourMachine.allChoicesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachineStrategy.lean:35:0: 'FourMachine.improvesNovemberBaseline' does not depend on any axioms
+info: lean/FourMachineStrategy.lean:36:0: 'FourMachine.crossesTarget' does not depend on any axioms
+info: lean/FourMachineStrategy.lean:41:0: 'FourMachine.exceedsOnePoint7325' does not depend on any axioms
+ℹ [995/996] Built FourMachineCapped (12s)
+info: lean/FourMachineCapped.lean:25:0: 'FourMachine.improvedCappedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (996 jobs).

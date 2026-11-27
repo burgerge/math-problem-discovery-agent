@@ -1,0 +1,12 @@
+test_conditional_certificate (test_inverse.InverseTests.test_conditional_certificate) ... ok
+test_last_job_boundaries (test_inverse.InverseTests.test_last_job_boundaries) ... ok
+test_surviving_path_and_certificates (test_inverse.InverseTests.test_surviving_path_and_certificates) ... ok
+test_two_lightest (test_inverse.InverseTests.test_two_lightest) ... ok
+test_exact_comparisons (test_prefix.PrefixTests.test_exact_comparisons) ... ok
+test_rendered_table (test_prefix.PrefixTests.test_rendered_table) ... ok
+test_restart_with_unused_variables (test_prefix.PrefixTests.test_restart_with_unused_variables) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.801s
+
+OK

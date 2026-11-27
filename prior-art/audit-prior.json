@@ -1,0 +1,369 @@
+[
+  {
+    "source": "GitHub repositories",
+    "params": {
+      "q": "2611.10440"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/repositories?q=2611.10440",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub repositories",
+    "params": {
+      "q": "\"four identical machines\" makespan"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/repositories?q=%22four+identical+machines%22+makespan",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub repositories",
+    "params": {
+      "q": "27982368542479"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/repositories?q=27982368542479",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub issues/PR",
+    "params": {
+      "q": "2611.10440"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/issues?q=2611.10440",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub issues/PR",
+    "params": {
+      "q": "\"1.732534\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/issues?q=%221.732534%22",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub issues/PR",
+    "params": {
+      "q": "27982368542479"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/issues?q=27982368542479",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub issues/PR",
+    "params": {
+      "q": "repo:google-deepmind/formal-conjectures \"makespan\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+%22makespan%22",
+    "total": 1,
+    "page_count": 1,
+    "hits": [
+      {
+        "title": "Add five NP-complete scheduling and packing problems conjectured outside P",
+        "url": "https://github.com/google-deepmind/formal-conjectures/pull/5420"
+      }
+    ]
+  },
+  {
+    "source": "GitHub code",
+    "params": {
+      "q": "\"2611.10440\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/code?q=%222611.10440%22",
+    "total": 10,
+    "page_count": 10,
+    "hits": [
+      {
+        "title": ".claude/skills/latex-visual-audit/audited-papers.md",
+        "url": "https://github.com/thinhhoang95/project-libera/blob/6d2a54038191c7e3d2bfe3f9237d71f17290522c/.claude/skills/latex-visual-audit/audited-papers.md"
+      },
+      {
+        "title": "docs/audits/2026-11-11-latex-visual-paper-review-4.md",
+        "url": "https://github.com/thinhhoang95/project-libera/blob/6d2a54038191c7e3d2bfe3f9237d71f17290522c/docs/audits/2026-11-11-latex-visual-paper-review-4.md"
+      },
+      {
+        "title": "rss_data/cs.DS/2026-11-10_cs.DS.xml",
+        "url": "https://github.com/ehijano/rss_fetch/blob/ab5ddb9652733b13a6c66c90f9f2a53af218263b/rss_data/cs.DS/2026-11-10_cs.DS.xml"
+      },
+      {
+        "title": "rss_data/math.OC/2026-11-10_math.OC.xml",
+        "url": "https://github.com/ehijano/rss_fetch/blob/ab5ddb9652733b13a6c66c90f9f2a53af218263b/rss_data/math.OC/2026-11-10_math.OC.xml"
+      },
+      {
+        "title": "lean/AFTD/Kb/Tcs/OnlineFourMachineOfflinePackingsVerified.lean",
+        "url": "https://github.com/rainwangphy/aftd-platform/blob/6e063af881e0cd1b947be43688dbb789571b746a/lean/AFTD/Kb/Tcs/OnlineFourMachineOfflinePackingsVerified.lean"
+      },
+      {
+        "title": "Notebook/HUAWEI/WRT-WX/WRT-WX9/5FA9D6AC2C68/UBUNTU-18.04/4.18.0-15-GENERIC/X86_64/DF5E03CC09",
+        "url": "https://github.com/linuxhw/Dmesg/blob/3fcac0f464edd779cf25bb1664ebdb8f36592226/Notebook/HUAWEI/WRT-WX/WRT-WX9/5FA9D6AC2C68/UBUNTU-18.04/4.18.0-15-GENERIC/X86_64/DF5E03CC09"
+      },
+      {
+        "title": "cooperateStreaming/exp512/cap300_cooperate/Client_0320_rst.csv",
+        "url": "https://github.com/ephemeral2eternity/simgrid_simulations/blob/37df061741f16454700e4836c03be27812f43e3f/cooperateStreaming/exp512/cap300_cooperate/Client_0320_rst.csv"
+      },
+      {
+        "title": "results/MMGBSA_tables/virus_widom/H4_H3_dna/decomp_chunk01.dat",
+        "url": "https://github.com/WereszczynskiGroup/supplemental-data-melo-viral-2025/blob/5ff34666eee3b5cf54683b4a521511502e5fbabf/results/MMGBSA_tables/virus_widom/H4_H3_dna/decomp_chunk01.dat"
+      },
+      {
+        "title": "scripts/editor/latex-visual-audit4-tables.test.ts",
+        "url": "https://github.com/thinhhoang95/project-libera/blob/6d2a54038191c7e3d2bfe3f9237d71f17290522c/scripts/editor/latex-visual-audit4-tables.test.ts"
+      },
+      {
+        "title": "tests/fixtures/huggingface-daily-papers.json",
+        "url": "https://github.com/jrepp/paperflow/blob/00b3c6a9e147a99385f66901148a28ebfdd68dda/tests/fixtures/huggingface-daily-papers.json"
+      }
+    ]
+  },
+  {
+    "source": "GitHub code",
+    "params": {
+      "q": "\"FourMachineCapped\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/code?q=%22FourMachineCapped%22",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub code",
+    "params": {
+      "q": "\"27982368542479\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/code?q=%2227982368542479%22",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "GitHub code",
+    "params": {
+      "q": "\"1.732534754\""
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/code?q=%221.732534754%22",
+    "total": 10,
+    "page_count": 10,
+    "hits": [
+      {
+        "title": "data/train/1/880.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/880.txt"
+      },
+      {
+        "title": "data/train/1/885.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/885.txt"
+      },
+      {
+        "title": "data/train/1/883.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/883.txt"
+      },
+      {
+        "title": "data/train/1/877.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/877.txt"
+      },
+      {
+        "title": "data/train/1/876.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/876.txt"
+      },
+      {
+        "title": "data/train/1/873.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/873.txt"
+      },
+      {
+        "title": "data/train/1/866.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/866.txt"
+      },
+      {
+        "title": "data/train/1/872.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/872.txt"
+      },
+      {
+        "title": "data/train/1/869.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/869.txt"
+      },
+      {
+        "title": "data/train/1/870.txt",
+        "url": "https://github.com/Chengyuann/2024bearing-fault-classification/blob/856fadb0dec7ba10dc8df59b8bcd4cb98c9e0ec8/data/train/1/870.txt"
+      }
+    ]
+  },
+  {
+    "source": "GitHub code",
+    "params": {
+      "q": "\"makespan\" repo:derekblair/math-proofs"
+    },
+    "status": 200,
+    "url": "https://api.github.com/search/code?q=%22makespan%22+repo%3Aderekblair%2Fmath-proofs",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Palomar",
+    "params": {
+      "q": "four identical machines"
+    },
+    "status": 200,
+    "url": "https://data.palomar-registry.org/api/v1/results?q=four+identical+machines",
+    "revision": 1341,
+    "next": null,
+    "total": null,
+    "page_count": 1,
+    "hits": [
+      {
+        "title": "Graham's bounds for list scheduling and LPT on identical machines: 2 − 1/m, 4/3 − 1/(3m) and their tight instances",
+        "url": "PALOMAR-2026-10-18-000021"
+      }
+    ]
+  },
+  {
+    "source": "Palomar",
+    "params": {
+      "q": "FourMachine"
+    },
+    "status": 200,
+    "url": "https://data.palomar-registry.org/api/v1/results?q=FourMachine",
+    "revision": 1341,
+    "next": null,
+    "total": null,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Palomar",
+    "params": {
+      "q": "27982368542479"
+    },
+    "status": 200,
+    "url": "https://data.palomar-registry.org/api/v1/results?q=27982368542479",
+    "revision": 1341,
+    "next": null,
+    "total": null,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Zenodo",
+    "params": {
+      "q": "\"four identical machines\" AND \"makespan\"",
+      "size": 10
+    },
+    "status": 200,
+    "url": "https://zenodo.org/api/records?q=%22four+identical+machines%22+AND+%22makespan%22&size=10",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Zenodo",
+    "params": {
+      "q": "\"2611.10440\"",
+      "size": 10
+    },
+    "status": 200,
+    "url": "https://zenodo.org/api/records?q=%222611.10440%22&size=10",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Zenodo",
+    "params": {
+      "q": "\"27982368542479\"",
+      "size": 10
+    },
+    "status": 200,
+    "url": "https://zenodo.org/api/records?q=%2227982368542479%22&size=10",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "OpenAlex citations",
+    "params": {
+      "filter": "cites:W7225711156",
+      "per_page": 25
+    },
+    "status": 200,
+    "url": "https://api.openalex.org/works?filter=cites%3AW7225711156&per_page=25",
+    "total": 1,
+    "page_count": 1,
+    "hits": [
+      {
+        "title": "Temporal Fair Division: Simultaneous Guarantees for Goods and Chores",
+        "url": "https://doi.org/10.48550/arxiv.2611.23782"
+      }
+    ]
+  },
+  {
+    "source": "OpenAlex title",
+    "params": {
+      "filter": "title.search:four identical machines",
+      "search": "online makespan",
+      "per_page": 25
+    },
+    "status": 200,
+    "url": "https://api.openalex.org/works?filter=title.search%3Afour+identical+machines&search=online+makespan&per_page=25",
+    "total": 1,
+    "page_count": 1,
+    "hits": [
+      {
+        "title": "Lower Bounds Above $\\sqrt{3}$ for Online Makespan Minimization on Four Identical Machines",
+        "url": "https://doi.org/10.48550/arxiv.2611.10440"
+      }
+    ]
+  },
+  {
+    "source": "GitLab",
+    "params": {
+      "search": "online makespan",
+      "per_page": 30
+    },
+    "status": 200,
+    "url": "https://gitlab.com/api/v4/projects?search=online+makespan&per_page=30",
+    "total": 0,
+    "page_count": 0,
+    "hits": []
+  },
+  {
+    "source": "Semantic Scholar citations",
+    "params": {
+      "fields": "title,url",
+      "limit": 50
+    },
+    "status": 200,
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2611.10440/citations?fields=title%2Curl&limit=50",
+    "total": 2,
+    "page_count": 2,
+    "hits": [
+      {
+        "title": "Improved Lower Bounds for Online Parallel Machine Scheduling",
+        "url": "http://www.semanticscholar.org/paper/dd13237d807b706bdf45b75b83eb315df9aa41ea"
+      },
+      {
+        "title": "Temporal Fair Division: Simultaneous Guarantees for Goods and Chores",
+        "url": "http://www.semanticscholar.org/paper/d2cd32d38f046a449dffb7c4d2c96eb4c838b8fd"
+      }
+    ]
+  }
+]

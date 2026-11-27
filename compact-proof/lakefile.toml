@@ -1,0 +1,17 @@
+name = "four_machine_online_makespan"
+defaultTargets = ["FourMachineProofs"]
+moreLeanArgs = ["-j", "2"]
+
+[leanOptions]
+autoImplicit = false
+maxRecDepth = 8192
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FourMachineProofs"
+srcDir = "lean"
+roots = ["FourMachineCapped", "FourMachineCertificate", "FourMachineCore", "FourMachineData0", "FourMachineData1", "FourMachineData2", "FourMachineData3", "FourMachineData4", "FourMachineData5", "FourMachineData6", "FourMachineData7", "FourMachinePaths", "FourMachineStrategy", "RoundingMargin"]

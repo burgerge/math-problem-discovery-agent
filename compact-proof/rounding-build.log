@@ -1,0 +1,19 @@
+ℹ [486/643] Replayed FourMachineCertificate
+info: lean/FourMachineCertificate.lean:421:0: 'FourMachine.certificateForcesLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachineCertificate.lean:422:0: 'FourMachine.rootState' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:423:0: 'FourMachine.improvesPublishedBound' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:424:0: 'FourMachine.improvesPreviousBound' does not depend on any axioms
+info: lean/FourMachineCertificate.lean:425:0: 'FourMachine.belowKnownUpperBound' does not depend on any axioms
+ℹ [993/1005] Replayed FourMachinePaths
+info: lean/FourMachinePaths.lean:82:0: 'FourMachine.covers_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachinePaths.lean:83:0: 'FourMachine.split_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [994/1005] Replayed FourMachineStrategy
+info: lean/FourMachineStrategy.lean:34:0: 'FourMachine.allChoicesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/FourMachineStrategy.lean:35:0: 'FourMachine.improvesNovemberBaseline' does not depend on any axioms
+info: lean/FourMachineStrategy.lean:36:0: 'FourMachine.crossesTarget' does not depend on any axioms
+info: lean/FourMachineStrategy.lean:41:0: 'FourMachine.exceedsOnePoint7325' does not depend on any axioms
+ℹ [995/1005] Replayed FourMachineCapped
+info: lean/FourMachineCapped.lean:25:0: 'FourMachine.improvedCappedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1004/1005] Built RoundingMargin (10s)
+info: lean/RoundingMargin.lean:18:0: 'FourMachine.rounding_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1005 jobs).
