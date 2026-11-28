@@ -1,4 +1,4 @@
-# 四台同速机器的在线完工时间下界
+# A 1.732539 Lower Bound for Online Makespan Scheduling on Four Identical Machines
 
 张晨阳 · 2026 年 11 月 28 日
 
