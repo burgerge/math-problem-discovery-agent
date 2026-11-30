@@ -1,4 +1,4 @@
-# A 1.732539 Lower Bound for Online Makespan Scheduling on Four Identical Machines
+# Online Makespan Scheduling on Four Identical Machines — A 1.732539 Competitive-Ratio Lower Bound
 
 张晨阳 · 2026 年 11 月 28 日
 
