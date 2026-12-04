@@ -2,6 +2,8 @@
 
 English · [简体中文](README.zh-CN.md)
 
+张晨阳 · 28 November 2026
+
 For every deterministic online algorithm on four identical machines, there is an input of at most **37 jobs** on which the makespan ratio is at least **289614394969 / 167161814774 = 1.732539188812671…**. The bound improves Janke's $`14350/8283`$ adversary. The optimal four-machine competitive ratio remains open. [Janke's construction](https://arxiv.org/html/2611.10440v1) · [Prior work and scope](PRIOR-WORK.md)
 
 **中文概览。** 在四台相同机器上，每个确定性在线算法都存在至多 37 件作业的输入，使完工时间至少达到离线最优的 1.732539 倍。[中文介绍](README.zh-CN.md)
