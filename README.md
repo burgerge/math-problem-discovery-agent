@@ -1,4 +1,4 @@
-# Four-Machine Online Makespan Scheduling — A Certified Competitive-Ratio Lower Bound of 1.732539
+# Four-Machine Online Makespan Scheduling in Lean 4 — A Deterministic Competitive-Ratio Lower Bound of 1.732539
 
 English · [简体中文](README.zh-CN.md)
 
