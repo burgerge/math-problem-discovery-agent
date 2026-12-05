@@ -409,6 +409,14 @@ def run_portfolio(
         audits = trace["priority_review"] = []
         query_plans = trace["query_plans"] = {}
         seen = {row["id"] for row in carried}
+        if open_check and resume:
+            previous_attempts = read_json(resume).get("mathoverflow_proofs", [])
+            trace["carried_attempts"] = [
+                attempt["id"]
+                for attempt in previous_attempts
+                if attempt["status"] == "no_complete_proof"
+            ]
+            seen.update(trace["carried_attempts"])
         visits = Counter()
         for candidate in observation["candidates"]:
             if candidate["id"] in seen:
@@ -457,7 +465,22 @@ def run_portfolio(
             audits.extend(reports)
             trace["phase"] = "coverage_review"
             checkpoint(output, trace)
-            assess(cards, reports, model)
+            audit_options = {"bounded": True} if open_check else {}
+            try:
+                assess(cards, reports, model, **audit_options)
+            except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+                batch["review_error"] = (
+                    "查新审阅超时" if isinstance(error, subprocess.TimeoutExpired) else str(error)
+                )
+                for report in reports:
+                    report.setdefault(
+                        "decision",
+                        {
+                            "status": "review_unavailable",
+                            "evidence": "none",
+                            "reason": batch["review_error"],
+                        },
+                    )
             available = {
                 report["id"]
                 for report in reports

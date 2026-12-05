@@ -1,0 +1,8 @@
+ProblemProof.lean:80:21: error: This simp argument is unused:
+  Ne.symm hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OpenProblem.result' depends on axioms: [propext, Classical.choice, Quot.sound]

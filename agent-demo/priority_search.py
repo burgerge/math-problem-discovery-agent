@@ -388,7 +388,7 @@ def hard_gate(review):
     return None
 
 
-def assess(cards, reports, model):
+def assess(cards, reports, model, *, bounded=False):
     properties = {}
     inputs = []
     by_id = {card["id"]: card for card in cards}
@@ -434,8 +434,15 @@ def assess(cards, reports, model):
         )
     if not inputs:
         return reports
+    limits = {"reasoning_effort": "low", "timeout": 95} if bounded else {}
+    context = (
+        "只审阅已提供的检索证据，不调用工具。证据不足时标 uncertain。每题理由最多四句。\n"
+        if bounded
+        else ""
+    )
     answer = call_codex(
-        "逐题对照数学命题的量词、假设与结论。区分 solved_exact（同题已有可定位的证明或反例）、"
+        context
+        + "逐题对照数学命题的量词、假设与结论。区分 solved_exact（同题已有可定位的证明或反例）、"
         "covered_exact（发现明确的同题研究或待审结果）、partial（只覆盖子情形或有明确的相关结论）、"
         "no_exact_match（在本轮查询结果中无同题证据）、uncertain（仅凭材料不能判定）。"
         "对 MathOverflow，若没有明确待解的数学命题，给 not_actionable_original。"
@@ -452,6 +459,7 @@ def assess(cards, reports, model):
         + json.dumps(inputs, ensure_ascii=False),
         properties,
         model,
+        **limits,
     )
     for index, report in enumerate(reports, 1):
         if "decision" in report:

@@ -1,0 +1,96 @@
+{
+  "status": "kernel_verified_general",
+  "rounds": [
+    {
+      "number": 1,
+      "candidate": {
+        "proposition": "∀ (A : PowerSeries ℚ) (T : ℕ → ℕ → ℤ), PowerSeries.constantCoeff A = 0 → PowerSeries.subst A (PowerSeries.exp ℚ) = 2 * A - PowerSeries.X + 1 → (∀ n : ℕ, 1 ≤ n → T n 1 = 1) → (∀ n : ℕ, 2 ≤ n → T n n = T n (n - 1)) → (∀ n k : ℕ, 2 ≤ k → k < n → T n k = T (n - 1) k + (↑(n - k + 1) : ℤ) * T n (k - 1) + (↑(n - k) : ℤ) * T (n - 1) (k - 1)) → ∀ n : ℕ, 1 ≤ n → (n.factorial : ℚ) * PowerSeries.coeff n A = (T n n : ℚ)",
+        "polarity": "prove",
+        "imports": "Mathlib.RingTheory.PowerSeries.Exp Mathlib.Tactic.LinearCombination Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Lean.Elab.Tactic.Omega",
+        "proof": "  intro A T hA he hfirst hdiag hrec\n  classical\n  let X : PowerSeries ℚ := PowerSeries.X\n  let D := PowerSeries.derivative ℚ\n  let B : PowerSeries ℚ := 2 * A - X\n  have hB : PowerSeries.constantCoeff B = 0 := by simp [B, X, hA]\n  have sa : PowerSeries.HasSubst A := PowerSeries.HasSubst.of_constantCoeff_zero hA\n  have sb : PowerSeries.HasSubst B := PowerSeries.HasSubst.of_constantCoeff_zero hB\n  have he' : PowerSeries.subst A (PowerSeries.exp ℚ) = B + 1 := he\n  have hdB : D B = 2 * D A - 1 := by simp [B, X, D, two_mul]\n  have hex : D B = (1 + B) * D A := by\n    have h := congrArg D he'\n    dsimp only [D] at h ⊢\n    rw [PowerSeries.derivative_subst sa, PowerSeries.derivative_exp, he'] at h\n    simpa [add_comm] using h.symm\n  have hu : (1 - B) * D A = 1 := by linear_combination hex - hdB\n  let F (i : ℕ) : PowerSeries ℚ := PowerSeries.mk (fun d => (T (i + 1 + d) (i + 1) : ℚ))\n  have cf (i d : ℕ) : PowerSeries.coeff d (F i) = (T (i + 1 + d) (i + 1) : ℚ) := by simp [F]\n  have base : (1 - X) * F 0 = 1 := by\n    apply PowerSeries.ext\n    intro d\n    cases d with\n    | zero => simp [sub_mul, X, cf, hfirst]\n    | succ d => simp [sub_mul, X, PowerSeries.coeff_succ_X_mul, cf, hfirst _ (by omega : 1 ≤ 0 + 1 + (d + 1)), hfirst _ (by omega : 1 ≤ 0 + 1 + d)]\n  have step (i : ℕ) : (1 - X) * F (i+1) = (1 + X) * D (F i) := by\n    apply PowerSeries.ext\n    intro d\n    cases d with\n    | zero =>\n      simp only [sub_mul, add_mul, one_mul, map_sub, map_add, X, PowerSeries.coeff_zero_X_mul, sub_zero, add_zero, D, PowerSeries.coeff_derivative, Nat.cast_zero, zero_add, mul_one, cf, Nat.add_zero]\n      rw [hdiag (i+1+1) (by omega)]\n      simp\n    | succ d =>\n      simp only [sub_mul, add_mul, one_mul, map_sub, map_add, X, PowerSeries.coeff_succ_X_mul, D, PowerSeries.coeff_derivative, cf, Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]\n      have h := hrec (i+1+1+(d+1)) (i+1+1) (by omega) (by omega)\n      rw [show i+1+1+(d+1)-1 = i+1+1+d by omega, show i+1+1+(d+1)-(i+1+1) = d+1 by omega, show i+1+1-1 = i+1 by omega] at h\n      have q := congrArg (fun z : ℤ => (z : ℚ)) h\n      push_cast at q\n      simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] at q ⊢\n      linear_combination q\n  let S : PowerSeries ℚ →ₐ[ℚ] PowerSeries ℚ := PowerSeries.substAlgHom sb\n  have sx : S X = B := PowerSeries.substAlgHom_X sb\n  have cs (f : PowerSeries ℚ) : PowerSeries.constantCoeff (S f) = PowerSeries.coeff 0 f := by\n    change PowerSeries.constantCoeff (PowerSeries.subst B f) = _\n    rw [PowerSeries.constantCoeff_subst sb]\n    have hb' : MvPowerSeries.constantCoeff B = 0 := hB\n    simp [map_pow, hb', zero_pow_eq, apply_ite]\n  have H (i : ℕ) : S (F i) = D^[i+1] A := by\n    induction i with\n    | zero =>\n      have h := congrArg S base\n      simp only [map_mul, map_sub, map_one, sx] at h\n      change S (F 0) = D A\n      calc\n        S (F 0) = ((1-B)*D A)*S (F 0) := by rw [hu, one_mul]\n        _ = ((1-B)*S (F 0))*D A := by ring\n        _ = D A := by rw [h, one_mul]\n    | succ i ih =>\n      have h := congrArg S (step i)\n      simp only [map_mul, map_sub, map_add, map_one, sx] at h\n      rw [Function.iterate_succ_apply', ← ih]\n      change S (F (i+1)) = PowerSeries.derivative ℚ (PowerSeries.subst B (F i))\n      rw [PowerSeries.derivative_subst sb]\n      change S (F (i+1)) = S (D (F i)) * D B\n      calc\n        S (F (i+1)) = ((1-B)*D A)*S (F (i+1)) := by rw [hu, one_mul]\n        _ = ((1-B)*S (F (i+1)))*D A := by ring\n        _ = S (D (F i)) * D B := by rw [h, hex]; ring\n  intro n hn\n  obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)\n  have h := congrArg (PowerSeries.constantCoeff (R := ℚ)) (H i)\n  rw [cs, cf] at h\n  simpa [D, PowerSeries.constantCoeff_iterate_derivative] using h.symm",
+        "argument": "在 ℚ 的形式幂级数环中，对 k≥1 定义 Fₖ(z)=∑_{d≥0}T(k+d,k)zᵈ。首列恒为 1，故 (1−z)F₁=1。对每个 k≥1，有 (1−z)Fₖ₊₁=(1+z)F′ₖ。常数项等式正是 T(k+1,k+1)=T(k+1,k)。对 d≥1，令 n=k+1+d，等式两侧的 zᵈ 系数分别为 T(n,k+1)−T(n−1,k+1) 和 (d+1)T(n,k)+dT(n−1,k)，由三角形内部递推相等。\n\n令 B=2A−x。因 A(0)=0，B(0)=0，可以将 B 代入上述级数。由 1+B=exp(A) 得 B′=(1+B)A′，又由 B=2A−x 得 B′=2A′−1，故 (1−B)A′=1。将 B 代入首列恒等式，再乘 A′，得到 F₁(B)=A′。同样，将 B 代入列递推并乘 A′，得到 Fₖ₊₁(B)=F′ₖ(B)(1+B)A′=F′ₖ(B)B′=(Fₖ(B))′。因此对所有 n≥1 都有 Fₙ(B)=A⁽ⁿ⁾。取常数项，左边为 Fₙ(0)=T(n,n)，右边为 n![xⁿ]A=a(n)。\n\nLean 脚本中的 F i 对应第 i+1 列。脚本尚未经 Lean 4.33.1 编译核验。"
+      },
+      "statement_review": {
+        "verdict": "exact",
+        "analysis": "Lean 对所有满足定义的 A ∈ ℚ[[X]] 和整数值函数 T 断言对角线等式。`PowerSeries.subst A (PowerSeries.exp ℚ)` 把 A 代入指数级数，得到 exp(A)，与原式 exp(A) = 2A − X + 1 一致。常数项 A(0) = 0 对应原帖程序中常数项为零的复合逆级数。由于 A 是指数生成函数，结论左侧的 n!·[Xⁿ]A 正是 a(n)。三角形边界也与程序一致：n ≥ 1 时 T(n,1) = 1，故 T(1,1) = 1；n ≥ 2 时 T(n,n) = T(n,n−1)。内部范围 2 ≤ k < n 的三项依次为 T(n−1,k)、(n−k+1)T(n,k−1) 和 (n−k)T(n−1,k−1)，下标和乘法系数均一致。该范围内自然数减法不会截断，T 在三角形外的取值也不参与计算。最终结论覆盖每个 n ≥ 1 的 a(n) = T(n,n)，证明方向与原猜想一致。"
+      },
+      "lean": {
+        "theorem": "OpenProblem.result",
+        "template": "ProblemProof.lean",
+        "locked_sha256": "217d4d25a8b369649886aa921d104b24b69c20a32a994955101df887229b7e07",
+        "rounds": [
+          {
+            "number": 0,
+            "accepted": false,
+            "source": "round-00/ProblemProof.lean",
+            "log": "round-00/lean.log"
+          },
+          {
+            "number": 1,
+            "accepted": false,
+            "source": "round-01/ProblemProof.lean",
+            "log": "round-01/lean.log"
+          },
+          {
+            "number": 2,
+            "accepted": false,
+            "source": "round-02/ProblemProof.lean",
+            "log": "round-02/lean.log"
+          },
+          {
+            "number": 3,
+            "accepted": false,
+            "source": "round-03/ProblemProof.lean",
+            "log": "round-03/lean.log"
+          },
+          {
+            "number": 4,
+            "accepted": false,
+            "source": "round-04/ProblemProof.lean",
+            "log": "round-04/lean.log"
+          },
+          {
+            "number": 5,
+            "accepted": false,
+            "source": "round-05/ProblemProof.lean",
+            "log": "round-05/lean.log"
+          },
+          {
+            "number": 6,
+            "accepted": true,
+            "source": "round-06/ProblemProof.lean",
+            "log": "round-06/lean.log"
+          }
+        ],
+        "status": "kernel_verified",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "interfaces": "mathlib-interfaces.txt",
+  "natural_argument_seeded": true,
+  "resume_from": "autonomous-lean-20261205-formal-resume",
+  "dependency_change_only": true,
+  "theorem": "OpenProblem.result",
+  "polarity": "prove",
+  "proof_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "signature_axioms": {
+    "OpenProblem.full_statement_checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "5fd7df63a454dfbd6b59ca3421cd4ad558e743b2e9e7b90d525b7589745646da",
+  "proof_file": "ProblemProof.lean",
+  "recorded_local_source_sha256": "cf0747f332b0a74d9693b95e268c9949a2d3d73dd61b3aa780f8d2354c7b63be"
+}

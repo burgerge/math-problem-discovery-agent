@@ -2,6 +2,7 @@
 
 | 案例 | 结论 | 核验记录 |
 | --- | --- | --- |
+| MathOverflow 509200 | Agent 自主选题并证明指定三角递推的每个对角项都等于 OEIS A000311 对应项。 | [完整证明、Lean 重放与查新](autonomous-run-20261205/mo-509200/README.md) |
 | MathOverflow 488560 | 对任意整数系数函数，两条递推定义同一张三角表。Codex 在早期批量运行结束后补选原题。 | [一般证明、Lean 独立重检与复跑命令](mo-488560/README.md) |
 | 四机在线调度 | 有限整数证书覆盖每一种在线机器选择，并与离线最优排程比较。 | [证书、一般定理与独立机器重放](../README.zh-CN.md#独立复算) |
 | WOWII 343 | 对含度为二顶点的树，证明总支配数的原题上界。保留本地复验过程，并标注同题的在先公开 Lean 证明。 | [一般证明](wowii-343-proof.md) · [Lean 检查记录](proof-general-example.json) · [在先证明](https://github.com/levzzz5154/open-problems-lean/blob/5fac952e5ea3aebe76ece3fc5f32999e99a34d87/Graffiti343.lean#L103-L105) |

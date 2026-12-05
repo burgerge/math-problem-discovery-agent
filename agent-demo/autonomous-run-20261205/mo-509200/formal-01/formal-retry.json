@@ -1,0 +1,55 @@
+{
+  "theorem": "OpenProblem.result",
+  "template": "ProblemProof.lean",
+  "locked_sha256": "217d4d25a8b369649886aa921d104b24b69c20a32a994955101df887229b7e07",
+  "rounds": [
+    {
+      "number": 0,
+      "accepted": false,
+      "source": "round-00/ProblemProof.lean",
+      "log": "round-00/lean.log"
+    },
+    {
+      "number": 1,
+      "accepted": false,
+      "source": "round-01/ProblemProof.lean",
+      "log": "round-01/lean.log"
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "source": "round-02/ProblemProof.lean",
+      "log": "round-02/lean.log"
+    },
+    {
+      "number": 3,
+      "accepted": false,
+      "source": "round-03/ProblemProof.lean",
+      "log": "round-03/lean.log"
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "source": "round-04/ProblemProof.lean",
+      "log": "round-04/lean.log"
+    },
+    {
+      "number": 5,
+      "accepted": false,
+      "source": "round-05/ProblemProof.lean",
+      "log": "round-05/lean.log"
+    },
+    {
+      "number": 6,
+      "accepted": true,
+      "source": "round-06/ProblemProof.lean",
+      "log": "round-06/lean.log"
+    }
+  ],
+  "status": "kernel_verified",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

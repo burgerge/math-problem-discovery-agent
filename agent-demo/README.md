@@ -39,7 +39,7 @@ Lean 模式增加二项式、组合恒等式、数列、模运算、多项式、
 
 ### 跨平台实测
 
-[2026 年 12 月 5 日自主选题与 Lean 运行档案](autonomous-run-20261205/README.md)记录领域分层、查新判断、模型实际选题以及每道数学尝试的完成状态。
+2026 年 12 月 5 日的自主选题运行涉及 102 道公开原题。Agent 在组合数学长尾批次选中 MathOverflow 509200，给出一般证明并通过 Lean 独立重放。[运行档案](autonomous-run-20261205/README.md) · [完整证明与复跑](autonomous-run-20261205/mo-509200/README.md)
 
 MathOverflow 的首次联网试跑读取 24 个目录页，分两批查了 8 道。Agent 选中了转载在 MathOverflow 的 Ordowski 猜想，给出发散反证并通过两次模型审阅。该题已有按 OEIS 编号登记的反证，本次属于复验。针对这次查新漏项，加上了显式 OEIS 编号跨库复查和对审阅新增链接的复查门槛。此次试跑还核对到 MathOverflow 518368 已有完整分类。 [自动试跑记录](mathoverflow-example.json) · [Ordowski 猜想的在先反证](https://lefttosolve.com/p/oeis-a007097)
 
@@ -85,7 +85,13 @@ Windows 上将 `/path/to/lean` 换成 `lean.exe` 的实际路径。证明复跑�
 
 第一条命令盲跑自然语言证明，再启用一般定理的 Lean 反馈循环。第二条独立复验已归档的 Lean 源码，无需模型。第三条只测试 Lean 反馈循环。在线 `--discover --lean ... --lean-project ...` 另支持 MathOverflow 原题的一般证明或反例。用
 `python agent-demo/open_lean.py <档案目录> --lean /path/to/lean --lean-project /path/to/formal-conjectures`
-可离线重放含 `ProblemProof.lean` 和 `open-lean.json` 的成功运行。若需要独立复跑早期有限证书，可执行 `python agent-demo/lean_check.py agent-demo/runs/batch-20261205-343 --lean /path/to/lean`。
+可离线重放含 `ProblemProof.lean` 和 `open-lean.json` 的成功运行。已取到完整数学推导但尚无 Lean 证明时，可从原联网记录继续。新的 Codex 会话先判断推导是否覆盖原题，再形式化并接收真实编译反馈。
+
+```sh
+python agent-demo/open_lean.py --from-run agent-demo/runs/autonomous-lean/run.json --out agent-demo/runs/formal-resumed --lean /path/to/lean --lean-project /path/to/formal-conjectures --model gpt-6.2-astra
+```
+
+若需要独立复跑早期有限证书，可执行 `python agent-demo/lean_check.py agent-demo/runs/batch-20261205-343 --lean /path/to/lean`。
 
 - `proof-loop.json` 保存每轮草稿、缺口、修订和终审。两次独立模型审阅通过时标记为 `model_review_passed`。
 - `lean-general/` 形式化整个一般命题。最深点贪心证明全支配集与开邻域打包的基数关系。沿度二顶点的唯一子邻点，证明同分量通向同一终点，并将例外叶子注入度二诱导子图的连通分量。无分支时由握手定理直接约束例外叶子数。

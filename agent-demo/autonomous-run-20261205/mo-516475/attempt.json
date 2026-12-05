@@ -1,0 +1,31 @@
+{
+  "status": "no_complete_proof",
+  "rounds": [
+    {
+      "number": 1,
+      "candidate": {
+        "proposition": "(∀ (lam S P P0 c : ℝ), 0 < lam → 0 ≤ S → 0 < P → 0 < P0 → 0 ≤ c →\n  let G := c * P / (P + P0)\n  let V := (S + G ^ 2 / (2 * P)) / (lam + G)\n  0 < lam + G ∧ 0 ≤ V ∧\n    ∀ v : ℝ, (-2 * (lam + G) * v + 2 * S + G ^ 2 / P = 0 ↔ v = V)) ∧\n(∀ P : ℝ, 0 < P →\n  let G := P / (P + 1)\n  let V := ((1 : ℝ) / 100 + G ^ 2 / (2 * P)) / (1 + G)\n  ((1 : ℝ) / 20 < V ↔ (1 : ℝ) / 9 < P ∧ P < 4))",
+        "polarity": "prove",
+        "imports": "Mathlib",
+        "proof": "  constructor\n  · intro lam S P P0 c hlam hS hP hP0 hc\n    dsimp only\n    set G : ℝ := c * P / (P + P0) with hGdef\n    have hG : 0 ≤ G := by\n      rw [hGdef]\n      exact div_nonneg (mul_nonneg hc hP.le) (add_pos hP hP0).le\n    have ha : 0 < lam + G := add_pos_of_pos_of_nonneg hlam hG\n    refine ⟨ha, div_nonneg (add_nonneg hS (by positivity)) ha.le, ?_⟩\n    intro v\n    rw [eq_div_iff ha.ne']\n    have hnoise : (G ^ 2 / (2 * P)) * 2 = G ^ 2 / P := by\n      field_simp [hP.ne'] <;> ring\n    constructor <;> intro hv <;> linarith only [hv, hnoise]\n  · intro P hP\n    dsimp only\n    have hP1 : 0 < P + 1 := by positivity\n    have hD : 0 < (P + 1) * (2 * P + 1) := by positivity\n    have ha : (1 + P / (P + 1)) ≠ 0 := by positivity\n    have hV : ((1 : ℝ) / 100 + (P / (P + 1)) ^ 2 / (2 * P)) /\n        (1 + P / (P + 1)) = ((P + 1) ^ 2 / 100 + P / 2) /\n        ((P + 1) * (2 * P + 1)) := by\n      apply (div_eq_div_iff ha hD.ne').2\n      field_simp [hP.ne', hP1.ne'] <;> ring\n    rw [hV, lt_div_iff₀ hD]\n    have heq : ((P + 1) ^ 2 / 100 + P / 2) -\n        (1 / 20 : ℝ) * ((P + 1) * (2 * P + 1)) =\n        (P - 1 / 9) * (4 - P) * (9 / 100) := by ring\n    have hsign : ((1 / 20 : ℝ) * ((P + 1) * (2 * P + 1)) <\n        (P + 1) ^ 2 / 100 + P / 2) ↔ 0 < (P - 1 / 9) * (4 - P) := by\n      constructor <;> intro h <;> linarith only [h, heq]\n    rw [hsign, mul_pos_iff]\n    constructor\n    · rintro (⟨hl, hr⟩ | ⟨hl, hr⟩)\n      · exact ⟨by linarith, by linarith⟩\n      · exfalso\n        linarith only [hl, hr]\n    · rintro ⟨hl, hr⟩\n      exact Or.inl ⟨by linarith, by linarith⟩",
+        "argument": "可以。采用该增益归一化对应的观测模型 dY = x dt + Π⁻¹ᐟ² dB，其中观测噪声 B 与信号噪声 W 独立。固定 Π > 0 后，令估计器满足 d x̂ = −λx̂ dt + G(dY − x̂ dt)。则误差 e = x − x̂ 满足 de = −(λ + G)e dt + √(2Σ) dW − GΠ⁻¹ᐟ² dB。独立性使两路噪声的方差率相加，因而误差本身是回复率为 λ + G、扩散方差率为 2Σ + G²/Π 的 OU 过程。对 e² 应用伊藤公式得 m′ = −2(λ + G)m + 2Σ + G²/Π，其中 m = E[e²]。当 λ + G > 0 时，均值趋于零，二阶矩从任意有限初始二阶矩指数收敛到唯一平衡值 (Σ + G²/(2Π))/(λ + G)。这就是实际运行该固定增益估计器的稳态误差方差。Lean 的第一部分从这条稳态矩方程开始，证明稳定性条件、方差非负和唯一平衡值。观测模型与伊藤公式的推导由上述数学论证给出。\n\n代入示例参数，方差与阈值之差为 9(Π − 1/9)(4 − Π) / [100(Π + 1)(2Π + 1)]。分母在 Π > 0 时严格为正，所以超限恰发生于 (1/9, 4)，两个端点都达到阈值。Π = 0 不在含 1/Π 的公式定义域内，右极限为 0.01，与无观测时的方差一致。以上 Lean 脚本未在 Lean 4.33.1 环境中实际编译验证。"
+      },
+      "statement_review": {
+        "verdict": "mismatch",
+        "analysis": "Lean 第一段对应原帖的增益和方差公式。实数 lam、S、P、P0、c 分别对应 λ、Σ、Π、Π₀、c，并限定 λ、Π、Π₀ 严格为正，Σ、c 非负。G 先计算 cΠ 再除以 Π+Π₀，V 先计算 Σ+G²/(2Π) 再除以 λ+G，运算顺序一致。λ+G>0 与 V≥0 也成立。对任意实数 v，双向等价准确表达了给定代数平衡方程的唯一解为 V。但 Lean 直接写入了该平衡方程，省略了原帖的 OU 信号、观测模型、使用固定 G 的滤波器以及误差动力学。因此它没有证明该方程确实描述实际估计误差的二阶矩，也没有证明实际误差方差收敛到 V。原帖未明确写出观测方程及其噪声与信号噪声的关系。G* 只是原帖用来说明替换对象的参照，原帖并未要求 G=G*。\n第二段准确对应数值例子的窗口。λ=c=Π₀=1、Σ=1/100 时，F=Σ/λ=1/100。对 Π>0，V>1/20 等价于 (9Π−1)(Π−4)<0，因而窗口内严格超标，窗口外及两个端点均不超标，两个端点恰好达到阈值。Π=0 不在量词范围内，原帖的无观测基线是单独给出的。这一双向等价覆盖了窗口内外两个方向，但只针对所定义的 V，遗漏了原帖的核心问题，即何时可以把 V 解释为替换增益后的实际稳态误差方差，以及在什么条件下这种解释会失效。"
+      }
+    },
+    {
+      "number": 2,
+      "candidate": {
+        "proposition": "unavailable",
+        "polarity": "blocked",
+        "imports": "unavailable",
+        "proof": "unavailable",
+        "argument": "在与原帖所给 Kalman–Bucy 增益相符的标准独立噪声模型下，替换成立，且严格超标区间恰为 (1/9, 4)。原帖未显式给出观测方程，以下采用 dY = x dt + Π⁻¹ᐟ² dB，其中 W、B 是相对于共同滤过的独立布朗运动，初始误差平方可积。[MathOverflow 原题](https://mathoverflow.net/questions/516475)\n\n对每个固定 Π > 0，实际运行 d x̂ = −λx̂ dt + G(dY − x̂ dt)，其中 G = cΠ/(Π+Π₀)。令 e = x − x̂、a = λ+G。由信号方程减去滤波方程，得到 de = −ae dt + √(2Σ)dW − GΠ⁻¹ᐟ²dB。积分因子给出 eₜ = exp(−at)e₀ 加上从 0 到 t、核为 exp(−a(t−s)) 的两个布朗随机积分。两个积分均值为零，与初始误差不相关，彼此协方差为零。由 Itô 等距，若 a > 0，则 Var(eₜ) = exp(−2at)Var(e₀) + (2Σ+G²/Π)(1−exp(−2at))/(2a)。因此实际误差方差收敛到 σ² = (Σ+G²/(2Π))/(λ+G)。典型参数范围 λ>0、Σ≥0、c≥0、Π₀>0 保证 a>0。若允许 a≤0 且误差噪声强度为正，方差无界增长。若布朗噪声的瞬时相关系数为 ρ，误差噪声强度还须加上交叉项 −2ρG√(2Σ/Π)，因此原公式在该项非零时失效。\n\n代入 λ=c=Π₀=1 和 Σ=1/100，对每个 Π>0 有 σ²−1/20 = −(9Π−1)(Π−4)/[100(1+Π)(1+2Π)]。分母为正，所以严格超标当且仅当 1/9<Π<4。两个端点恰好达到阈值，其余正精度严格低于阈值。Π=0 按无观测情形单独处理，基线是 F=Σ/λ=1/100。\n\nLean 4.33.1 的准确缺口是形式化上述随机积分表示，并用 Itô 等距及交叉协方差为零推出实际误差方差及其极限。这个环节尚无完整的 Lean 证明，也未进行编译验证。"
+      },
+      "rejection": "在与原帖所给 Kalman–Bucy 增益相符的标准独立噪声模型下，替换成立，且严格超标区间恰为 (1/9, 4)。原帖未显式给出观测方程，以下采用 dY = x dt + Π⁻¹ᐟ² dB，其中 W、B 是相对于共同滤过的独立布朗运动，初始误差平方可积。[MathOverflow 原题](https://mathoverflow.net/questions/516475)\n\n对每个固定 Π > 0，实际运行 d x̂ = −λx̂ dt + G(dY − x̂ dt)，其中 G = cΠ/(Π+Π₀)。令 e = x − x̂、a = λ+G。由信号方程减去滤波方程，得到 de = −ae dt + √(2Σ)dW − GΠ⁻¹ᐟ²dB。积分因子给出 eₜ = exp(−at)e₀ 加上从 0 到 t、核为 exp(−a(t−s)) 的两个布朗随机积分。两个积分均值为零，与初始误差不相关，彼此协方差为零。由 Itô 等距，若 a > 0，则 Var(eₜ) = exp(−2at)Var(e₀) + (2Σ+G²/Π)(1−exp(−2at))/(2a)。因此实际误差方差收敛到 σ² = (Σ+G²/(2Π))/(λ+G)。典型参数范围 λ>0、Σ≥0、c≥0、Π₀>0 保证 a>0。若允许 a≤0 且误差噪声强度为正，方差无界增长。若布朗噪声的瞬时相关系数为 ρ，误差噪声强度还须加上交叉项 −2ρG√(2Σ/Π)，因此原公式在该项非零时失效。\n\n代入 λ=c=Π₀=1 和 Σ=1/100，对每个 Π>0 有 σ²−1/20 = −(9Π−1)(Π−4)/[100(1+Π)(1+2Π)]。分母为正，所以严格超标当且仅当 1/9<Π<4。两个端点恰好达到阈值，其余正精度严格低于阈值。Π=0 按无观测情形单独处理，基线是 F=Σ/λ=1/100。\n\nLean 4.33.1 的准确缺口是形式化上述随机积分表示，并用 Itô 等距及交叉协方差为零推出实际误差方差及其极限。这个环节尚无完整的 Lean 证明，也未进行编译验证。"
+    }
+  ],
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

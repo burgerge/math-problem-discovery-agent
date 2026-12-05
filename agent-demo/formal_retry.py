@@ -56,6 +56,10 @@ def compile_lean(lean, source, env):
 
 def repair(template, output, lean, libraries, target, model, rounds):
     original = template.read_text(encoding="utf-8")
+    declarations = template.with_name("mathlib-interfaces.txt")
+    interface_notes = (
+        declarations.read_text(encoding="utf-8")[:12000] if declarations.is_file() else ""
+    )
     if original.count(BEGIN) != 1 or original.count(END) != 1:
         raise ValueError("待修订文件必须有一对证明体边界")
     head, rest = original.split(BEGIN + "\n", 1)
@@ -78,6 +82,7 @@ def repair(template, output, lean, libraries, target, model, rounds):
         source.write_text(
             head + body.rstrip("\n") + "\n" + tail.lstrip("\n") + f"\n#print axioms {target}\n",
             encoding="utf-8",
+            newline="\n",
         )
         ok, diagnostics = compile_lean(lean, source, env)
         if ok:
@@ -109,6 +114,7 @@ def repair(template, output, lean, libraries, target, model, rounds):
             f"\n目标 {target}。文件中允许修改的正文如下：\n{body}"
             f"\n锁定的上下文：\n{head}\n...（只替换以上指定正文）...\n{tail}"
             f"\nLean 诊断：\n{diagnostics[-12000:]}"
+            f"\n本机 Mathlib 接口：\n{interface_notes}"
         )
         answer = call_codex(prompt, {"proof": {"type": "string"}}, model)
         try:

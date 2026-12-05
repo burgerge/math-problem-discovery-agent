@@ -1,0 +1,29 @@
+ProblemProof.lean:64:91: error: unsolved goals
+A : PowerSeries ℚ
+T : ℕ → ℕ → ℤ
+hA : PowerSeries.constantCoeff A = 0
+he : PowerSeries.subst A (PowerSeries.exp ℚ) = 2 * A - PowerSeries.X + 1
+hfirst : ∀ (n : ℕ), 1 ≤ n → T n 1 = 1
+hdiag : ∀ (n : ℕ), 2 ≤ n → T n n = T n (n - 1)
+hrec : ∀ (n k : ℕ), 2 ≤ k → k < n → T n k = T (n - 1) k + ↑(n - k + 1) * T n (k - 1) + ↑(n - k) * T (n - 1) (k - 1)
+X : PowerSeries ℚ := PowerSeries.X
+D : Derivation ℚ (PowerSeries ℚ) (PowerSeries ℚ) := PowerSeries.derivative ℚ
+B : PowerSeries ℚ := 2 * A - X
+hB : PowerSeries.constantCoeff B = 0
+sa : PowerSeries.HasSubst A
+sb : PowerSeries.HasSubst B
+he' : PowerSeries.subst A (PowerSeries.exp ℚ) = B + 1
+hdB : D B = 2 * D A - 1
+hex : D B = (1 + B) * D A
+hu : (1 - B) * D A = 1
+F : ℕ → PowerSeries ℚ := fun i => PowerSeries.mk fun d => ↑(T (i + 1 + d) (i + 1))
+cf : ∀ (i d : ℕ), (PowerSeries.coeff d) (F i) = ↑(T (i + 1 + d) (i + 1))
+base : (1 - X) * F 0 = 1
+step : ∀ (i : ℕ), (1 - X) * F (i + 1) = (1 + X) * D (F i)
+S : PowerSeries ℚ →ₐ[ℚ] PowerSeries ℚ := PowerSeries.substAlgHom sb
+sx : S X = B
+sapply : ∀ (f : PowerSeries ℚ), S f = PowerSeries.subst B f
+f : PowerSeries ℚ
+hb' : MvPowerSeries.constantCoeff B = 0
+⊢ (∑ᶠ (d : ℕ), if d = 0 then (PowerSeries.coeff d) f else 0) = PowerSeries.constantCoeff f
+'OpenProblem.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+ProblemProof.lean:75:4: error: 'change' tactic failed, pattern
+  ∑ᶠ (d : ℕ), g d = (PowerSeries.coeff 0) f
+is not definitionally equal to target
+  (∑ᶠ (d : ℕ), if d = 0 then (PowerSeries.coeff 0) f else 0) = PowerSeries.constantCoeff f
+'OpenProblem.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

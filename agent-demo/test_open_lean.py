@@ -18,7 +18,7 @@ from mathoverflow_catalog import (
     public_mathoverflow_discussion,
     same_title_math,
 )
-from open_lean import render, verify_open
+from open_lean import formalize_from_run, library_notes, render, source_digest, verify_open
 from portfolio_run import run_portfolio, try_mathoverflow
 from priority_search import source_queries
 from test_mathoverflow import question, write_snapshot
@@ -219,6 +219,79 @@ class OpenLeanTests(unittest.TestCase):
         self.assertEqual(trace["catalogue_from"], str(archive))
         self.assertEqual(trace["observation"]["candidates"][0]["id"], "mo:12")
 
+    def test_timed_out_priority_review_keeps_the_candidate_unverified(self):
+        card = {**ORIGINAL, "catalogue_decision": "candidate"}
+        with (
+            TemporaryDirectory() as tmp,
+            patch("portfolio_run.collect_portfolio", return_value={"candidates": [card]}),
+            patch("portfolio_run.scout", return_value={"ranked": [card["id"]]}),
+            patch("portfolio_run.plan_queries", return_value={}),
+            patch("portfolio_run.retrieve", return_value=[{"id": card["id"], "lookups": []}]),
+            patch("portfolio_run.assess", side_effect=subprocess.TimeoutExpired("codex", 2)),
+            patch("portfolio_run.next_pages", return_value=False),
+            patch("portfolio_run.try_mathoverflow") as proof,
+        ):
+            output = Path(tmp)
+            self.assertEqual(run_portfolio(output, "test", open_check=proof), 2)
+            trace = read_json(output / "run.json")
+        proof.assert_not_called()
+        self.assertEqual(trace["phase"], "complete")
+        verdict = trace["priority_review"][0]["decision"]["status"]
+        self.assertEqual(verdict, "review_unavailable")
+
+    def test_lean_source_digest_survives_git_newline_normalization(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "Proof.lean"
+            source.write_bytes(b"first\r\nsecond\r\n")
+            original = source_digest(source)
+            source.write_bytes(b"first\nsecond\n")
+            self.assertEqual(source_digest(source), original)
+
+    def test_mathlib_notes_keep_named_parameters(self):
+        with TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            sources = project / ".lake/packages/mathlib/Mathlib/RingTheory/PowerSeries"
+            sources.mkdir(parents=True)
+            (sources / "Basic.lean").write_text(
+                "@[simp] theorem coeff_mk (n : Nat) : coeff (R := Rat) n p = n := by\n" "  rfl\n",
+                encoding="utf-8",
+            )
+            self.assertIn("coeff (R := Rat) n p", library_notes(project, "形式幂级数"))
+            self.assertFalse(library_notes(project, "有限群"))
+
+    def test_formal_resume_uses_only_prior_cleared_originals_and_their_own_arguments(self):
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            source = directory / "run.json"
+            proof = directory / "draft.json"
+            write_json(proof, {"rounds": [{"candidate": {"argument": "原推导"}}]})
+            write_json(
+                source,
+                {
+                    "priority_review": [{"id": "mo:12", "decision": {"status": "no_exact_match"}}],
+                    "observation": {"candidates": [ORIGINAL]},
+                    "mathoverflow_proofs": [
+                        {
+                            "id": "mo:12",
+                            "status": "no_complete_proof",
+                            "file": proof.name,
+                            "decision": {"approach": "比较"},
+                        }
+                    ],
+                },
+            )
+            with (
+                patch("open_lean.call_codex", return_value={"action": "mo:12", "analysis": "完整"}),
+                patch(
+                    "open_lean.verify_open", return_value={"status": "kernel_verified_general"}
+                ) as verify,
+            ):
+                verified = formalize_from_run(
+                    source, directory / "output", Path("lean"), Path("project"), "test"
+                )
+            self.assertEqual(verified["id"], "mo:12")
+            self.assertEqual(verify.call_args.kwargs["seed"], "原推导")
+
     def test_complete_mode_scours_distinct_strata_and_continues_after_unproved_original(self):
         self.assertIn("tag-modular-arithmetic", list(mathoverflow_views("number-theory", True)))
         second = {
@@ -237,7 +310,7 @@ class OpenLeanTests(unittest.TestCase):
             "source_sha256": "hash",
         }
 
-        def judge(cards, reports, model):
+        def judge(cards, reports, model, **kwargs):
             for report in reports:
                 report["decision"] = {"status": "no_exact_match"}
 

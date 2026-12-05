@@ -1,0 +1,74 @@
+ProblemProof.lean:38:11: error: unsolved goals
+case zero
+A : PowerSeries ℚ
+T : ℕ → ℕ → ℤ
+hA : PowerSeries.constantCoeff A = 0
+he : PowerSeries.subst A (PowerSeries.exp ℚ) = 2 * A - PowerSeries.X + 1
+hfirst : ∀ (n : ℕ), 1 ≤ n → T n 1 = 1
+hdiag : ∀ (n : ℕ), 2 ≤ n → T n n = T n (n - 1)
+hrec : ∀ (n k : ℕ), 2 ≤ k → k < n → T n k = T (n - 1) k + ↑(n - k + 1) * T n (k - 1) + ↑(n - k) * T (n - 1) (k - 1)
+X : PowerSeries ℚ := PowerSeries.X
+D : Derivation ℚ (PowerSeries ℚ) (PowerSeries ℚ) := PowerSeries.derivative ℚ
+B : PowerSeries ℚ := 2 * A - X
+hB : PowerSeries.constantCoeff B = 0
+sa : PowerSeries.HasSubst A
+sb : PowerSeries.HasSubst B
+he' : PowerSeries.subst A (PowerSeries.exp ℚ) = B + 1
+hdB : D B = 2 * D A - 1
+hex : D B = (1 + B) * D A
+hu : (1 - B) * D A = 1
+F : ℕ → PowerSeries ℚ := fun i => PowerSeries.mk fun d => ↑(T (i + 1 + d) (i + 1))
+cf : ∀ (i d : ℕ), (PowerSeries.coeff d) (F i) = ↑(T (i + 1 + d) (i + 1))
+⊢ PowerSeries.constantCoeff (F 0) = 1
+ProblemProof.lean:59:4: error: 'change' tactic failed, pattern
+  PowerSeries.constantCoeff (PowerSeries.subst B f) = ?m.665
+is not definitionally equal to target
+  PowerSeries.constantCoeff (S f) = (PowerSeries.coeff 0) f
+ProblemProof.lean:77:6: error: 'change' tactic failed, pattern
+  S (F (i + 1)) = (PowerSeries.derivative ℚ) (PowerSeries.subst B (F i))
+is not definitionally equal to target
+  S (F (i + 1)) = D (S (F i))
+ProblemProof.lean:88:2: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  ↑i.factorial * (PowerSeries.coeff i) ((PowerSeries.derivative ℚ) A) = ↑(T (i + 1) (i + 1))
+but is expected to have type
+  ↑(i + 1).factorial * (PowerSeries.coeff (i + 1)) A = ↑(T (i + 1) (i + 1))
+ProblemProof.lean:38:32: error: This simp argument is unused:
+  cf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub_mul, X, hfirst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ProblemProof.lean:38:36: error: This simp argument is unused:
+  hfirst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub_mul, X, cf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ProblemProof.lean:45:186: error: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, add_mul, one_mul, map_sub, map_add, X, PowerSeries.coeff_zero_X_mul, sub_zero, add_zero,
+    D, PowerSeries.coeff_derivative, Nat.cast_zero, zero_add, mul_one, cf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ProblemProof.lean:49:132: error: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, add_mul, one_mul, map_sub, map_add, X, PowerSeries.coeff_succ_X_mul, D,
+    PowerSeries.coeff_derivative, cf, Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ProblemProof.lean:54:17: error: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_comm, Nat.add_left_comm] at q ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OpenProblem.result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
