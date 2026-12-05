@@ -102,22 +102,26 @@ class MathOverflowTests(unittest.TestCase):
         self.assertEqual([hit["url"] for hit in hits], ["https://lefttosolve.com/p/oeis-a007097"])
 
         def capture(directory, name, url):
-            if "gist.github.com" in url:
+            if "/search?" in url:
+                other_id = "a" * 32
                 value = (
-                    f'<title>Search · 123 · GitHub</title><a href="/proofs/{gist_id}">Gist</a>'
+                    f'<title>Search · 123 · GitHub</title><div class="gist-snippet">'
+                    f'<a href="/unrelated/{other_id}">Numeric coincidence 123</a></div>'
+                    f'<div class="gist-snippet"><a href="/proofs/{gist_id}">'
+                    "MathOverflow 123 proof</a></div>"
                 ).encode()
+            elif url.endswith(gist_id):
+                value = f'<a href="/proofs/{gist_id}/raw/{version}/example.lean">Raw</a>'.encode()
             else:
-                self.assertTrue(url.endswith(gist_id))
-                value = {
-                    "description": "MathOverflow 123 proof",
-                    "files": {"proof.lean": {"content": "theorem checked"}},
-                    "history": [{"version": version}],
-                }
+                raw = f"/proofs/{gist_id}/raw/{version}/example.lean"
+                self.assertEqual(url, "https://gist.githubusercontent.com" + raw)
+                value = b"theorem checked"
             return write_snapshot(directory, name, url, value)
 
         with TemporaryDirectory() as tmp, patch("github_priority.capture", side_effect=capture):
             report = mathoverflow_gists(Path(tmp), card, index=1)
         self.assertEqual(report["status"], "completed")
+        self.assertEqual((report["reported_hits"], report["inspected_hits"]), (2, 1))
         self.assertEqual(
             report["hits"][0]["url"], f"https://gist.github.com/proofs/{gist_id}/{version}"
         )

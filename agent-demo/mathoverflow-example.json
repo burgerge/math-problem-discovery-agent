@@ -60,6 +60,116 @@
     "id": "mo:518368",
     "status": "completed",
     "matching_title": "MathOverflow 518368: exact classification of binomial graphs over Z/NZ",
-    "pinned_url": "https://gist.github.com/siddsg7/5326ad229bf0998fd53022db99105dbc/3ad15651f7a338fefcff437a6486157ca9db0221"
+    "pinned_url": "https://gist.github.com/siddsg7/5326ad229bf0998fd53022db99105dbc/3ad15651f7a338fefcff437a6486157ca9db0221",
+    "after_transport_fix": {
+      "known_result_exact_version_read": true,
+      "unrelated_number_matches_skipped": {
+        "mo:518396": 9,
+        "mo:315615": 9,
+        "mo:282159": 8
+      }
+    }
+  },
+  "alias_recheck": {
+    "id": "mo:357765",
+    "status": "solved_exact",
+    "evidence": "https://lefttosolve.com/p/oeis-a007097",
+    "matched_catalogue_records": 1
+  },
+  "continued_run": {
+    "status": "paused",
+    "batches": [
+      {
+        "number": 1,
+        "strata": {
+          "mo:518426": "combinatorics/long-tail",
+          "mo:518214": "computer-science/active",
+          "mo:516012": "graph-theory/high"
+        },
+        "verdicts": {
+          "mo:518426": "incomplete_search",
+          "mo:518214": "not_actionable_original",
+          "mo:516012": "partial"
+        }
+      },
+      {
+        "number": 2,
+        "strata": {
+          "mo:518400": "analysis/long-tail",
+          "mo:516850": "graph-theory/active",
+          "mo:479419": "number-theory/high"
+        },
+        "verdicts": {
+          "mo:518400": "incomplete_search",
+          "mo:516850": "partial",
+          "mo:479419": "partial"
+        }
+      },
+      {
+        "number": 3,
+        "strata": {
+          "mo:518193": "probability/long-tail",
+          "mo:511761": "algebra-geometry/high",
+          "mo:518171": "computer-science/long-tail"
+        },
+        "verdicts": {
+          "mo:518193": "partial",
+          "mo:511761": "platform_result_exists",
+          "mo:518171": "partial"
+        }
+      },
+      {
+        "number": 4,
+        "strata": {
+          "mo:516614": "probability/active",
+          "mo:278747": "combinatorics/high",
+          "mo:302928": "computer-science/high"
+        },
+        "verdicts": {
+          "mo:516614": "solved_exact",
+          "mo:278747": "partial",
+          "mo:302928": "partial"
+        }
+      },
+      {
+        "number": 5,
+        "strata": {
+          "mo:451732": "probability/high",
+          "mo:518238": "number-theory/long-tail",
+          "mo:518252": "combinatorics/active"
+        },
+        "verdicts": {
+          "mo:451732": "platform_result_exists",
+          "mo:518238": "covered_exact",
+          "mo:518252": "not_actionable_original"
+        }
+      },
+      {
+        "number": 6,
+        "strata": {
+          "mo:518396": "algebra-geometry/long-tail",
+          "mo:315615": "computer-science/active",
+          "mo:282159": "number-theory/high"
+        },
+        "verdicts": {
+          "mo:518396": "partial",
+          "mo:315615": "platform_result_exists",
+          "mo:282159": "existing_work_needs_review"
+        }
+      }
+    ],
+    "unique_candidates": 18,
+    "by_verdict": {
+      "incomplete_search": 2,
+      "not_actionable_original": 2,
+      "partial": 8,
+      "platform_result_exists": 3,
+      "solved_exact": 1,
+      "covered_exact": 1,
+      "existing_work_needs_review": 1
+    },
+    "automatic_proof_attempts": 0,
+    "known_alias_excluded": "published_proof_exists",
+    "gist_lookup_at_time": "相关与无关数字命中都曾消耗 GitHub API 读取额度，部分查询返回限流。后续按原题号或题名预筛，并改读 Gist 页面公布的固定版本文件。"
   }
 }

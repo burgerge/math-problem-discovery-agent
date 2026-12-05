@@ -6,7 +6,7 @@ from pathlib import PurePosixPath
 import re
 from urllib.parse import quote, urlencode
 
-from wowii_catalog import capture
+from wowii_catalog import capture, plain
 
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com"
@@ -23,6 +23,8 @@ SHA = re.compile(r"[a-f0-9]{40}")
 CITED_COMMIT = re.compile(r"\bcommit\s+\x60?([a-f0-9]{7,40})(?![a-f0-9])", re.I)
 LOOKUP_ERRORS = (OSError, ValueError, KeyError, TypeError)
 GIST_SEARCH = "https://gist.github.com/search"
+GIST_HOST = "https://gist.github.com"
+GIST_RAW = "https://gist.githubusercontent.com"
 GIST_LINK = re.compile(r'href="(/[-\w.]+/[0-9a-f]{32})(?=["/#?])')
 
 
@@ -130,39 +132,54 @@ def mathoverflow_gists(directory, card, index):
         if f"Search · {number} · GitHub" not in html:
             raise ValueError("GitHub Gist 未返回该题号的检索页")
         paths = list(dict.fromkeys(GIST_LINK.findall(html)))
-        exact = matcher(card, "")
+        snippets = html.split('<div class="gist-snippet">')[1:]
+        if paths and not snippets:
+            raise ValueError("GitHub Gist 检索页结构无法识别")
+        exact = matcher(card, " ".join(card.get("title", "").split()[:10]))
+        question_url = re.compile(rf"mathoverflow\.net/questions/{re.escape(number)}(?!\d)")
+        candidates = {}
+        for snippet in snippets:
+            path = GIST_LINK.search(snippet)
+            if path and (exact.search(plain(snippet)) or question_url.search(snippet)):
+                candidates.setdefault(path[1], plain(snippet))
         hits = []
         incomplete = False
-        for path in paths[:3]:
+        for path, preview in list(candidates.items())[:3]:
             gist_id = path.rsplit("/", 1)[1]
             try:
                 raw, snapshot = capture(
-                    directory, f"coverage-{index}-gist-{gist_id}.json", f"{API}/gists/{gist_id}"
+                    directory, f"coverage-{index}-gist-{gist_id}.html", GIST_HOST + path
                 )
-                data = json.loads(raw)
-                titles = data.get("description") or ""
-                content = "\n".join(
-                    f"{name}\n{file.get('content', '')}"
-                    for name, file in data["files"].items()
-                    if PurePosixPath(name).suffix.lower() in TEXT_BUDGETS
+                raw_anchor = re.compile(rf'href="({re.escape(path)}/raw/[a-f0-9]{{40}}/[^"?#]+)"')
+                files = sorted(
+                    {
+                        file
+                        for file in raw_anchor.findall(raw.decode("utf-8"))
+                        if PurePosixPath(file).suffix.lower() in TEXT_BUDGETS
+                    },
+                    key=lambda file: (not file.endswith(".md"), file),
                 )
-                if not exact.search(titles + "\n" + content) and not re.search(
-                    rf"mathoverflow\.net/questions/{re.escape(number)}(?!\d)", content
-                ):
-                    continue
-                version = data["history"][0]["version"]
-                if not SHA.fullmatch(version):
-                    raise ValueError("GitHub Gist 未返回有效固定版本")
+                if not files:
+                    raise ValueError("相关 Gist 没有可访问的固定版本数学源码")
+                hit_url = GIST_HOST + path + "/" + files[0].split("/raw/", 1)[1].split("/", 1)[0]
+                excerpts = []
+                for position, file in enumerate(files[:2], 1):
+                    content, _ = capture(
+                        directory,
+                        f"coverage-{index}-gist-{gist_id}-{position}.txt",
+                        GIST_RAW + file,
+                    )
+                    excerpts.append(content.decode("utf-8")[:3600])
                 hits.append(
                     {
-                        "title": (titles or f"MathOverflow {number} Gist")[:220],
-                        "url": f"https://gist.github.com{path}/{version}",
-                        "summary": (titles + "\n" + content)[:5000],
-                        "artifact": "source" if content else "commit_metadata",
+                        "title": f"MathOverflow {number} Gist",
+                        "url": hit_url,
+                        "summary": preview[:1200] + "\n" + "\n".join(excerpts),
+                        "artifact": "source",
                         "snapshot": snapshot,
                     }
                 )
-            except LOOKUP_ERRORS + (IndexError,) as error:
+            except LOOKUP_ERRORS as error:
                 incomplete = True
                 result.setdefault("detail_errors", []).append(str(error))
     except LOOKUP_ERRORS as error:
@@ -172,7 +189,7 @@ def mathoverflow_gists(directory, card, index):
         **meta,
         "status": "partial_response" if incomplete else "completed",
         "reported_hits": len(paths),
-        "inspected_hits": min(len(paths), 3),
+        "inspected_hits": min(len(candidates), 3),
         "hits": hits,
     }
 

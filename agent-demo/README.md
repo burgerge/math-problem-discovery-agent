@@ -33,6 +33,8 @@ python agent-demo/run_demo.py --discover --continue-from agent-demo/portfolio-ex
 
 MathOverflow 的首次联网试跑读取 24 个目录页，分两批查了 8 道。Agent 选中了转载在 MathOverflow 的 Ordowski 猜想，给出发散反证并通过两次模型审阅。该题已有按 OEIS 编号登记的反证，本次属于复验。针对这次查新漏项，加上了显式 OEIS 编号跨库复查和对审阅新增链接的复查门槛。此次试跑还核对到 MathOverflow 518368 已有完整分类。 [自动试跑记录](mathoverflow-example.json) · [Ordowski 猜想的在先反证](https://lefttosolve.com/p/oeis-a007097)
 
+补查后用同一个 MathOverflow 题号专项复验，系统通过 A007097 的目录别名判定同题已解。该题在续跑中被排除。本机续跑另查 6 批、18 道题，本轮没有新的完整证明。部分 Gist 查询遇到限流，随后改为先筛已明确提到题号或题名的检索片段，再读取公开页面给出的固定版本文件。
+
 2026 年 12 月 5 日的默认运行从 8 个领域归并出 69 个候选，首批查 4 题，再补查 2 题。3 题存在归约或同题工作待复查，3 题只有局部或有附加假设的成果。Babai–Seress 例同时命中 GitHub 的归约记录和 arXiv 的相关直径界。这轮没有候选进入求解。 [本轮查新摘要](portfolio-example.json) · [有限单群直径的相关界](https://arxiv.org/abs/1511.08535)
 
 续查沿用前 6 道的结论，按 8 个领域、4 档关注度运行了 5 批，新增 20 次题目检索，其中一次重试了未完成的查新。WOWII 第 232 题因 GitHub 上已有同题 PR 排除。第 344 题初检通过并完成有限计算，深查发现已知定理能推出原式，因此从研究候选中排除。最后选中图论、关注度未测量的 WOWII 第 343 题。 [分批运行档案](batch-example.json) · [第 232 题的同题 PR](https://github.com/FlareZ123/sniper/pull/2229) · [第 344 题的先行定理](https://math1um.github.io/Research/r08.pdf#page=3)
