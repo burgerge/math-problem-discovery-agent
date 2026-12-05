@@ -162,10 +162,15 @@ def source_queries(card, topics=()):
             queries[f"mathoverflow_{kind}"] = api_url(
                 f"questions/{number}/{kind}", pagesize=50, sort="votes", order="desc"
             )
-        original = re.match(
-            r"(?is).{0,300}?(?:cross[- ]?post|twin|posted earlier|originally posted)"
-            r".{0,200}?https?://math\.stackexchange\.com/(?:q|questions)/(\d+)(?:[/\s?\]]|$)",
-            card["statement"],
+        intro = card["statement"][:500]
+        crosspost = re.search(r"cross[- ]?post|twin|posted earlier|originally posted", intro, re.I)
+        original = (
+            re.search(
+                r"https?://math\.stackexchange\.com/(?:q|questions)/(\d+)(?:[/\s?\]]|$)",
+                intro[max(0, crosspost.start() - 140) : crosspost.end() + 200],
+            )
+            if crosspost
+            else None
         )
         if original:
             for kind in ("answers", "comments"):
@@ -376,7 +381,8 @@ def hard_gate(review):
     ):
         return "existing_work_needs_review"
     if review.get("topic_query_missing") or any(
-        source["status"] != "completed" for source in review["lookups"]
+        source["status"] not in {"completed", "optional_search_deferred"}
+        for source in review["lookups"]
     ):
         return "incomplete_search"
     return None

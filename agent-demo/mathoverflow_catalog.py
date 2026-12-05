@@ -81,12 +81,18 @@ def api_url(path, **params):
     return f"{API}/{path}?{urlencode({'site': 'mathoverflow', 'filter': 'withbody', **params})}"
 
 
-def load_api(directory, filename, url):
+class StackExchangeBackoff(OSError):
+    """站点给出了 Retry-After，当前不能继续查询 API。"""
+
+
+def load_api(directory, filename, url, *, wait=True):
     global _backoff_until
     with _lock:
         for attempt in range(2):
             pause = _backoff_until - monotonic()
             if pause > 0:
+                if not wait:
+                    raise StackExchangeBackoff("Stack Exchange API 正在限流")
                 sleep(pause)
             try:
                 raw, meta = capture(directory, filename, url)
@@ -96,6 +102,8 @@ def load_api(directory, filename, url):
                     raise
                 retry = error.headers.get("Retry-After", "") if error.headers else ""
                 _backoff_until = monotonic() + (int(retry) if retry.isdecimal() else 60)
+                if not wait:
+                    raise StackExchangeBackoff("Stack Exchange API 正在限流") from error
                 if attempt:
                     raise
         payload = json.loads(decompress(raw) if raw.startswith(b"\x1f\x8b") else raw)
@@ -175,10 +183,93 @@ def sample_mathoverflow(directory, domain, sampling, page_number=1):
     return cards, {**meta, **page, "returned": len(data["items"]), "has_more": data["has_more"]}
 
 
+def public_mathoverflow_discussion(directory, card, kind, index):
+    """API 限流时从原题公开页面读取可见证据，保留折叠评论和已有回答的复查状态。"""
+    number = card["mathoverflow"]["question_id"]
+    raw, snapshot = capture(directory, f"coverage-{index}-{kind}-public.html", card["original_url"])
+    page = raw.decode("utf-8")
+    count = re.search(r'\bdata-answercount="(\d+)"', page)
+    if count is None or f'data-post-id="{number}"' not in page:
+        raise ValueError("MathOverflow 网页未给出可靠的题号与回答数")
+    result = {
+        "platform": kind,
+        "fallback": "public_question_html",
+        "status": "completed",
+        "hits": [],
+        **snapshot,
+    }
+    if kind == "mathoverflow_answers":
+        result["reported_hits"] = int(count[1])
+        if result["reported_hits"]:
+            result["status"] = "partial_response"
+            result["hits"].append(
+                {
+                    "title": "MathOverflow 原题网页有回答，需复查正文",
+                    "url": card["original_url"],
+                    "artifact": "source_discussion",
+                }
+            )
+        return result
+    section = re.search(
+        rf'id="comments-{number}"[\s\S]*?id="comments-link-{number}"[\s\S]*?</div>',
+        page,
+    )
+    if not section:
+        raise ValueError("MathOverflow 网页未给出可定位的原题评论区")
+    html = section[0]
+    pattern = (
+        r'<li\b[^>]*data-comment-id="(\d+)"[^>]*>[\s\S]*?'
+        r'<span\b[^>]*class="comment-copy"[^>]*>([\s\S]*?)</span>'
+    )
+    rows = re.findall(pattern, html)
+    expand = re.search(r'class="([^"]*\bjs-show-link\b[^"]*)"', html)
+    if expand is None or "dno" not in expand[1].split():
+        result["status"] = "partial_response"
+        comments_url = f"https://mathoverflow.net/posts/{number}/comments"
+        try:
+            raw_comments, more = capture(
+                directory, f"coverage-{index}-{kind}-expanded.html", comments_url
+            )
+            expanded = re.findall(pattern, raw_comments.decode("utf-8"))
+            first_ids = {marker for marker, _ in rows}
+            if len(expanded) > len(rows) and first_ids <= {marker for marker, _ in expanded}:
+                rows = expanded
+                result["status"] = "completed"
+                result["expanded_comments"] = more
+        except (OSError, ValueError) as error:
+            result["error"] = str(error)
+    for marker, text in rows:
+        summary, references = unpack_body(text)
+        result["hits"].append(
+            {
+                "title": "MathOverflow 原题网页评论",
+                "url": f"{card['original_url']}#comment{marker}_{number}",
+                "summary": summary[:2400],
+                "references": references[:12],
+                "artifact": "source_discussion",
+            }
+        )
+    result["reported_hits"] = len(result["hits"])
+    result["hits"].append(
+        {
+            "title": "MathOverflow 原题正文",
+            "url": card["original_url"],
+            "summary": card["statement"][:3600],
+            "artifact": "source_question",
+        }
+    )
+    return result
+
+
 def discussion_lookup(directory, card, kind, url, index):
     meta = {"url": url}
     try:
-        data, meta = load_api(directory, f"coverage-{index}-{kind}.json", url)
+        try:
+            data, meta = load_api(directory, f"coverage-{index}-{kind}.json", url, wait=False)
+        except StackExchangeBackoff:
+            if kind in {"mathoverflow_answers", "mathoverflow_comments"}:
+                return public_mathoverflow_discussion(directory, card, kind, index)
+            raise
         hits = []
         site = parse_qs(urlsplit(url).query).get("site", ["mathoverflow"])[0]
         host = "math.stackexchange.com" if site == "math" else "mathoverflow.net"
@@ -233,7 +324,7 @@ def same_title_math(directory, card, index):
         "snapshots": [],
     }
     try:
-        data, meta = load_api(directory, f"coverage-{index}-math-title.json", url)
+        data, meta = load_api(directory, f"coverage-{index}-math-title.json", url, wait=False)
         report["snapshots"].append(meta)
         target = re.sub(r"[\W_]+", "", title.casefold())
         for entry in data["items"]:
@@ -266,6 +357,8 @@ def same_title_math(directory, card, index):
                 )
                 if detail["status"] != "completed":
                     report["status"] = "partial_response"
+    except StackExchangeBackoff as error:
+        report.update(status="optional_search_deferred", error=str(error))
     except (OSError, ValueError, TypeError, KeyError) as error:
         report.update(status="failed", error=str(error))
     return report

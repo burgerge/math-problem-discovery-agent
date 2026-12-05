@@ -33,7 +33,7 @@ python agent-demo/run_demo.py --discover --source mathoverflow --github-auth --b
 
 Lean 模式增加二项式、组合恒等式、数列、模运算、多项式、泛函方程等专题页，先在各领域和关注度抽取题面，再让 Codex 排序。排序影响同层先后；分批仍按领域和关注度轮换。全程无需输入目标题号。联网运行的目录内容与查新结果会随时间更新。
 
-可用 `--github-auth` 让 Git 凭据管理器提供已有 GitHub 登录，缓解匿名限流。认证请求限制为公开搜索和已确认公开的仓库。不加此选项时走匿名查询。数学 Stack Exchange 的原帖转帖线索与同名检索命中都会核查回答与评论。
+可用 `--github-auth` 让 Git 凭据管理器提供已有 GitHub 登录，缓解匿名限流。认证请求限制为公开搜索和已确认公开的仓库。不加此选项时走匿名查询。用 `--catalogue-from <上次目录>/run.json` 可以复用已采集的 MathOverflow 目录，候选的查新仍访问各来源。数学 Stack Exchange 的原帖转帖线索与同名检索命中都会核查回答与评论。API 限流时回到 MathOverflow 公开题面核对回答数和可见评论。需进一步核实的折叠评论、已有回答和明确转帖会阻止候选通过。未完成的同名补查在记录里标记为 `optional_search_deferred`。
 
 通过查新的可计算候选由 Codex 选题，执行器求解并独立复算证书，核验完成即停止。若题库扫完时只有通过查新但未接计算器的候选，保存一次数学尝试及独立模型复核。可以用 `--batch-size` 调整每批题数，用 `--max-batches` 设置本轮上限。下次通过 `--continue-from <旧运行目录>/run.json` 沿用已有同题、局部覆盖及归约的结论。查新未完成或尚无决定的题仍可重试。执行器保留 `run.json`、同目录下的 `sources/` 和生成的证书。
 

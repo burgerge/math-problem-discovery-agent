@@ -15,6 +15,7 @@ from mathoverflow_catalog import (
     load_api,
     mathoverflow_views,
     normalize_question,
+    public_mathoverflow_discussion,
     same_title_math,
 )
 from open_lean import render, verify_open
@@ -76,6 +77,14 @@ class OpenLeanTests(unittest.TestCase):
         )
         url = source_queries(card)["mathoverflow_crosspost_answers"]
         self.assertEqual(parse_qs(urlsplit(url).query)["site"], ["math"])
+        other_order = normalize_question(
+            question(
+                42, '<p><a href="https://math.stackexchange.com/q/88">Cross-posted on MSE</a></p>'
+            ),
+            "combinatorics",
+        )
+        self.assertEqual(source_queries(other_order)["mathoverflow_crosspost_answers"], url)
+
         with (
             TemporaryDirectory() as tmp,
             patch(
@@ -108,6 +117,29 @@ class OpenLeanTests(unittest.TestCase):
         wait.assert_called_once_with(5)
         self.assertEqual(fetch.call_count, 2)
         self.assertEqual(data["items"], [])
+
+    def test_public_html_fallback_sees_comments_and_keeps_hidden_comments_unclear(self):
+        raw = b"""<h2 data-answercount="0"></h2>
+        <div id="comments-12" data-post-id="12">
+          <li class="comment" data-comment-id="123">
+            <span class="comment-copy">Proof link.</span></li>
+        </div>
+        <div id="comments-link-12"><a class="js-show-link comments-link">More</a></div>"""
+
+        def capture(folder, file, url):
+            return write_snapshot(folder, file, url, raw)
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch("mathoverflow_catalog.capture", side_effect=capture),
+        ):
+            folder = Path(tmp)
+            comments = public_mathoverflow_discussion(folder, ORIGINAL, "mathoverflow_comments", 1)
+            answers = public_mathoverflow_discussion(folder, ORIGINAL, "mathoverflow_answers", 1)
+        self.assertEqual(comments["status"], "partial_response")
+        self.assertEqual(comments["hits"][0]["url"], ORIGINAL["original_url"] + "#comment123_12")
+        self.assertEqual(answers["status"], "completed")
+        self.assertEqual(answers["reported_hits"], 0)
 
     def test_title_lookup_checks_matching_thread_and_skips_related_titles(self):
         def capture(folder, name, url):
@@ -162,6 +194,30 @@ class OpenLeanTests(unittest.TestCase):
         self.assertFalse(result)
         self.assertEqual(batch["selection_error"], "选择模型超时")
         self.assertEqual(trace["mathoverflow_proofs"], [])
+
+    def test_catalogue_reuse_keeps_audit_provenance_and_avoids_redownloading(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch("portfolio_run.collect_portfolio") as fetch,
+            patch("portfolio_run.next_pages", return_value=False),
+        ):
+            archive = Path(tmp) / "catalogue.json"
+            write_json(
+                archive,
+                {
+                    "filters": {"source": "mathoverflow", "field": None},
+                    "observation": {"candidates": [{**ORIGINAL, "catalogue_decision": "known"}]},
+                },
+            )
+            output = Path(tmp) / "new"
+            output.mkdir()
+            self.assertEqual(
+                run_portfolio(output, "test", source="mathoverflow", catalogue_from=archive), 0
+            )
+            trace = read_json(output / "run.json")
+        fetch.assert_not_called()
+        self.assertEqual(trace["catalogue_from"], str(archive))
+        self.assertEqual(trace["observation"]["candidates"][0]["id"], "mo:12")
 
     def test_complete_mode_scours_distinct_strata_and_continues_after_unproved_original(self):
         self.assertIn("tag-modular-arithmetic", list(mathoverflow_views("number-theory", True)))

@@ -164,6 +164,7 @@ def main():
     )
     parser.add_argument("--attention", help="筛选关注度，如 high 或 long-tail")
     parser.add_argument("--continue-from", type=Path, help="沿用旧 run.json 已判定的查新结果")
+    parser.add_argument("--catalogue-from", type=Path, help="复用已有 MathOverflow 目录快照")
     parser.add_argument("--batch-size", type=int, help="每批查新题数，默认 4")
     parser.add_argument("--max-batches", type=int, help="可选的本轮批次数上限")
     parser.add_argument("--proof-rounds", type=int, help="证明生成与修订总轮数，默认 4")
@@ -202,6 +203,7 @@ def main():
         args.source,
         args.attention,
         args.continue_from,
+        args.catalogue_from,
         args.batch_size,
         args.max_batches,
         True if args.github_auth else None,
@@ -222,6 +224,10 @@ def main():
             parser.error("每批题数必须在 1 至 8 道之间")
         if args.max_batches is not None and args.max_batches < 1:
             parser.error("批次数上限必须是正整数")
+        if args.catalogue_from and (
+            args.source != "mathoverflow" or not args.catalogue_from.is_file()
+        ):
+            parser.error("复用目录快照需要 --source mathoverflow 和有效运行记录")
         if args.continue_from is not None and not args.continue_from.is_file():
             parser.error("续查需要现有的 run.json 文件")
         if args.github_auth:
@@ -283,6 +289,7 @@ def main():
             lean=lean,
             general_check=general_check,
             open_check=open_check,
+            catalogue_from=args.catalogue_from,
         )
     if args.wowii_only:
         from discover import run_discovery

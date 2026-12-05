@@ -373,6 +373,7 @@ def run_portfolio(
     lean=None,
     general_check=None,
     open_check=None,
+    catalogue_from=None,
 ):
     sources = output / "sources"
     sources.mkdir()
@@ -385,15 +386,25 @@ def run_portfolio(
         "batch_size": batch_size,
         "max_batches": max_batches,
         "continued_from": str(resume) if resume else None,
+        "catalogue_from": str(catalogue_from) if catalogue_from else None,
         "batches": [],
         "phase": "catalogues",
     }
     exit_code = 0
     try:
-        options = {"topical": True} if open_check is not None else {}
-        observation = trace["observation"] = collect_portfolio(
-            sources, field, source=source, **options
-        )
+        if catalogue_from is None:
+            options = {"topical": True} if open_check is not None else {}
+            observation = collect_portfolio(sources, field, source=source, **options)
+        else:
+            previous = read_json(catalogue_from)
+            if (
+                previous["filters"]["source"] != "mathoverflow"
+                or previous["filters"]["field"] not in (None, field)
+                or not previous["observation"]["candidates"]
+            ):
+                raise ValueError("题库快照必须来自兼容领域的 MathOverflow 公开采集")
+            observation = previous["observation"]
+        trace["observation"] = observation
         carried = trace["carried_priority"] = earlier_reviews(resume)
         audits = trace["priority_review"] = []
         query_plans = trace["query_plans"] = {}
