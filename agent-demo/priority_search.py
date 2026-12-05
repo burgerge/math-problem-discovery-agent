@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 from agent_runtime import call_codex, read_json, write_json
 from github_priority import mathoverflow_commits, mathoverflow_gists, repository_lookup
-from mathoverflow_catalog import api_url, discussion_lookup
+from mathoverflow_catalog import api_url, discussion_lookup, same_title_math
 from research_pool import LEFT_TO_SOLVE, WOWII_ALIAS
 from wowii_catalog import CROSSREF, PALOMAR, TREE_RULES, capture, github_logged_in, plain
 
@@ -352,6 +352,7 @@ def retrieve(directory, cards, plans, offset=0, *, wait_for_slot=None):
                 pool.submit(repository_lookup, directory, card, canonical_query(card), index)
             )
             if card["id"].startswith("mo:"):
+                jobs.append(pool.submit(same_title_math, directory, card, index))
                 wait_for_slot()
                 jobs.append(pool.submit(mathoverflow_commits, directory, card, index))
                 jobs.append(pool.submit(mathoverflow_gists, directory, card, index))

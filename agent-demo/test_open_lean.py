@@ -2,15 +2,23 @@
 
 from io import BytesIO
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 from agent_runtime import read_json, write_json
-from mathoverflow_catalog import discussion_lookup, mathoverflow_views, normalize_question
+from mathoverflow_catalog import (
+    discussion_lookup,
+    load_api,
+    mathoverflow_views,
+    normalize_question,
+    same_title_math,
+)
 from open_lean import render, verify_open
-from portfolio_run import run_portfolio
+from portfolio_run import run_portfolio, try_mathoverflow
 from priority_search import source_queries
 from test_mathoverflow import question, write_snapshot
 from wowii_catalog import public_request
@@ -86,6 +94,45 @@ class OpenLeanTests(unittest.TestCase):
             report = discussion_lookup(Path(tmp), card, "mathoverflow_crosspost_answers", url, 1)
         self.assertEqual(report["hits"][0]["url"], "https://math.stackexchange.com/a/99")
 
+    def test_stack_exchange_rate_limit_obeys_retry_after(self):
+        url = "https://api.stackexchange.com/2.3/questions"
+        limited = HTTPError(url, 429, "limited", {"Retry-After": "5"}, None)
+        result = (b'{"items": [], "has_more": false}', {"url": url})
+        with (
+            patch("mathoverflow_catalog._backoff_until", 0),
+            patch("mathoverflow_catalog.monotonic", return_value=100),
+            patch("mathoverflow_catalog.sleep") as wait,
+            patch("mathoverflow_catalog.capture", side_effect=[limited, result]) as fetch,
+        ):
+            data, _ = load_api(None, "fixture.json", url)
+        wait.assert_called_once_with(5)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(data["items"], [])
+
+    def test_title_lookup_checks_matching_thread_and_skips_related_titles(self):
+        def capture(folder, name, url):
+            if "/search/advanced" in url:
+                items = [
+                    {"title": ORIGINAL["title"], "question_id": 88},
+                    {"title": ORIGINAL["title"] + " (modified)", "question_id": 77},
+                ]
+            elif "/88/answers" in url:
+                items = [{"answer_id": 101, "body": "<p>Complete proof.</p>"}]
+            else:
+                self.assertIn("/88/comments", url)
+                items = []
+            return write_snapshot(folder, name, url, {"items": items, "has_more": False})
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch("mathoverflow_catalog.capture", side_effect=capture),
+        ):
+            result = same_title_math(Path(tmp), ORIGINAL, 1)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(
+            [hit["url"] for hit in result["hits"]], ["https://math.stackexchange.com/a/101"]
+        )
+
     def test_authenticated_search_limits_access_to_public_repositories(self):
         with (
             patch("wowii_catalog._github_token", "mock-token"),
@@ -103,6 +150,18 @@ class OpenLeanTests(unittest.TestCase):
             self.assertEqual(search.get_header("Authorization"), "Bearer mock-token")
             external = public_request("https://raw.githubusercontent.com/example/foo/main/a")
             self.assertIsNone(external.get_header("Authorization"))
+
+    def test_selection_timeout_records_failure_and_leaves_the_portfolio_running(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch("portfolio_run.select_case", side_effect=subprocess.TimeoutExpired("codex", 2)),
+        ):
+            trace = {"status": "no_candidate_cleared"}
+            batch = {"number": 1}
+            result = try_mathoverflow(Path(tmp), [ORIGINAL], "test", trace, batch, 2)
+        self.assertFalse(result)
+        self.assertEqual(batch["selection_error"], "选择模型超时")
+        self.assertEqual(trace["mathoverflow_proofs"], [])
 
     def test_complete_mode_scours_distinct_strata_and_continues_after_unproved_original(self):
         self.assertIn("tag-modular-arithmetic", list(mathoverflow_views("number-theory", True)))
@@ -126,7 +185,7 @@ class OpenLeanTests(unittest.TestCase):
             for report in reports:
                 report["decision"] = {"status": "no_exact_match"}
 
-        def select(prompt, schema, model):
+        def select(prompt, schema, model, **kwargs):
             if "ranked" in schema:
                 return {"ranked": "mo:12,mo:13", "reason": "测试自动初筛"}
             return {

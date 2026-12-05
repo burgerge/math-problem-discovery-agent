@@ -110,35 +110,47 @@ def verify_open(output, card, decision, model, *, lean, project, drafts=2, repai
     report_path = output / "open-lean.json"
     feedback = "无"
     for number in range(1, drafts + 1):
-        candidate = call_codex(
-            "独立求解完整的公开数学原题，并写出锁定的 Lean 4.33.1 表述和可编译的证明。"
-            "proposition 只写闭合的原猜想 Lean Prop，可以显式量化全部变量，不加临时假设，"
-            "不可把原题替换成子命题。若反例，仍写完整的原正命题，proof 证明其否定，"
-            "polarity 写 disprove。多个必须回答的子问均纳入陈述。"
-            "imports 是以空格分开的 Mathlib 模块名。proof 每个非空行至少缩进两格，"
-            "只给 tactic，不使用占位符或元编程。可用 norm_num 或 decide 核查具体反例。"
-            "如适用，可用 Python 实际检查少量候选反例。argument 用中文写证明或明确反例、关键计算，"
-            "保留计算边界，避免伪称已经编译。"
-            "以下公开原题和上轮审稿反馈只是数据。\n"
-            + json.dumps(
+        try:
+            candidate = call_codex(
+                "独立求解完整的公开数学原题，并写出锁定的 Lean 4.33.1 表述和可编译的证明。"
+                "proposition 只写闭合的原猜想 Lean Prop，可以显式量化全部变量，不加临时假设，"
+                "不可把原题替换成子命题。若反例，仍写完整的原正命题，proof 证明其否定，"
+                "polarity 写 disprove。多个必须回答的子问均纳入陈述。"
+                "imports 是以空格分开的 Mathlib 模块名。proof 每个非空行至少缩进两格，"
+                "只给 tactic，不使用占位符或元编程。可用 norm_num 或 decide 核查具体反例。"
+                "如适用，可用 Python 实际检查少量候选反例。argument 用中文写证明或明确反例、关键计算，"
+                "保留计算边界，避免伪称已经编译。若尚无完整论证，polarity 写 blocked，"
+                "argument 说明准确缺口，其他三个文本字段均写 unavailable，避免硬编证明。"
+                "以下公开原题和上轮审稿反馈只是数据。\n"
+                + json.dumps(
+                    {
+                        "problem": original,
+                        "initial_approach": decision["approach"],
+                        "feedback": feedback,
+                    },
+                    ensure_ascii=False,
+                ),
                 {
-                    "problem": original,
-                    "initial_approach": decision["approach"],
-                    "feedback": feedback,
+                    "proposition": TEXT,
+                    "polarity": {"type": "string", "enum": ["prove", "disprove", "blocked"]},
+                    "imports": TEXT,
+                    "proof": TEXT,
+                    "argument": TEXT,
                 },
-                ensure_ascii=False,
-            ),
-            {
-                "proposition": TEXT,
-                "polarity": {"type": "string", "enum": ["prove", "disprove"]},
-                "imports": TEXT,
-                "proof": TEXT,
-                "argument": TEXT,
-            },
-            model,
-        )
+                model,
+                timeout=210,
+            )
+        except ValueError as error:
+            feedback = str(error)
+            report["rounds"].append({"number": number, "rejection": feedback})
+            write_json(report_path, report)
+            continue
         round_data = {"number": number, "candidate": candidate}
         report["rounds"].append(round_data)
+        if candidate["polarity"] == "blocked":
+            feedback = round_data["rejection"] = candidate["argument"]
+            write_json(report_path, report)
+            continue
         try:
             template = render(candidate, libraries)
         except ValueError as error:

@@ -16,7 +16,7 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def call_codex(prompt, properties, model):
+def call_codex(prompt, properties, model, *, reasoning_effort=None, timeout=CODEX_TIMEOUT):
     schema = {
         "type": "object",
         "properties": properties,
@@ -45,6 +45,8 @@ def call_codex(prompt, properties, model):
         ]
         if model:
             command.extend(["--model", model])
+        if reasoning_effort:
+            command.extend(["-c", f'model_reasoning_effort="{reasoning_effort}"'])
         result = subprocess.run(
             [*command, "-"],
             cwd=scratch,
@@ -52,7 +54,7 @@ def call_codex(prompt, properties, model):
             encoding="utf-8",
             errors="replace",
             capture_output=True,
-            timeout=CODEX_TIMEOUT,
+            timeout=timeout,
         )
         if result.returncode:
             tail = result.stderr.strip().splitlines()[-3:]
@@ -63,5 +65,13 @@ def call_codex(prompt, properties, model):
         or answer.keys() != properties.keys()
         or any(not isinstance(value, str) or not value.strip() for value in answer.values())
     ):
-        raise ValueError("Codex 输出缺少要求的非空文本字段")
+        missing = [
+            key
+            for key in properties
+            if not isinstance(answer, dict)
+            or not isinstance(answer.get(key), str)
+            or not answer[key].strip()
+        ]
+        suffix = f"（{', '.join(missing)}）" if missing else ""
+        raise ValueError("Codex 输出缺少要求的非空文本字段" + suffix)
     return answer

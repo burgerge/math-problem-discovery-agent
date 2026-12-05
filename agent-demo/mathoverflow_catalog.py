@@ -4,8 +4,10 @@ from gzip import decompress
 from html import unescape
 from html.parser import HTMLParser
 import json
+import re
 from threading import Lock
 from time import monotonic, sleep
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from wowii_catalog import capture
@@ -82,10 +84,20 @@ def api_url(path, **params):
 def load_api(directory, filename, url):
     global _backoff_until
     with _lock:
-        pause = _backoff_until - monotonic()
-        if pause > 0:
-            sleep(pause)
-        raw, meta = capture(directory, filename, url)
+        for attempt in range(2):
+            pause = _backoff_until - monotonic()
+            if pause > 0:
+                sleep(pause)
+            try:
+                raw, meta = capture(directory, filename, url)
+                break
+            except HTTPError as error:
+                if error.code != 429:
+                    raise
+                retry = error.headers.get("Retry-After", "") if error.headers else ""
+                _backoff_until = monotonic() + (int(retry) if retry.isdecimal() else 60)
+                if attempt:
+                    raise
         payload = json.loads(decompress(raw) if raw.startswith(b"\x1f\x8b") else raw)
         if not isinstance(payload.get("items"), list) or not isinstance(
             payload.get("has_more"), bool
@@ -206,3 +218,54 @@ def discussion_lookup(directory, card, kind, url, index):
         "hits": hits,
         **meta,
     }
+
+
+def same_title_math(directory, card, index):
+    """用同名题补查未在 MathOverflow 正文标注的数学 Stack Exchange 转帖。"""
+    title = card["title"]
+    url = api_url("search/advanced", site="math", title=title, sort="relevance", pagesize=8)
+    report = {
+        "platform": "math_stackexchange_title",
+        "status": "completed",
+        "url": url,
+        "search_limit": 8,
+        "hits": [],
+        "snapshots": [],
+    }
+    try:
+        data, meta = load_api(directory, f"coverage-{index}-math-title.json", url)
+        report["snapshots"].append(meta)
+        target = re.sub(r"[\W_]+", "", title.casefold())
+        for entry in data["items"]:
+            if re.sub(r"[\W_]+", "", unescape(entry["title"]).casefold()) != target:
+                continue
+            number = entry["question_id"]
+            if type(number) is not int or number < 1:
+                raise ValueError("数学 Stack Exchange 转帖题号无效")
+            for kind in ("answers", "comments"):
+                detail = discussion_lookup(
+                    directory,
+                    card,
+                    f"math_title_{number}_{kind}",
+                    api_url(
+                        f"questions/{number}/{kind}",
+                        site="math",
+                        pagesize=50,
+                        sort="votes",
+                        order="desc",
+                    ),
+                    index,
+                )
+                report["hits"].extend(detail.get("hits", []))
+                report["snapshots"].append(
+                    {
+                        key: detail[key]
+                        for key in ("file", "url", "sha256", "status", "error")
+                        if key in detail
+                    }
+                )
+                if detail["status"] != "completed":
+                    report["status"] = "partial_response"
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        report.update(status="failed", error=str(error))
+    return report

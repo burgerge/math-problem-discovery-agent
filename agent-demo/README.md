@@ -33,11 +33,13 @@ python agent-demo/run_demo.py --discover --source mathoverflow --github-auth --b
 
 Lean 模式增加二项式、组合恒等式、数列、模运算、多项式、泛函方程等专题页，先在各领域和关注度抽取题面，再让 Codex 排序。排序影响同层先后；分批仍按领域和关注度轮换。全程无需输入目标题号。联网运行的目录内容与查新结果会随时间更新。
 
-可用 `--github-auth` 让 Git 凭据管理器提供已有 GitHub 登录，缓解匿名限流。认证请求限制为公开搜索和已确认公开的仓库。不加此选项时走匿名查询。MathOverflow 原题明确标出了数学 Stack Exchange 转帖时，也会读取转帖的回答与评论。
+可用 `--github-auth` 让 Git 凭据管理器提供已有 GitHub 登录，缓解匿名限流。认证请求限制为公开搜索和已确认公开的仓库。不加此选项时走匿名查询。数学 Stack Exchange 的原帖转帖线索与同名检索命中都会核查回答与评论。
 
 通过查新的可计算候选由 Codex 选题，执行器求解并独立复算证书，核验完成即停止。若题库扫完时只有通过查新但未接计算器的候选，保存一次数学尝试及独立模型复核。可以用 `--batch-size` 调整每批题数，用 `--max-batches` 设置本轮上限。下次通过 `--continue-from <旧运行目录>/run.json` 沿用已有同题、局部覆盖及归约的结论。查新未完成或尚无决定的题仍可重试。执行器保留 `run.json`、同目录下的 `sources/` 和生成的证书。
 
 ### 跨平台实测
+
+[2026 年 12 月 5 日自主选题与 Lean 运行档案](autonomous-run-20261205/README.md)记录领域分层、查新判断、模型实际选题以及每道数学尝试的完成状态。
 
 MathOverflow 的首次联网试跑读取 24 个目录页，分两批查了 8 道。Agent 选中了转载在 MathOverflow 的 Ordowski 猜想，给出发散反证并通过两次模型审阅。该题已有按 OEIS 编号登记的反证，本次属于复验。针对这次查新漏项，加上了显式 OEIS 编号跨库复查和对审阅新增链接的复查门槛。此次试跑还核对到 MathOverflow 518368 已有完整分类。 [自动试跑记录](mathoverflow-example.json) · [Ordowski 猜想的在先反证](https://lefttosolve.com/p/oeis-a007097)
 
