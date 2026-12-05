@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "mode": "live_discovery",
+  "started_at_utc": "2026-12-04T15:42:31.312547+00:00",
+  "requested_model": "gpt-6.2-sol",
+  "phase": "complete",
+  "observation": {
+    "catalogue_entries": 526,
+    "sources": [
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json",
+        "file": "conjectures.json",
+        "sha256": "aebcc3c498ad15e5ddd374d314eee05e05d8226b3b2209b2e948b27b4b61dd3d"
+      },
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json",
+        "file": "comments.json",
+        "sha256": "90a3357c7691833528c87b5693bc9575c0078f001ea9a5dbcd6093107fef6bae"
+      },
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json",
+        "file": "definitions.json",
+        "sha256": "3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/README.md",
+        "file": "blair-index.md",
+        "sha256": "60624acf217a65e5f7ac140c4d2d75f00c470b2b1e3883736f7b35c642a6f1f3"
+      }
+    ],
+    "counts": {
+      "official_closed": 100,
+      "unsupported_statement": 30,
+      "official_review": 13,
+      "blair_result": 5,
+      "searchable": 3
+    },
+    "exclusions": [
+      {
+        "id": "255",
+        "status": "blair_result",
+        "blair": {
+          "claim": "counterexample",
+          "source": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/graffiti-255/WowII255.lean"
+        }
+      },
+      {
+        "id": "256",
+        "status": "blair_result",
+        "blair": {
+          "claim": "counterexample",
+          "source": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/graffiti-256/WowII256.lean"
+        }
+      },
+      {
+        "id": "268",
+        "status": "blair_result",
+        "blair": {
+          "claim": "proof",
+          "source": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/graffiti-268/Result.lean"
+        }
+      },
+      {
+        "id": "269",
+        "status": "blair_result",
+        "blair": {
+          "claim": "counterexample",
+          "source": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/graffiti-269/Answer269.lean"
+        }
+      },
+      {
+        "id": "271",
+        "status": "blair_result",
+        "blair": {
+          "claim": "proof",
+          "source": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/graffiti-271/Answer271.lean"
+        }
+      }
+    ],
+    "checked": [
+      {
+        "id": "298",
+        "rule": "annihilation_c4",
+        "formula": "总支配数 ≤ 湮灭数 + 无四环指示量",
+        "status": "eligible_for_experiment",
+        "palomar": {
+          "query": "Graffiti 298",
+          "hits": [],
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+298",
+          "file": "palomar-298.json",
+          "sha256": "752fbb3034937902d4c1e7ab676f7961eb57645ec492c825e9c7f10acd1515bb"
+        },
+        "crossref": {
+          "query": "Graffiti conjecture 298 annihilation number C4-free total domination",
+          "papers": [
+            {
+              "title": "Relating the annihilation number and the total domination number for some graphs",
+              "url": "https://doi.org/10.1016/j.dam.2023.01.018"
+            },
+            {
+              "title": "The annihilation number and the total domination number of a tree-like graph",
+              "url": "https://doi.org/10.1016/j.amc.2020.125240"
+            },
+            {
+              "title": "Relating the total domination number and the annihilation number of cactus graphs and block graphs",
+              "url": "https://doi.org/10.26493/1855-3974.1378.11d"
+            },
+            {
+              "title": "Relating the annihilation number and the total domination number of a tree",
+              "url": "https://doi.org/10.1016/j.dam.2012.09.006"
+            }
+          ],
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+298+annihilation+number+C4-free+total+domination&rows=4&select=title%2CURL",
+          "file": "crossref-298.json",
+          "sha256": "ce085134ff18ce14133e2eef7a5a3ce89430d85ba3383e14ef920834dbabf80d"
+        }
+      },
+      {
+        "id": "299",
+        "rule": "annihilation_degree_two",
+        "formula": "总支配数 ≤ 湮灭数 + 度为二的顶点数",
+        "status": "eligible_for_experiment",
+        "palomar": {
+          "query": "Graffiti 299",
+          "hits": [],
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+299",
+          "file": "palomar-299.json",
+          "sha256": "752fbb3034937902d4c1e7ab676f7961eb57645ec492c825e9c7f10acd1515bb"
+        },
+        "crossref": {
+          "query": "Graffiti conjecture 299 annihilation number degree two total domination",
+          "papers": [
+            {
+              "title": "Relating the annihilation number and the total domination number for some graphs",
+              "url": "https://doi.org/10.1016/j.dam.2023.01.018"
+            },
+            {
+              "title": "A Static Index Number and Out Degree (In Degree) Domination Number of Total Directed Graphs",
+              "url": "https://doi.org/10.13189/ms.2025.130612"
+            },
+            {
+              "title": "The annihilation number and the total domination number of a tree-like graph",
+              "url": "https://doi.org/10.1016/j.amc.2020.125240"
+            },
+            {
+              "title": "Relating the total domination number and the annihilation number of cactus graphs and block graphs",
+              "url": "https://doi.org/10.26493/1855-3974.1378.11d"
+            }
+          ],
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+299+annihilation+number+degree+two+total+domination&rows=4&select=title%2CURL",
+          "file": "crossref-299.json",
+          "sha256": "bf76ee2e14ba15c352e60711b201d0c7af2dc21467453f4b40e92905bc6261fc"
+        }
+      },
+      {
+        "id": "310",
+        "rule": "minimum_transmission",
+        "formula": "总支配数 ≤ 向上取整(1 + 最小顶点距离和 / 3)",
+        "status": "eligible_for_experiment",
+        "palomar": {
+          "query": "Graffiti 310",
+          "hits": [],
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+310",
+          "file": "palomar-310.json",
+          "sha256": "752fbb3034937902d4c1e7ab676f7961eb57645ec492c825e9c7f10acd1515bb"
+        },
+        "crossref": {
+          "query": "Graffiti conjecture 310 minimum total distance transmission total domination",
+          "papers": [
+            {
+              "title": "On a conjecture on total domination in claw-free cubic graphs",
+              "url": "https://doi.org/10.1016/j.disc.2010.07.006"
+            },
+            {
+              "title": "Total Domination and Minimum Degree",
+              "url": "https://doi.org/10.1007/978-1-4614-6525-6_5"
+            },
+            {
+              "title": "Total Social Costs and Benefits of Long-Distance Hydropower Transmission",
+              "url": "https://doi.org/10.1021/acs.est.2c06221.s001"
+            },
+            {
+              "title": "Total domination and the Caccetta–Häggkvist conjecture",
+              "url": "https://doi.org/10.1016/j.disopt.2012.07.004"
+            }
+          ],
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+310+minimum+total+distance+transmission+total+domination&rows=4&select=title%2CURL",
+          "file": "crossref-310.json",
+          "sha256": "b4bbf4145eba373c1cc703f15c305bc4f8a53da065e74083fa7741d41272558a"
+        }
+      }
+    ]
+  },
+  "decision": {
+    "action": "310",
+    "reason": "第 310 题的最小顶点距离和可以直接写成广度优先搜索树各层的深度之和，而树上的总支配集在原图中仍然有效。这样，3 至 7 阶穷举可以直接检验后续证明所用的构造。所列文献标题主要涉及最小度和特定图类的总支配，未显示对这个距离和上界的直接覆盖。零命中只反映本次检索范围。",
+    "approach": "取使距离和最小的顶点为根，构造广度优先搜索树，检验由根和所有有子节点的顶点组成的集合。对每个有子节点的第一层顶点，用它自身的深度 1 和一个子节点的深度 2 支付代价 3。对更深的每个有子节点的顶点，用一个子节点的深度支付代价至少 3。每个子节点只有一个父节点，因此这些计费互不重叠。穷举时可记录构造集合的大小和界的余量。若树只有一层，就取根及其任一邻点，单独核对向上取整后的界。"
+  },
+  "verified_result": {
+    "status": "no_counterexample_in_scope",
+    "coverage": {
+      "3": {
+        "checked": 2,
+        "minimum_slack": 0
+      },
+      "4": {
+        "checked": 6,
+        "minimum_slack": 0
+      },
+      "5": {
+        "checked": 21,
+        "minimum_slack": 0
+      },
+      "6": {
+        "checked": 112,
+        "minimum_slack": 0
+      },
+      "7": {
+        "checked": 853,
+        "minimum_slack": 0
+      }
+    },
+    "checked": 994,
+    "tightest": {
+      "atlas_graph": "G6",
+      "order": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "total_domination": 2,
+      "bound": 2,
+      "slack": 0
+    }
+  },
+  "status": "no_counterexample_in_scope",
+  "proof_attempt": {
+    "review": "pending",
+    "argument": "设 G 是至少有两个顶点的有限连通图，取距离和最小的顶点 r 为根，构造广度优先搜索树，则各顶点深度之和等于最小距离和 τ。若树高至少为 2，令 S 为所有有子节点的顶点组成的集合，则每个非根顶点的父节点都在 S 中，根也有一个属于 S 的子节点，因此 S 是总支配集。对 S 中每个深度为 1 的顶点，取其自身与一个子节点的深度，合计为 3；对 S 中每个深度至少为 2 的顶点，只取一个子节点的深度，至少为 3。所取的子节点因父节点各异而互不相同，且深度均至少为 2，所以与计入的深度为 1 的顶点也不重叠，从而 τ ≥ 3(|S|−1)，得到 γₜ(G) ≤ |S| ≤ 1+τ/3。若树高为 1，根与任一邻点构成大小为 2 的总支配集，而 τ ≥ 1 保证 ⌈1+τ/3⌉ ≥ 2。",
+    "gap": "需独立审查"
+  }
+}

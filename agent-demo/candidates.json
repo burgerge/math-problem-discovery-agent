@@ -1,0 +1,18 @@
+[
+  {
+    "id": "four-machine",
+    "title": "四机确定性在线调度竞争比下界",
+    "status": "ready",
+    "reason": "有可续跑的整数证书、已归档的搜索检查点和两个本地核验器。",
+    "reviewed_on": "2026-12-04",
+    "source": "https://arxiv.org/abs/2611.10440v1"
+  },
+  {
+    "id": "wowii-422c",
+    "title": "Graffiti WOWII 第 422c 题",
+    "status": "prior_result",
+    "reason": "2026-11-27 的查新记录已在 AI Village 的归档中核对到在先反例，演示跳过该候选。",
+    "reviewed_on": "2026-11-27",
+    "source": "https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/5ac66c9bb8e0bcbfd0f813f95f6fe5a51fd9d3bc/README.md"
+  }
+]

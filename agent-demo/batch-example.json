@@ -1,0 +1,545 @@
+{
+  "model": "gpt-6.2-sol",
+  "runs": [
+    {
+      "run": "portfolio-20261205-final",
+      "run_sha256": "46e4498b23ffa9d9eac5a4c680108fb55955c3a0086cfc4e31edd29e00bb9071",
+      "started_at_utc": "2026-12-04T16:11:31.173887+00:00",
+      "candidates": 69,
+      "carried_reviews": 0,
+      "status": "no_candidate_cleared",
+      "batches": [],
+      "priority_review": [
+        {
+          "id": "wowii:298",
+          "decision": {
+            "status": "partial",
+            "evidence": "https://arxiv.org/abs/2111.03298v2",
+            "reason": "题面要求每个至少有三个顶点的有限简单连通图都满足分情形上界：无四环时为 a(G)+1，含四环时为 a(G)。该论文证明拟树满足 γ_t(G)≤a(G)+1，因此覆盖无四环拟树这一子情形。该上界比题面对含四环图的要求多 1，本轮命中也未给出覆盖全部无四环图的证明。"
+          }
+        },
+        {
+          "id": "lts:Erdos151.erdos_151.variants.cliqueFree_four",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/7350",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:Arxiv.math.0608009.poisson_conjecture.variants.dimension_one",
+          "decision": {
+            "status": "partial",
+            "evidence": "https://data.palomar-registry.org/api/v1/results?id=PALOMAR-2026-11-03-000028",
+            "reason": "题面要求在特征零下，每个只有一对正则变量的多项式泊松代数自同态都是自同构。该条目机器验证了 JC_{2n}⇒PC_n，取 n=1 得到以二变量雅可比猜想为前提的结论。本轮命中的反例从两对正则变量起，因而本轮证据只支持相关蕴含与其他维数的结果，未给出 PC₁ 的无条件证明或反例。"
+          }
+        },
+        {
+          "id": "lts:BabaiSeressConjectures.babai_seress_conjecture",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/168584",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "wowii:299",
+          "decision": {
+            "status": "partial",
+            "evidence": "https://arxiv.org/abs/2609.10795v2",
+            "reason": "摘要明确给出最小度恰为 2 的连通图满足 γ_t(G) ≤ a(G)+1。此类图至少有一个度为 2 的顶点，因此该结论推出原命题在这一子情形下成立。原命题还量化到最小度为 1 的图，并要求在没有度为 2 的顶点时满足 γ_t(G) ≤ a(G)。本轮命中材料未给出覆盖原命题全部情形的证明、反例或明确的同题研究。"
+          }
+        },
+        {
+          "id": "lts:Erdos366.erdos_366.variants.weaker",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/168846",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        }
+      ]
+    },
+    {
+      "run": "batch-20261205-live",
+      "run_sha256": "0470ebdb5d26998e825673924929b8e81c9de39d5fed77b5a6b2a74db453b499",
+      "started_at_utc": "2026-12-04T16:35:13.352441+00:00",
+      "candidates": 68,
+      "carried_reviews": 6,
+      "status": "paused",
+      "batches": [
+        {
+          "number": 1,
+          "strata": {
+            "wowii:232": "graph-theory/unmeasured",
+            "lts:Fuglede.FugledeConjecture.variants.dim_1": "analysis/active",
+            "lts:BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set": "computer-science/long-tail",
+            "lts:LovaszPlummerConjecture.sheehan_conjecture": "combinatorics/high"
+          },
+          "verdicts": {
+            "wowii:232": "covered_exact",
+            "lts:Fuglede.FugledeConjecture.variants.dim_1": "existing_work_needs_review",
+            "lts:BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set": "existing_work_needs_review",
+            "lts:LovaszPlummerConjecture.sheehan_conjecture": "existing_work_needs_review"
+          }
+        },
+        {
+          "number": 2,
+          "strata": {
+            "lts:Green39.green_39.variant_theta": "probability/active",
+            "lts:Erdos470.erdos_470.parts.i": "number-theory/high",
+            "lts:Green69.green_69.variants.elekes_szabo": "algebra-geometry/active",
+            "lts:Constant14.c14_le_20": "computer-science/active"
+          },
+          "verdicts": {
+            "lts:Green39.green_39.variant_theta": "covered_exact",
+            "lts:Erdos470.erdos_470.parts.i": "existing_work_needs_review",
+            "lts:Green69.green_69.variants.elekes_szabo": "existing_work_needs_review",
+            "lts:Constant14.c14_le_20": "existing_work_needs_review"
+          }
+        },
+        {
+          "number": 3,
+          "strata": {
+            "lts:mse-2335075": "probability/long-tail",
+            "lts:Constant14.c14_lower_bound_improved": "optimization/active",
+            "lts:WeierstrassCurve.Affine.NumberField.strongBSD": "algebra-geometry/high",
+            "wowii:189": "graph-theory/active"
+          },
+          "verdicts": {
+            "lts:mse-2335075": "platform_result_exists",
+            "lts:Constant14.c14_lower_bound_improved": "existing_work_needs_review",
+            "lts:WeierstrassCurve.Affine.NumberField.strongBSD": "incomplete_search",
+            "wowii:189": "existing_work_needs_review"
+          }
+        }
+      ],
+      "priority_review": [
+        {
+          "id": "wowii:232",
+          "decision": {
+            "status": "covered_exact",
+            "evidence": "https://github.com/FlareZ123/sniper/pull/2229",
+            "reason": "GitHub 摘要明确点名 WOWII 232，并报告了针对原题的证明工作。标题标明半径与周边顶点集偏心率的界不另限图类，与原题对所有至少有两个顶点的有限简单连通图的量词相符。摘要未展示完整不等式和证明，无法逐项核对周边集合偏心率的定义、向上取整及证明步骤，因此判为同题研究，尚不足以判为已解。其余命中分别涉及总支配多项式的根、普通支配数与平均偏心率、其他总支配猜想或天文学，均未明确给出原题下界或证明其子情形。"
+          }
+        },
+        {
+          "id": "lts:Fuglede.FugledeConjecture.variants.dim_1",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/Fuglede.FugledeConjecture.variants.dim_1",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:LovaszPlummerConjecture.sheehan_conjecture",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:Green39.green_39.variant_theta",
+          "decision": {
+            "status": "covered_exact",
+            "evidence": "https://github.com/vincentkoc/solved-conjectures/pull/928",
+            "reason": "该 PR 明确研究修正后的 Green 39 变体，并报告逐项核对了素数趋于无穷的滤子、样本大小与平移预算的取整，以及原命题的全部量词。其已报告的结论是在 1/3<θ≤1/2 时，以高概率约束任何已经实现全覆盖的平移中心集合的扩张性质。原题要求对每个 0<θ≤1/2 存在常数 C>1，使随机样本能用至多 ⌊Cp^(1−θ)⌋ 个平移覆盖全群的概率趋于 1。扩张结论以全覆盖为前提，未建立该预算下覆盖的存在性。PR 摘要也明确称原极限仍是开放的，因此本轮材料支持同题研究的判定。"
+          }
+        },
+        {
+          "id": "lts:Erdos470.erdos_470.parts.i",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.i",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:Green69.green_69.variants.elekes_szabo",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/Green69.green_69.variants.elekes_szabo",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:Constant14.c14_le_20",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/37075",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:mse-2335075",
+          "decision": {
+            "status": "platform_result_exists",
+            "evidence": "https://lefttosolve.com/p/mse-2335075",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:Constant14.c14_lower_bound_improved",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/Constant14.c14_lower_bound_improved",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:WeierstrassCurve.Affine.NumberField.strongBSD",
+          "decision": {
+            "status": "incomplete_search",
+            "evidence": "none",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "wowii:189",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture189.conjecture189",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        }
+      ]
+    },
+    {
+      "run": "batch-20261205-verified",
+      "run_sha256": "12a56af3730eb2f272d8dfc13ba1b97e2f13501c3ad4088712bc22a8af21db60",
+      "started_at_utc": "2026-12-04T16:38:56.659990+00:00",
+      "candidates": 71,
+      "carried_reviews": 17,
+      "status": "no_counterexample_in_scope",
+      "batches": [
+        {
+          "number": 1,
+          "strata": {
+            "wowii:344": "graph-theory/unmeasured",
+            "lts:wp-ibragimov-iosifescu-conjecture-for-mixing-sequences": "probability/high",
+            "lts:WeierstrassCurve.Affine.NumberField.strongBSD": "algebra-geometry/high",
+            "lts:Erdos723.erdos_723.variants.eq_12": "combinatorics/active"
+          },
+          "verdicts": {
+            "wowii:344": "no_exact_match",
+            "lts:wp-ibragimov-iosifescu-conjecture-for-mixing-sequences": "covered_exact",
+            "lts:WeierstrassCurve.Affine.NumberField.strongBSD": "partial",
+            "lts:Erdos723.erdos_723.variants.eq_12": "existing_work_needs_review"
+          }
+        }
+      ],
+      "priority_review": [
+        {
+          "id": "wowii:344",
+          "decision": {
+            "status": "no_exact_match",
+            "evidence": "none",
+            "reason": "原题对所有至少有三个顶点的有限树给出总支配数上界，右端使用补图的湮灭数，并加上叶及其邻居诱导子图的连通分量数再减一。相关命中分别涉及树自身的湮灭数、定位总支配数，或图及其补图的总支配参数。所给材料未显示这些文献证明了该不等式或明确覆盖了它的某个子情形。此判断仅限本轮查询。"
+          }
+        },
+        {
+          "id": "lts:wp-ibragimov-iosifescu-conjecture-for-mixing-sequences",
+          "decision": {
+            "status": "covered_exact",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/12053",
+            "reason": "提交指向同一题目，形式化目标是在逐项可测、严格平稳、φ 混合、首项具有有限二阶矩且部分和方差趋于无穷的条件下，对每个实数阈值证明中心化并按标准差归一化的部分和分布函数收敛到标准正态分布函数。提交摘要明确记载主定理的证明体仍留有一个 `sorry`（证明占位符）。两篇同名论文的题名也不足以确认它们给出了这一完整命题的证明或反例。"
+          }
+        },
+        {
+          "id": "lts:WeierstrassCurve.Affine.NumberField.strongBSD",
+          "decision": {
+            "status": "partial",
+            "evidence": "https://github.com/millennium-palestine/millennium-problems-for-palestine/issues/19",
+            "reason": "该命中讨论有理数域上椭圆曲线的秩等式，并列出解析秩为 0 或 1 的已知情形。原题的范围是数域上的椭圆曲线，强形式还要求 L 函数在 s = 1 处的首项系数满足算术公式。另有工单准确点名同一 Lean 目标，报告调节子所依赖的 Mordell–Weil 有限生成性实例含有证明占位符。该工单提供的是形式化依赖诊断，未给出强形式的数学证明、反例或待审数学结果。"
+          }
+        },
+        {
+          "id": "lts:Erdos723.erdos_723.variants.eq_12",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/16545",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        }
+      ]
+    },
+    {
+      "run": "batch-20261205-343",
+      "run_sha256": "9926b7029e0cafe1d11e682edb51de94baf618ef911ca47e8e7c0fccffd5a7d3",
+      "started_at_utc": "2026-12-04T16:41:23.208995+00:00",
+      "candidates": 72,
+      "carried_reviews": 20,
+      "status": "no_counterexample_in_scope",
+      "batches": [
+        {
+          "number": 1,
+          "strata": {
+            "wowii:343": "graph-theory/unmeasured",
+            "lts:oeis-a000009": "number-theory/active",
+            "lts:LamLitt.lam_litt.variants.integrality_implies_algebraicity": "algebra-geometry/long-tail",
+            "lts:SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture": "combinatorics/high"
+          },
+          "verdicts": {
+            "wowii:343": "no_exact_match",
+            "lts:oeis-a000009": "existing_work_needs_review",
+            "lts:LamLitt.lam_litt.variants.integrality_implies_algebraicity": "covered_exact",
+            "lts:SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture": "existing_work_needs_review"
+          }
+        }
+      ],
+      "priority_review": [
+        {
+          "id": "wowii:343",
+          "decision": {
+            "status": "no_exact_match",
+            "evidence": "https://arxiv.org/abs/2111.03298v2",
+            "reason": "原题对每棵至少有三个顶点且含度为二顶点的有限树 T，要求 γₜ(T) ≤ a(补图 T) + ⌈c/2⌉，其中 c 是度为二顶点诱导子图的分量数。命中摘要提到树上已证的 γₜ(T) ≤ a(T) + 1，使用原树的湮灭数和固定加项。所给命中没有明确证明原题的任何子情形，也没有给出同题证明、反例或待审结果。结论仅限本轮提供的命中。"
+          }
+        },
+        {
+          "id": "lts:oeis-a000009",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/163604",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        },
+        {
+          "id": "lts:LamLitt.lam_litt.variants.integrality_implies_algebraicity",
+          "decision": {
+            "status": "covered_exact",
+            "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/168344",
+            "reason": "该提交的标题匹配形式化命题标识，并直接指向同一变体。该变体量化任意阶数 n、任意有理系数形式幂级数 f 和相应的有理函数 g，假设 f 满足指定代数常微分方程，且所有系数同属某个固定的 ℤ[1/N]，结论是 f 在 ℚ[z] 上代数。提交记录表明已有针对同题的工作，所给摘要未提供可核验的证明或反例。其他命中涉及猜想的形式化收录、原平台题面或特殊方程类。"
+          }
+        },
+        {
+          "id": "lts:SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture",
+          "decision": {
+            "status": "existing_work_needs_review",
+            "evidence": "https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture",
+            "reason": "站点状态或检索完整性触发复查"
+          }
+        }
+      ]
+    }
+  ],
+  "solution": {
+    "id": "wowii:343",
+    "attention": {
+      "tier": "unmeasured",
+      "fame": null,
+      "live_agents": null,
+      "prize": null,
+      "landmark": false
+    },
+    "priority_review": {
+      "id": "wowii:343",
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 0,
+          "hits": [],
+          "url": "https://api.github.com/search/issues?q=%28%22Graffiti+conjecture+343%22+OR+%22WOWII+343%22+OR+%22GraphConjecture343%22+OR+%22Graffiti.pc+343%22%29+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-1-github.json",
+          "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 1,
+          "hits": [
+            {
+              "title": "Relating the total domination number and the annihilation number for quasi-trees and some composite graphs",
+              "url": "https://arxiv.org/abs/2111.03298v2",
+              "summary": "The total domination number $γ_{t}(G)$ of a graph $G$ is the cardinality of a smallest set $D\\subseteq V(G)$ such that each vertex of $G$ has a neighbor in $D$. The annihilation number $a(G)$ of $G$ is the largest integer $k$ such that there exist $k$ different vertices in $G$ with the degree sum at most $m(G)$. It is conjectured that $γ_{t}(G)\\leq a(G)+1$ holds for every nontrivial connected graph $G$. The conjecture has been proved for graphs with minimum degree at least $3$, trees, certain tree-like graphs, block graphs, and cactus graphs. In the main result of this paper it is proved that the conjecture holds for quasi-trees. The conjecture is verified also for some graph constructions including bijection graphs, Mycielskians, and the newly introduced universally-identifying graphs."
+            }
+          ],
+          "url": "https://export.arxiv.org/api/query?search_query=all%3A%22total+domination%22+AND+all%3A%22annihilation%22+AND+%28all%3A%22complement%22+OR+all%3A%22trees%22%29&max_results=8",
+          "file": "coverage-1-arxiv.xml",
+          "sha256": "e3ff209561f2806a735dce390520e24f57eb81497e340cf26119d219df3a1bd2"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 0,
+          "hits": [],
+          "url": "https://lefttosolve.com/api/problems?source=Written+on+the+Wall+II&q=343&limit=10&full=1",
+          "file": "coverage-1-left_to_solve.json",
+          "sha256": "cba25bf9e5a6441abf7f3adaa1bcb2c60633a61351ddd25082f49437b3403cba"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 0,
+          "hits": [],
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+conjecture+343",
+          "file": "coverage-1-palomar.json",
+          "sha256": "52798619efd7a86eca8d7ebdbfd380f01c33b41d65071d239dd8b41df431b388"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 4,
+          "hits": [
+            {
+              "title": "The annihilation number and the total domination number of a tree-like graph",
+              "url": "https://doi.org/10.1016/j.amc.2020.125240"
+            },
+            {
+              "title": "Relating the annihilation number and the total domination number of a tree",
+              "url": "https://doi.org/10.1016/j.dam.2012.09.006"
+            },
+            {
+              "title": "Bounding the locating-total domination number of a tree in terms of its annihilation number",
+              "url": "https://doi.org/10.7151/dmgt.2063"
+            },
+            {
+              "title": "Total domination and total domination subdivision number of a graph and its complement",
+              "url": "https://doi.org/10.1016/j.disc.2007.07.088"
+            }
+          ],
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+343+total+domination+tree+complement+annihilation+number+degree+two+components&rows=4&select=title%2CURL",
+          "file": "coverage-1-crossref.json",
+          "sha256": "f7c5cc4e86dc52141e8a33ea11409583a17208424bc21d3438919f38137081f3"
+        }
+      ],
+      "topic_query_missing": false,
+      "decision": {
+        "status": "no_exact_match",
+        "evidence": "https://arxiv.org/abs/2111.03298v2",
+        "reason": "原题对每棵至少有三个顶点且含度为二顶点的有限树 T，要求 γₜ(T) ≤ a(补图 T) + ⌈c/2⌉，其中 c 是度为二顶点诱导子图的分量数。命中摘要提到树上已证的 γₜ(T) ≤ a(T) + 1，使用原树的湮灭数和固定加项。所给命中没有明确证明原题的任何子情形，也没有给出同题证明、反例或待审结果。结论仅限本轮提供的命中。"
+      }
+    },
+    "official_and_worklog_sources": [
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json",
+        "file": "conjectures.json",
+        "sha256": "aebcc3c498ad15e5ddd374d314eee05e05d8226b3b2209b2e948b27b4b61dd3d"
+      },
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json",
+        "file": "comments.json",
+        "sha256": "90a3357c7691833528c87b5693bc9575c0078f001ea9a5dbcd6093107fef6bae"
+      },
+      {
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json",
+        "file": "definitions.json",
+        "sha256": "3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/derekblair/math-proofs/af6904cc3fa537b5c4dcea9561b24b69177c6ee1/research/lean-verified-2026-11-25/README.md",
+        "file": "blair-index.md",
+        "sha256": "60624acf217a65e5f7ac140c4d2d75f00c470b2b1e3883736f7b35c642a6f1f3"
+      },
+      {
+        "url": "https://gitlab.com/ai-village-agents/village/graffiti-verification/-/raw/main/README.md",
+        "file": "village-index.md",
+        "sha256": "213d0945609c8882e3800d3ae13024cc3c1ab1e29ba5a2a83eb72a5c2ec991dc"
+      }
+    ],
+    "codex_selection_reason": "选择 WOWII 343。关注度尚未测量。计算难度方面，单棵树的总支配数可用树上动态规划精确求出，扩大穷举范围的主要成本是非同构树的数量增长。整体证明难度仍未确定。",
+    "verification": {
+      "status": "no_counterexample_in_scope",
+      "coverage": {
+        "3": {
+          "checked": 1,
+          "minimum_slack": 1
+        },
+        "4": {
+          "checked": 1,
+          "minimum_slack": 1
+        },
+        "5": {
+          "checked": 2,
+          "minimum_slack": 1
+        },
+        "6": {
+          "checked": 4,
+          "minimum_slack": 0
+        },
+        "7": {
+          "checked": 9,
+          "minimum_slack": 0
+        },
+        "8": {
+          "checked": 19,
+          "minimum_slack": 0
+        },
+        "9": {
+          "checked": 42,
+          "minimum_slack": 0
+        },
+        "10": {
+          "checked": 96,
+          "minimum_slack": 0
+        },
+        "11": {
+          "checked": 221,
+          "minimum_slack": 0
+        },
+        "12": {
+          "checked": 525,
+          "minimum_slack": 0
+        }
+      },
+      "checked": 920,
+      "tightest": {
+        "atlas_graph": "tree-6",
+        "order": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "total_domination": 4,
+        "bound": 4,
+        "slack": 0
+      }
+    },
+    "certificate_sha256": "482542d13c90b03cb8656aaba2e0c97d4930adbbab4b74355071340d1c100b5a",
+    "automatic_proof_status": "草稿仍有缺口，保存在原始运行记录。仅采用执行器独立核验所得的计算范围和数据。",
+    "proof": "wowii-343-proof.md",
+    "proof_review": {
+      "verdict": "valid",
+      "assessment": "按文中给出的题设和不等式，证明成立。逐步核对如下。\n\n1. 补图有 \\((n-1)(n-2)/2\\) 条边，平均度为 \\((n-1)(n-2)/n\\)。最小的 \\(m=\\lfloor n/2\\rfloor\\) 个度数的平均值至多为全图平均度，因此它们的度数和至多为 \\((2m/n)|E(\\overline T)|\\le |E(\\overline T)|\\)。故 \\(A(\\overline T)\\ge m\\)。\n2. Rall 定理适用于这里的树。\\(T\\) 无孤立顶点，且 \\(P\\) 是最大开邻域打包，因此 \\(\\gamma_t(T)=|P|\\)。开邻域两两不交也意味着每个顶点最多有一个邻居属于 \\(P\\)，所以 \\(T[P]\\) 的分量只能是孤立顶点或单边。\n3. 对不同的 \\(u,v\\in P\\)，集合 \\(N_T(u)\\setminus P\\) 与 \\(N_T(v)\\setminus P\\) 仍不交，故分量内和跨分量的贡献都可相加。单边两个端点各扣除对方一次，贡献恰为 \\(\\deg_T(u)+\\deg_T(v)-2\\)。三阶及以上的树没有叶与叶相连的边，因此只有度数为 \\((1,2)\\) 的边比其顶点数少贡献一个外邻居，推出 \\(2|P|\\le n+t\\)。\n4. 度为二的顶点所诱导的每个路径分量恰有两条连向分量外的边。单顶点分量的两条边都接在同一顶点上。若这两条边都连向叶，该分量连同两叶便构成整棵树。因此有分支顶点时 \\(t\\le c\\)，且取整不等式 \\(\\lfloor(n+c)/2\\rfloor\\le\\lfloor n/2\\rfloor+\\lceil c/2\\rceil\\) 成立。整棵树为路径时，\\(c=1\\) 且 \\(t\\le2\\)，所得上界正是 \\(\\lfloor n/2\\rfloor+1\\)。\n5. 三阶树 \\(P_3\\) 的两条端边共用中点，最多只有一条能计入 \\(t\\)，所以路径分支采用的 \\(t\\le2\\) 依然有效。此时 \\(\\gamma_t(P_3)=2\\)，补图的度序列为 \\((0,1,1)\\)，故 \\(A(\\overline{P_3})=2\\)。原不等式为 \\(2\\le3\\)。"
+    }
+  },
+  "prior_work_review": {
+    "wowii:232": {
+      "status": "covered_exact",
+      "evidence": "https://github.com/FlareZ123/sniper/pull/2229"
+    },
+    "wowii:344": {
+      "status": "derived_from_prior",
+      "evidence": "https://math1um.github.io/Research/r08.pdf#page=3",
+      "argument": "设 k 是支撑顶点诱导子图的分量数，I 是其中孤立顶点数。叶及邻居诱导子图也有 k 个分量。旧定理给出 γₜ ≤ ⌊(n+I)/2⌋，而补图湮灭数至少为 ⌊n/2⌋。当 k≥2 时，⌈I/2⌉≤k−1。当 k=1 且有多个支撑顶点时 I=0。只有一个支撑顶点时为星形，γₜ=2，补图湮灭数在 n≥4 时至少为 2，在 n=3 时直接得 2。"
+    }
+  }
+}

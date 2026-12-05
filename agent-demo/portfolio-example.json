@@ -1,0 +1,355 @@
+{
+  "started_at_utc": "2026-12-04T16:11:31.173887+00:00",
+  "model": "gpt-6.2-sol",
+  "status": "no_candidate_cleared",
+  "full_run_sha256": "46e4498b23ffa9d9eac5a4c680108fb55955c3a0086cfc4e31edd29e00bb9071",
+  "catalogue_candidates": 69,
+  "strata": {
+    "algebra-geometry/active": 4,
+    "algebra-geometry/high": 4,
+    "algebra-geometry/long-tail": 3,
+    "analysis/active": 8,
+    "combinatorics/active": 4,
+    "combinatorics/high": 8,
+    "computer-science/active": 3,
+    "computer-science/high": 4,
+    "computer-science/long-tail": 2,
+    "graph-theory/active": 4,
+    "graph-theory/unmeasured": 3,
+    "number-theory/active": 6,
+    "number-theory/high": 6,
+    "optimization/active": 4,
+    "probability/active": 8,
+    "probability/high": 1,
+    "probability/long-tail": 3
+  },
+  "catalogue_decisions": {
+    "candidate": 66,
+    "local_result_exists": 1,
+    "platform_result_exists": 2
+  },
+  "query_plans": {
+    "lts:Erdos151.erdos_151.variants.cliqueFree_four": [
+      "K4-free graphs",
+      "clique transversal number"
+    ],
+    "lts:Arxiv.math.0608009.poisson_conjecture.variants.dimension_one": [
+      "Poisson polynomial algebras",
+      "invertibility of Poisson endomorphisms"
+    ],
+    "lts:BabaiSeressConjectures.babai_seress_conjecture": [
+      "finite simple groups",
+      "polylogarithmic Cayley diameter"
+    ],
+    "lts:Erdos366.erdos_366.variants.weaker": [
+      "full integers",
+      "consecutive pairs"
+    ]
+  },
+  "priority_review_counts": {
+    "partial": 3,
+    "existing_work_needs_review": 3
+  },
+  "priority_review": [
+    {
+      "id": "wowii:298",
+      "decision": {
+        "status": "partial",
+        "evidence": "https://arxiv.org/abs/2111.03298v2",
+        "reason": "题面要求每个至少有三个顶点的有限简单连通图都满足分情形上界：无四环时为 a(G)+1，含四环时为 a(G)。该论文证明拟树满足 γ_t(G)≤a(G)+1，因此覆盖无四环拟树这一子情形。该上界比题面对含四环图的要求多 1，本轮命中也未给出覆盖全部无四环图的证明。"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://api.github.com/search/issues?q=%22Graffiti+conjecture+298%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-1-github.json",
+          "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 2,
+          "url": "https://export.arxiv.org/api/query?search_query=all%3A%22total+domination%22+AND+all%3A%22annihilation+number%22&max_results=8",
+          "file": "coverage-1-arxiv.xml",
+          "sha256": "94fe9f7c046ebdeebd000220a3535c4d79900a2b4c436184399f3baad41073af"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://lefttosolve.com/api/problems?source=Written+on+the+Wall+II&q=298&limit=10&full=1",
+          "file": "coverage-1-left_to_solve.json",
+          "sha256": "cba25bf9e5a6441abf7f3adaa1bcb2c60633a61351ddd25082f49437b3403cba"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+conjecture+298",
+          "file": "coverage-1-palomar.json",
+          "sha256": "1df171d85585f9941964a144590e9dc1b376da22064606a37da0687e4d53ac02"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 4,
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+298+annihilation+number+C4-free+total+domination&rows=4&select=title%2CURL",
+          "file": "coverage-1-crossref.json",
+          "sha256": "17d41eed42477d3eeb0cdfb57de26570cfb358b7ef949c732cc7c1c5536927ef"
+        }
+      ]
+    },
+    {
+      "id": "lts:Erdos151.erdos_151.variants.cliqueFree_four",
+      "decision": {
+        "status": "existing_work_needs_review",
+        "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/7350",
+        "reason": "站点状态或检索完整性触发复查"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 145,
+          "url": "https://api.github.com/search/issues?q=%22Erd%C5%91s+Problem+151%22+OR+%22Erdos151.erdos_151.variants.cliqueFree_four%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-2-github.json",
+          "sha256": "89037c0ce7bdd32db63e9b0180277e0a3a4998722162e08b5a8e6db8e14ff2ab"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22Erd%C5%91s+Problem+151%22%29+OR+%28all%3A%22K4-free+graphs%22+AND+%28all%3A%22clique+transversal+number%22+OR+all%3A%22transversal%22%29%29&max_results=8",
+          "file": "coverage-2-arxiv.xml",
+          "sha256": "36c9b0d4a827cf70999427cde4c992b1592bc13241ec2ab5bf7521c03340e900"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 1,
+          "url": "https://lefttosolve.com/api/problems/Erdos151.erdos_151.variants.cliqueFree_four",
+          "file": "coverage-2-left_to_solve.json",
+          "sha256": "d79a3233947950023800501881f72994808c59a24812e52de7271139cbc87245"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 1,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Erd%C5%91s+Problem+151",
+          "file": "coverage-2-palomar.json",
+          "sha256": "27f7f88a6b9c18a8f2973a4b1cec2ca1ba1ce70b6d01658c9729eb3244fe3534"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 4,
+          "url": "https://api.crossref.org/works?query.bibliographic=Erd%C5%91s+Problem+151+K4-free+graphs+clique+transversal+number&rows=4&select=title%2CURL",
+          "file": "coverage-2-crossref.json",
+          "sha256": "f31d163a617c5155712586b483292fce1ecabb5b20590872d54b055f62d1ee9a"
+        }
+      ]
+    },
+    {
+      "id": "lts:Arxiv.math.0608009.poisson_conjecture.variants.dimension_one",
+      "decision": {
+        "status": "partial",
+        "evidence": "https://data.palomar-registry.org/api/v1/results?id=PALOMAR-2026-11-03-000028",
+        "reason": "题面要求在特征零下，每个只有一对正则变量的多项式泊松代数自同态都是自同构。该条目机器验证了 JC_{2n}⇒PC_n，取 n=1 得到以二变量雅可比猜想为前提的结论。本轮命中的反例从两对正则变量起，因而本轮证据只支持相关蕴含与其他维数的结果，未给出 PC₁ 的无条件证明或反例。"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 39,
+          "url": "https://api.github.com/search/issues?q=%22The+Poisson+Conjecture%22+OR+%22Arxiv.math.0608009.poisson_conjecture.variants.dimension_one%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-3-github.json",
+          "sha256": "a1e6eb592a413f368c47a3d3c7b36615b066a732c3865e332ef847e8fc2bbf96"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 3,
+          "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22The+Poisson+Conjecture%22%29+OR+%28all%3A%22Poisson+polynomial+algebras%22+AND+%28all%3A%22invertibility+of+Poisson+endomorphisms%22+OR+all%3A%22endomorphisms%22%29%29&max_results=8",
+          "file": "coverage-3-arxiv.xml",
+          "sha256": "79f87801d7a524806731f539cf24b4554f3a3b464e51288e7fe69f81ef69880e"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 1,
+          "url": "https://lefttosolve.com/api/problems/Arxiv.math.0608009.poisson_conjecture.variants.dimension_one",
+          "file": "coverage-3-left_to_solve.json",
+          "sha256": "f31e047c63cd4c923ca81bcf674c16ad2b6ce34ebbc85185f82c7e7b8ad64f18"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 4,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=The+Poisson+Conjecture",
+          "file": "coverage-3-palomar.json",
+          "sha256": "e14b17eed5fcd75c8e65a76b52165523ccf7b0d8fd9b2aae49bccd35d015b9df"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 3,
+          "url": "https://api.crossref.org/works?query.bibliographic=The+Poisson+Conjecture+Poisson+polynomial+algebras+invertibility+of+Poisson+endomorphisms&rows=4&select=title%2CURL",
+          "file": "coverage-3-crossref.json",
+          "sha256": "eab2695f1062549fff868cc4532c5bbe4db36ce3c01109f5be8cb4b06ad61666"
+        }
+      ]
+    },
+    {
+      "id": "lts:BabaiSeressConjectures.babai_seress_conjecture",
+      "decision": {
+        "status": "existing_work_needs_review",
+        "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/168584",
+        "reason": "站点状态或检索完整性触发复查"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 13,
+          "url": "https://api.github.com/search/issues?q=%22Babai+Seress+Conjecture%22+OR+%22BabaiSeressConjectures.babai_seress_conjecture%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-4-github.json",
+          "sha256": "724dad5ec12c1731d8d487bc0afb8ce3e388962fae0c677e73730bbdf0834b7b"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 28,
+          "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22Babai+Seress+Conjecture%22%29+OR+%28all%3A%22finite+simple+groups%22+AND+%28all%3A%22polylogarithmic+Cayley+diameter%22+OR+all%3A%22diameter%22%29%29&max_results=8",
+          "file": "coverage-4-arxiv.xml",
+          "sha256": "f2412c29accdd3b525d26c21f59e3d6aa0ec20571e4203a158d5f729be0fbac5"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 1,
+          "url": "https://lefttosolve.com/api/problems/BabaiSeressConjectures.babai_seress_conjecture",
+          "file": "coverage-4-left_to_solve.json",
+          "sha256": "39c15fc673aac3c0e22d1f9efc6f84ecd00b68bee0b1fe4e7db037c633b5fbb2"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Babai+Seress+Conjecture",
+          "file": "coverage-4-palomar.json",
+          "sha256": "1df171d85585f9941964a144590e9dc1b376da22064606a37da0687e4d53ac02"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 4,
+          "url": "https://api.crossref.org/works?query.bibliographic=Babai+Seress+Conjecture+finite+simple+groups+polylogarithmic+Cayley+diameter&rows=4&select=title%2CURL",
+          "file": "coverage-4-crossref.json",
+          "sha256": "58d220db646db2fc0273397e9831602d5df615840c251e426fa16dd647cf5a48"
+        }
+      ]
+    },
+    {
+      "id": "wowii:299",
+      "decision": {
+        "status": "partial",
+        "evidence": "https://arxiv.org/abs/2609.10795v2",
+        "reason": "摘要明确给出最小度恰为 2 的连通图满足 γ_t(G) ≤ a(G)+1。此类图至少有一个度为 2 的顶点，因此该结论推出原命题在这一子情形下成立。原命题还量化到最小度为 1 的图，并要求在没有度为 2 的顶点时满足 γ_t(G) ≤ a(G)。本轮命中材料未给出覆盖原命题全部情形的证明、反例或明确的同题研究。"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://api.github.com/search/issues?q=%22Graffiti+conjecture+299%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-5-github.json",
+          "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 2,
+          "url": "https://export.arxiv.org/api/query?search_query=all%3A%22total+domination%22+AND+all%3A%22annihilation+number%22&max_results=8",
+          "file": "coverage-5-arxiv.xml",
+          "sha256": "94fe9f7c046ebdeebd000220a3535c4d79900a2b4c436184399f3baad41073af"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://lefttosolve.com/api/problems?source=Written+on+the+Wall+II&q=299&limit=10&full=1",
+          "file": "coverage-5-left_to_solve.json",
+          "sha256": "cba25bf9e5a6441abf7f3adaa1bcb2c60633a61351ddd25082f49437b3403cba"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+conjecture+299",
+          "file": "coverage-5-palomar.json",
+          "sha256": "1df171d85585f9941964a144590e9dc1b376da22064606a37da0687e4d53ac02"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 4,
+          "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+299+annihilation+number+degree+two+total+domination&rows=4&select=title%2CURL",
+          "file": "coverage-5-crossref.json",
+          "sha256": "47248b6ff281d6456e2ad213984f3d3f6f8ddb038e0d04cabe4aa415c1c4a6bd"
+        }
+      ]
+    },
+    {
+      "id": "lts:Erdos366.erdos_366.variants.weaker",
+      "decision": {
+        "status": "existing_work_needs_review",
+        "evidence": "https://github.com/lefttosolve2/open-math-agents/pull/168846",
+        "reason": "站点状态或检索完整性触发复查"
+      },
+      "lookups": [
+        {
+          "platform": "github",
+          "status": "completed",
+          "reported_hits": 89,
+          "url": "https://api.github.com/search/issues?q=%22Erd%C5%91s+Problem+366%22+OR+%22Erdos366.erdos_366.variants.weaker%22+in%3Atitle%2Cbody&per_page=6",
+          "file": "coverage-6-github.json",
+          "sha256": "5bcd87a4d3f100f0211cf23ef776a585d086d226c1fd9873d7e0fe75490c972f"
+        },
+        {
+          "platform": "arxiv",
+          "status": "completed",
+          "reported_hits": 5,
+          "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22Erd%C5%91s+Problem+366%22%29+OR+%28all%3A%22full+integers%22+AND+%28all%3A%22consecutive+pairs%22+OR+all%3A%22pairs%22%29%29&max_results=8",
+          "file": "coverage-6-arxiv.xml",
+          "sha256": "e0a65a68029f3f7c00a0402c81f664f1bbcedb262b8b81a1e92d071f32aaa77a"
+        },
+        {
+          "platform": "left_to_solve",
+          "status": "completed",
+          "reported_hits": 1,
+          "url": "https://lefttosolve.com/api/problems/Erdos366.erdos_366.variants.weaker",
+          "file": "coverage-6-left_to_solve.json",
+          "sha256": "4bd76a99c3bcb5a3bbface971a30b1303bd2e5f9cc84d3d2fe4e455da4ba80bd"
+        },
+        {
+          "platform": "palomar",
+          "status": "completed",
+          "reported_hits": 0,
+          "url": "https://data.palomar-registry.org/api/v1/results?q=Erd%C5%91s+Problem+366",
+          "file": "coverage-6-palomar.json",
+          "sha256": "1df171d85585f9941964a144590e9dc1b376da22064606a37da0687e4d53ac02"
+        },
+        {
+          "platform": "crossref",
+          "status": "completed",
+          "reported_hits": 3,
+          "url": "https://api.crossref.org/works?query.bibliographic=Erd%C5%91s+Problem+366+full+integers+consecutive+pairs&rows=4&select=title%2CURL",
+          "file": "coverage-6-crossref.json",
+          "sha256": "f630870f30d5512e008cd7683dcc4b7ca4ff00d8dd273b723ef429c33c5f18b0"
+        }
+      ]
+    }
+  ]
+}

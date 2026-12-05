@@ -23,6 +23,10 @@ Jobs have positive integer processing times and arrive one at a time. The algori
 
 Independent replay of the strongest certificate checks 1,911 symmetry-reduced states and 44,555 states with labelled machines. The search experiments compare early branching with reoptimizing a common prefix. [Controlled comparisons](README.zh-CN.md#提前分支的效果) · [Search code](model/branch_search.py)
 
+## Codex Agent 演示
+
+从 MathOverflow、Left to Solve 和 WOWII 按领域和关注度分批找原题，跨 GitHub、arXiv 等平台查新，再由 Codex 选题、尝试求解并复审。仓库同时保留四机证书与此前的数学结果。 [运行入口](agent-demo/README.md) · [数学结果与核验索引](agent-demo/RESULTS.md)
+
 ## Verification
 
 The two certificates have Lean 4 proof projects. The main statement `FourMachine.allChoicesBound` covers all machine choices and compares the online makespan against the offline optimum. The strict comparison with the previous bound is checked separately. The search trajectories are documented as computational experiments. [Main kernel replay](main-proof/kernel.log) · [Compact kernel replay](compact-proof/kernel.log)

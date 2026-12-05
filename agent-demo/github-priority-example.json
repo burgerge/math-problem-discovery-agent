@@ -1,0 +1,115 @@
+{
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-05",
+  "id": "wowii:343",
+  "observation": {
+    "candidates": [
+      {
+        "id": "wowii:343",
+        "rule": "complement_annihilation_degree_two_components",
+        "formula": "总支配数 ≤ 补图的湮灭数 + 向上取整(度为二顶点诱导子图的分量数 / 2)",
+        "problem_id": "343",
+        "title": "WOWII 343 · 总支配数 ≤ 补图的湮灭数 + 向上取整(度为二顶点诱导子图的分量数 / 2)",
+        "statement": "有至少三个顶点、且有度为二顶点的有限树。总支配数 ≤ 补图的湮灭数 + 向上取整(度为二顶点诱导子图的分量数 / 2)。",
+        "formal_statement": "",
+        "source": "wowii",
+        "native_id": null,
+        "erdos_number": null,
+        "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json",
+        "original_url": null,
+        "domains": [
+          "graph-theory"
+        ],
+        "attention": {
+          "tier": "unmeasured",
+          "fame": null,
+          "live_agents": null,
+          "prize": null,
+          "landmark": false
+        },
+        "source_status": "open",
+        "platform_solved": false,
+        "platform_reduction": false,
+        "difficulty": null,
+        "topic_search": "total domination tree complement annihilation number degree two components",
+        "source_urls": [
+          "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json"
+        ],
+        "catalogue_decision": "candidate"
+      }
+    ]
+  },
+  "lookups": [
+    {
+      "platform": "github",
+      "url": "https://api.github.com/search/issues?q=%28%22Graffiti+conjecture+343%22+OR+%22WOWII+343%22+OR+%22GraphConjecture343%22+OR+%22Graffiti.pc+343%22%29+in%3Atitle%2Cbody&per_page=6",
+      "status": "completed",
+      "reported_hits": 0
+    },
+    {
+      "platform": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=all%3A%22total+domination%22+AND+all%3A%22annihilation%22+AND+%28all%3A%22complement%22+OR+all%3A%22trees%22%29&max_results=8",
+      "status": "completed",
+      "reported_hits": 1
+    },
+    {
+      "platform": "left_to_solve",
+      "url": "https://lefttosolve.com/api/problems?source=Written+on+the+Wall+II&q=343&limit=10&full=1",
+      "status": "completed",
+      "reported_hits": 0
+    },
+    {
+      "platform": "palomar",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Graffiti+conjecture+343",
+      "status": "completed",
+      "reported_hits": 0
+    },
+    {
+      "platform": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=Graffiti+conjecture+343+total+domination+tree+complement+annihilation+number+degree+two+components&rows=4&select=title%2CURL",
+      "status": "completed",
+      "reported_hits": 4
+    },
+    {
+      "platform": "github_repositories",
+      "url": "https://api.github.com/search/repositories?q=%22WOWII%22+%22343%22+in%3Aname%2Cdescription%2Creadme&per_page=4",
+      "status": "completed",
+      "reported_hits": 3,
+      "search_limit": 4,
+      "repositories_read": 4
+    }
+  ],
+  "repository_evidence": [
+    {
+      "title": "Estereg/math-results/graffiti-343/README.md",
+      "url": "https://github.com/Estereg/math-results/blob/a6c173a3a5ebd3d320e59e44457c328b044c7127/graffiti-343/README.md",
+      "commit": "a6c173a3a5ebd3d320e59e44457c328b044c7127",
+      "commit_date": "2026-12-03T03:07:16Z",
+      "source_sha256": "4fde0854d37089b33adaebc92f2e905fe974b253ce99058875ceb1d652f94e8e"
+    },
+    {
+      "title": "Estereg/math-results/graffiti-343/paper/graffiti343.tex",
+      "url": "https://github.com/Estereg/math-results/blob/a6c173a3a5ebd3d320e59e44457c328b044c7127/graffiti-343/paper/graffiti343.tex",
+      "commit": "a6c173a3a5ebd3d320e59e44457c328b044c7127",
+      "commit_date": "2026-12-03T03:07:16Z",
+      "source_sha256": "fd0e658f284d16d09c2d6db68c6c829e2a1b7d76815bca975653fa07a1d1fb74"
+    },
+    {
+      "title": "levzzz5154/open-problems-lean/Graffiti343.lean",
+      "url": "https://github.com/levzzz5154/open-problems-lean/blob/5fac952e5ea3aebe76ece3fc5f32999e99a34d87/Graffiti343.lean",
+      "commit": "5fac952e5ea3aebe76ece3fc5f32999e99a34d87",
+      "commit_date": "2026-11-27T14:24:54Z",
+      "source_sha256": "dd8b0b158bc59d2d8e00f3d9565f7005c3b51cd771922fcc06faa9013f4379c5"
+    }
+  ],
+  "decision": {
+    "status": "solved_exact",
+    "evidence": "https://github.com/levzzz5154/open-problems-lean/blob/5fac952e5ea3aebe76ece3fc5f32999e99a34d87/Graffiti343.lean",
+    "reason": "固定提交的 Lean 源码摘录第 103–105 行给出定理 `Graffiti.graffiti343` 及其证明项。该定理对所有至少有三个顶点的有限树成立，并去掉了原题要求存在度二顶点的假设，因而覆盖原题的全部情形。结论左侧是树的总支配数，右侧使用补图的湮灭数。若 c 是度二顶点诱导子图的分量数，Lean 的自然数除法 `(c + 1) / 2` 恰等于 ⌈c/2⌉。证明项将总支配数的半阶分量上界与补图湮灭数的半阶下界相接。arXiv 命中的 γₜ(G) ≤ a(G)+1 使用同一图的湮灭数及固定加项，属于相关背景。判定依据为输入提供的源码正文摘录，本轮未能另行读取完整文件或重跑 Lean 校验。"
+  },
+  "catalogue_decision": "published_proof_exists",
+  "local_report": {
+    "file": "agent-demo/runs/github-priority-recheck-20261205-343-clean/priority.json",
+    "sha256": "008e9958aa4f113fd773b0110018f1abe58735c246203d6198d502df019febec"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "mode": "codex",
+  "phase": "certificate_check",
+  "observation": {
+    "candidates": [
+      {
+        "id": "four-machine",
+        "title": "四机确定性在线调度竞争比下界",
+        "status": "ready",
+        "reason": "有可续跑的整数证书、已归档的搜索检查点和两个本地核验器。",
+        "reviewed_on": "2026-12-04",
+        "source": "https://arxiv.org/abs/2611.10440v1"
+      },
+      {
+        "id": "wowii-422c",
+        "title": "Graffiti WOWII 第 422c 题",
+        "status": "prior_result",
+        "reason": "2026-11-27 的查新记录已在 AI Village 的归档中核对到在先反例，演示跳过该候选。",
+        "reviewed_on": "2026-11-27",
+        "source": "https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/5ac66c9bb8e0bcbfd0f813f95f6fe5a51fd9d3bc/README.md"
+      }
+    ],
+    "selected": "four-machine",
+    "options": {
+      "resume_28": {
+        "checkpoint": "experiments/only28.json",
+        "check": {
+          "ratio": "4219272914203149/2435312703215483",
+          "minimum": "4219272914203149/2435312703215483",
+          "ratio_decimal": "1.732538457436",
+          "symmetry_states": 1077,
+          "labelled_states": 24671,
+          "maximum_jobs": 37,
+          "sha256": "c31a8f59cfc022239a1d29bf39bf46427cc0244a8ef59daf73500eba45875d8f"
+        }
+      },
+      "resume_27_28": {
+        "checkpoint": "experiments/layer27.json",
+        "check": {
+          "ratio": "3263629223611984/1883726401385931",
+          "minimum": "3263629223611984/1883726401385931",
+          "ratio_decimal": "1.732538876777",
+          "symmetry_states": 1881,
+          "labelled_states": 42707,
+          "maximum_jobs": 37,
+          "sha256": "102377238967f7fb97de211ba512a59937936d4858ac53d3a0d98b42d01ba56a"
+        }
+      }
+    },
+    "budget": {
+      "iterations": 1,
+      "search_seconds": 60
+    }
+  },
+  "requested_model": "gpt-6.2-sol",
+  "decision": {
+    "action": "resume_27_28",
+    "reason": "该检查点的证书核验下界为 1.732538876777，高于另一检查点的 1.732538457436。两者的核验最小值均等于各自报告的比值，最多均为 37 个作业。前者核验了 1881 个对称状态，后者为 1077 个。现有观测没有给出续搜增益，因此以较高的已核验下界作为一轮 60 秒续搜的起点。"
+  },
+  "search_command": [
+    "python",
+    "model/branch_search.py",
+    "--seed-before",
+    "seeds/pivot.json",
+    "--depths",
+    "27",
+    "28",
+    "--resume",
+    "experiments/layer27.json",
+    "--anchor-at",
+    "24",
+    "--early-radius-until",
+    "12",
+    "--early-radius",
+    "220",
+    "--width",
+    ".0012",
+    "--probes",
+    "2",
+    "--iterations",
+    "1",
+    "--output",
+    "<out>/certificate.json"
+  ],
+  "search_seconds": 5.087,
+  "certificate": {
+    "ratio": "289614394969/167161814774",
+    "minimum": "289614394969/167161814774",
+    "ratio_decimal": "1.732539188813",
+    "symmetry_states": 1911,
+    "labelled_states": 44555,
+    "maximum_jobs": 37,
+    "sha256": "8f26207ae66a138b0e29b08b704f68140bb21bacfcbebdc9570d41698ad5feca"
+  },
+  "status": "verified"
+}

@@ -1,0 +1,184 @@
+"""从 MathOverflow 公开 API 读取原题、评论与回答。"""
+
+from gzip import decompress
+from html import unescape
+from html.parser import HTMLParser
+import json
+from threading import Lock
+from time import monotonic, sleep
+from urllib.parse import urlencode, urlsplit
+
+from wowii_catalog import capture
+
+API = "https://api.stackexchange.com/2.3"
+MO_TAGS = {
+    "graph-theory": "graph-theory",
+    "combinatorics": "co.combinatorics",
+    "number-theory": "nt.number-theory",
+    "algebra-geometry": "ag.algebraic-geometry",
+    "analysis": "fa.functional-analysis",
+    "probability": "pr.probability",
+    "computer-science": "computational-complexity",
+    "optimization": "optimization",
+}
+MO_VIEWS = {"famous": "votes", "active": "activity", "recent": "creation"}
+PAGE_SIZE = 8
+_lock = Lock()
+_backoff_until = 0.0
+
+
+class BodyText(HTMLParser):
+    """保留数学符号与段落边界，丢弃页面结构。"""
+
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"br", "p", "li", "pre", "blockquote"}:
+            self.parts.append("\n")
+        href = dict(attrs).get("href") if tag == "a" else None
+        if href and urlsplit(href).scheme in {"https", "http"}:
+            self.links.append(href)
+            self.parts.append(f" [{href}] ")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def unpack_body(html):
+    parser = BodyText()
+    parser.feed(html)
+    parser.close()
+    value = "\n".join(" ".join(line.split()) for line in "".join(parser.parts).splitlines())
+    return value.strip(), list(dict.fromkeys(parser.links))
+
+
+def api_url(path, **params):
+    return f"{API}/{path}?{urlencode({'site': 'mathoverflow', 'filter': 'withbody', **params})}"
+
+
+def load_api(directory, filename, url):
+    global _backoff_until
+    with _lock:
+        pause = _backoff_until - monotonic()
+        if pause > 0:
+            sleep(pause)
+        raw, meta = capture(directory, filename, url)
+        payload = json.loads(decompress(raw) if raw.startswith(b"\x1f\x8b") else raw)
+        if not isinstance(payload.get("items"), list) or not isinstance(
+            payload.get("has_more"), bool
+        ):
+            raise ValueError("MathOverflow API 返回了无效列表")
+        if payload.get("backoff"):
+            _backoff_until = monotonic() + int(payload["backoff"])
+    return payload, meta
+
+
+def attention(row):
+    score, views = row["score"], row["view_count"]
+    if score >= 20 or views >= 2500:
+        tier = "high"
+    elif score >= 5 or views >= 500:
+        tier = "active"
+    else:
+        tier = "long-tail"
+    return {"tier": tier, "score": score, "views": views}
+
+
+def normalize_question(row, domain):
+    if row["answer_count"] != 0 or row["is_answered"] or row.get("closed_date"):
+        return None
+    number = row["question_id"]
+    body, links = unpack_body(row["body"])
+    if not body or type(number) is not int or number <= 0:
+        raise ValueError("缺少有效 MathOverflow 题号或原题正文")
+    url = f"https://mathoverflow.net/questions/{number}"
+    return {
+        "id": f"mo:{number}",
+        "native_id": f"mo-{number}",
+        "erdos_number": None,
+        "title": unescape(row["title"]),
+        "statement": body,
+        "formal_statement": "",
+        "source": "mathoverflow",
+        "source_collection": "MathOverflow",
+        "url": url,
+        "original_url": url,
+        "domains": [domain],
+        "source_fields": row.get("tags", []),
+        "attention": attention(row),
+        "difficulty": None,
+        "source_status": "no_public_answers",
+        "platform_solved": False,
+        "platform_reduction": False,
+        "mathoverflow": {
+            "question_id": number,
+            "revision_time": row.get("last_edit_date", row["creation_date"]),
+            "content_license": row.get("content_license"),
+            "reference_links": links,
+        },
+    }
+
+
+def sample_mathoverflow(directory, domain, sampling, page_number=1):
+    url = api_url(
+        "questions/no-answers",
+        tagged=MO_TAGS[domain],
+        sort=MO_VIEWS[sampling],
+        order="desc",
+        page=page_number,
+        pagesize=PAGE_SIZE,
+    )
+    page = {"provider": "mathoverflow", "domain": domain, "sample": sampling, "page": page_number}
+    try:
+        data, meta = load_api(directory, f"mo-{domain}-{sampling}-{page_number}.json", url)
+        cards = [
+            card for row in data["items"] if (card := normalize_question(row, domain)) is not None
+        ]
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        return [], {**page, "url": url, "error": str(error)}
+    return cards, {**meta, **page, "returned": len(data["items"]), "has_more": data["has_more"]}
+
+
+def discussion_lookup(directory, card, kind, url, index):
+    meta = {"url": url}
+    try:
+        data, meta = load_api(directory, f"coverage-{index}-{kind}.json", url)
+        hits = []
+        for entry in data["items"]:
+            is_answer = kind == "mathoverflow_answers"
+            marker = (
+                f"a/{entry['answer_id']}"
+                if is_answer
+                else f"questions/{entry['post_id']}#comment{entry['comment_id']}_{entry['post_id']}"
+            )
+            body, references = unpack_body(entry["body"])
+            hits.append(
+                {
+                    "title": "MathOverflow 原题回答" if is_answer else "MathOverflow 原题评论",
+                    "url": f"https://mathoverflow.net/{marker}",
+                    "summary": body[:2400],
+                    "references": references[:12],
+                    "artifact": "source_discussion",
+                }
+            )
+        if kind == "mathoverflow_comments":
+            hits.append(
+                {
+                    "title": "MathOverflow 原题正文",
+                    "url": card["original_url"],
+                    "summary": card["statement"][:3600],
+                    "artifact": "source_question",
+                }
+            )
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        return {"platform": kind, "status": "failed", "error": str(error), **meta}
+    return {
+        "platform": kind,
+        "status": "partial_response" if data["has_more"] else "completed",
+        "reported_hits": len(data["items"]),
+        "hits": hits,
+        **meta,
+    }

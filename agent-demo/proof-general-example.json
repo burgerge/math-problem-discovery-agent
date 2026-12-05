@@ -1,0 +1,106 @@
+{
+  "natural_proof": {
+    "status": "model_review_passed",
+    "rounds": 1,
+    "file": "proof-loop.json"
+  },
+  "model": "gpt-6.2-sol",
+  "run": "proof-general-lean-20261205-343",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checked_theorem": "Wowii343Full.wowii343",
+  "integrated_result": {
+    "status": "kernel_verified_general",
+    "theorem": "Wowii343Full.wowii343",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "signature_check": {
+      "Wowii343Full.checked_statement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_sha256": {
+      "Wowii343.lean": "4b503a06b11cbe36b07a0c3deaef704292f445bd732721f7e779576518e62ac8",
+      "Wowii343Root.lean": "e8eaf973aebf87a1f85560baac7dd8ec60eafa819a11eeb25fa61bfc603dba6d",
+      "Wowii343Components.lean": "eea22b5176dd3805a14465d4fbb0035b80748a52d5643d79b4343c37c0fb4691",
+      "Wowii343Count.lean": "4dd607680c863e892632b5e2abd0c84a57a2a9b8141703ce27c7cd93c07f42b9",
+      "Wowii343General.lean": "c08e35a258774c6d6aa283e75d7ce97069a504ef6a2174357caa537f0bd76838",
+      "Wowii343Verify.lean": "76e9765cf09b8c8d2b0c56a21dbfe0b20df6693a805b788af8a8ca7a945f991a"
+    },
+    "repair": {
+      "theorem": "Wowii343Full.wowii343",
+      "template": "Wowii343General.lean",
+      "locked_sha256": "e55ec246b20a87410963508edd6e055027c98eccd3a82f0ff35347ac91667ce7",
+      "rounds": [
+        {
+          "number": 0,
+          "accepted": false,
+          "source": "round-00/Wowii343General.lean",
+          "log": "round-00/lean.log"
+        },
+        {
+          "number": 1,
+          "accepted": true,
+          "source": "round-01/Wowii343General.lean",
+          "log": "round-01/lean.log"
+        }
+      ],
+      "status": "kernel_verified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "offline_rebuild": {
+    "status": "kernel_verified_general",
+    "theorem": "Wowii343Full.wowii343",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "signature_check": {
+      "Wowii343Full.checked_statement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_sha256": {
+      "Wowii343.lean": "4b503a06b11cbe36b07a0c3deaef704292f445bd732721f7e779576518e62ac8",
+      "Wowii343Root.lean": "e8eaf973aebf87a1f85560baac7dd8ec60eafa819a11eeb25fa61bfc603dba6d",
+      "Wowii343Components.lean": "eea22b5176dd3805a14465d4fbb0035b80748a52d5643d79b4343c37c0fb4691",
+      "Wowii343Count.lean": "4dd607680c863e892632b5e2abd0c84a57a2a9b8141703ce27c7cd93c07f42b9",
+      "Wowii343General.lean": "d39f4f54402723949f12ae8f28475b45e59c2a2148d7baa79983a922972c8555",
+      "Wowii343Verify.lean": "76e9765cf09b8c8d2b0c56a21dbfe0b20df6693a805b788af8a8ca7a945f991a"
+    },
+    "repair": null
+  },
+  "repair_lean_output": [
+    {
+      "number": 0,
+      "accepted": false,
+      "source": "round-00/Wowii343General.lean",
+      "log": "round-00/lean.log",
+      "lean_output": "Wowii343General.lean:83:2: error: Type mismatch\n  domination_at_most_half_plus_components G hT hn hdegree\nhas type\n  G.totalDominationNumber ≤ Fintype.card V / 2 + (degreeTwoComponents G + 1) / 2\nbut is expected to have type\n  G.totalDominationNumber ≤ Gᶜ.annihilationNumber + (degreeTwoComponents G + 1) / 2\n'Wowii343Full.wowii343' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "source_sha256": "ed73788863f69e900c4f6d576a784c4510535242f14d5ebe1873c6f13684c09f"
+    },
+    {
+      "number": 1,
+      "accepted": true,
+      "source": "round-01/Wowii343General.lean",
+      "log": "round-01/lean.log",
+      "lean_output": "'Wowii343Full.wowii343' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "source_sha256": "c08e35a258774c6d6aa283e75d7ce97069a504ef6a2174357caa537f0bd76838"
+    }
+  ]
+}

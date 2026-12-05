@@ -1,0 +1,95 @@
+{
+  "problem": {
+    "id": "mo-488560",
+    "title": "Property of the family of integer coefficients",
+    "url": "https://mathoverflow.net/questions/488560/property-of-the-family-of-integer-coefficients",
+    "question_revision_guid": "8456124B-2474-4DC9-B520-3EB3A3721A43",
+    "domain": [
+      "combinatorics",
+      "number-theory"
+    ],
+    "attention": "long-tail",
+    "selection": "续扫后补充直接查询 MathOverflow 公开题目目录，由 Codex 核对题面和查新证据后选中",
+    "open_answers_at_check": 0,
+    "comments_at_check": 2
+  },
+  "screening": {
+    "checkpoint": "agent-demo/runs/open-original-20261205/run.json",
+    "code_status": "paused",
+    "batches": 12,
+    "unique_candidates": 46,
+    "by_domain": {
+      "optimization": 4,
+      "algebra-geometry": 10,
+      "number-theory": 7,
+      "probability": 6,
+      "analysis": 7,
+      "combinatorics": 5,
+      "computer-science": 7
+    },
+    "by_attention": {
+      "active": 27,
+      "high": 11,
+      "long-tail": 8
+    }
+  },
+  "prior_art": {
+    "status": "可访问来源未检出同题完整公开解答",
+    "queries": [
+      "Property of the family of integer coefficients",
+      "MO 488560",
+      "mo-488560",
+      "T(n-j+1,k) binom{-k}{j} T(n,k)",
+      "symmetric recurrences binomial coefficients"
+    ],
+    "github": "题号与相关术语搜索提交和 Issue，未定位同题数学成果",
+    "left_to_solve": "直达题页 404，题名查询仅返回不同题面",
+    "arxiv_results": {
+      "arxiv488560": 0,
+      "arxiv488560-semantic": 0
+    },
+    "crossref": "检查题名与题号组合的前六条返回项，均不同题",
+    "related_original": "https://mathoverflow.net/questions/510600/",
+    "palomar": "按题名与编号调用登记接口，接口两次返回 403"
+  },
+  "status": "kernel_verified_general",
+  "verified_at_local": "2026-12-05T11:52:17+08:00",
+  "verification": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "command_exit_codes": {
+      "lean -DwarningAsError=true -o MO488560.olean MO488560.lean": 0,
+      "lean -DwarningAsError=true -o MO488560Verify.olean MO488560Verify.lean": 0,
+      "leanchecker --verbose MO488560 MO488560Verify": 0,
+      "python -X utf8 -B -m unittest discover -s agent-demo -p test_*.py": 0
+    },
+    "source_sha256": {
+      "MO488560.lean": "861ced0f7e25d1c2895a744e7e42f23f8d3ebd0f942a853443c6b10fe47ef44e",
+      "MO488560Verify.lean": "deabe6f4890e82441d749f40fe6862094cf5fcccef89eff2156898d77f49219d"
+    },
+    "axioms": {
+      "MO488560.original": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mo488560_source_statement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "leanchecker_output": [
+      "replaying MO488560Verify",
+      "replaying MO488560"
+    ],
+    "python_tests": {
+      "run": 39,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0
+    }
+  }
+}

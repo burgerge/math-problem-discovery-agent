@@ -1,0 +1,65 @@
+{
+  "scope": "2026 年 12 月 5 日的 MathOverflow 联网开发试跑",
+  "first_run": {
+    "source": "mathoverflow",
+    "catalogue_pages": 24,
+    "batches": [
+      {
+        "number": 1,
+        "strata": {
+          "mo:518390": "number-theory/long-tail",
+          "mo:518352": "combinatorics/active",
+          "mo:516012": "graph-theory/high",
+          "mo:518423": "algebra-geometry/long-tail"
+        },
+        "verdicts": {
+          "mo:518390": "not_actionable_original",
+          "mo:518352": "partial",
+          "mo:516012": "no_exact_match",
+          "mo:518423": "not_actionable_original"
+        }
+      },
+      {
+        "number": 2,
+        "strata": {
+          "mo:518426": "combinatorics/long-tail",
+          "mo:357765": "number-theory/active",
+          "mo:195900": "analysis/high",
+          "mo:518368": "graph-theory/long-tail"
+        },
+        "verdicts": {
+          "mo:518426": "incomplete_search",
+          "mo:357765": "no_exact_match",
+          "mo:195900": "partial",
+          "mo:518368": "solved_exact"
+        }
+      }
+    ],
+    "uniq_screened": 8,
+    "selected_problem": {
+      "id": "mo:357765",
+      "title": "Thomas Ordowski conjecture at OEIS sequence A007097",
+      "source": "https://mathoverflow.net/questions/357765",
+      "work": "在先反证的独立复现",
+      "prior": "https://lefttosolve.com/p/oeis-a007097",
+      "automated_proof": "原帖 mo:357765 问的是 Thomas Ordowski 的猜想。设 $p_m$ 为第 $m$ 个素数，$a(0)=1$，且对所有 $n\\ge 0$ 有 $a(n+1)=p_{a(n)}$。原帖问，当 $n\\to\\infty$ 时，是否有 $\\prod_{k=1}^n\\log a(k)\\sim a(n)$。这里 $\\log$ 为自然对数。**猜想为假，比值趋于正无穷。**\n\n记 $a_k=a(k)$，$b_k=\\log a_k$，并令 $\\pi(x)$ 为不超过 $x$ 的素数个数。由于 $p_m\\ge m+1$，序列 $a_k$ 严格递增且趋于无穷，故 $b_k$ 也严格递增且趋于无穷。递推式给出 $\\pi(a_k)=a_{k-1}$，因此\n\n$$R_n:=\\frac{\\prod_{k=1}^n b_k}{a_n}=\\prod_{k=1}^n\\frac{\\pi(a_k)b_k}{a_k},$$\n\n其中等式用到了 $\\prod_{k=1}^n(a_{k-1}/a_k)=a_0/a_n=1/a_n$。\n\n使用素数计数函数的经典渐近展开，即带误差项的素数定理的推论。对实数 $x\\to\\infty$，无条件地有\n\n$$\\pi(x)=\\frac{x}{\\log x}+\\frac{x}{(\\log x)^2}+O\\!\\left(\\frac{x}{(\\log x)^3}\\right).$$\n\n这来自将素数计数函数的渐近展开截到前两项，余项与第三项同阶。由于 $a_k\\to\\infty$，可取 $x=a_k$。[NIST DLMF §27.12，公式 27.12.4](https://dlmf.nist.gov/27.12.E4)\n\n由此得到 $\\pi(a_k)b_k/a_k=1+1/b_k+O(b_k^{-2})$。对其使用 $\\log(1+u)=u+O(u^2)$（$u\\to0$），便有\n\n$$\\log\\frac{\\pi(a_k)b_k}{a_k}=\\frac1{b_k}+O(b_k^{-2})\\ge\\frac1{2b_k}$$\n\n对所有充分大的 $k$ 成立。下面证明 $\\sum_{k\\ge1}1/b_k$ 发散。\n\n由同一个渐近展开及 $a_k=\\pi(a_{k+1})$，有 $a_k=(a_{k+1}/b_{k+1})(1+O(b_{k+1}^{-1}))$。取对数得到\n\n$$b_{k+1}-b_k=\\log b_{k+1}+O(b_{k+1}^{-1}).$$\n\n因此存在常数 $C>0$，使每个 $k\\ge1$ 都满足 $b_{k+1}-b_k\\le\\log b_{k+1}+C$，其中有限个初始项可通过增大 $C$ 纳入。累加此式并使用 $b_k$ 的单调性，得到 $b_n\\le b_1+(n-1)(\\log b_n+C)\\le 2n\\log b_n$，最后一个不等式对充分大的 $n$ 成立，因为 $\\log b_n\\to\\infty$。函数 $t/\\log t$ 在 $t>e$ 上严格递增，而\n\n$$\\frac{4n\\log n}{\\log(4n\\log n)}>2n$$\n\n对充分大的 $n$ 成立，因为 $4n\\log n<n^2$ 最终成立。将此式与 $b_n/\\log b_n\\le2n$ 比较，得到 $b_n<4n\\log n$。由积分判别法，$\\sum_{n\\ge2}1/(n\\log n)$ 发散，所以 $\\sum_{n\\ge1}1/b_n$ 也发散。\n\n取 $k_0\\ge2$ 使上述对数下界对所有 $k\\ge k_0$ 成立。由于各因子均为正数，前 $k_0-1$ 项的对数和是有限常数，且\n\n$$\\log R_n\\ge\\log R_{k_0-1}+\\frac12\\sum_{k=k_0}^n\\frac1{b_k}\\longrightarrow+\\infty.$$\n\n因此 $R_n\\to+\\infty$，原帖所问的渐近等价关系被否定。",
+      "review_status": "model_review_passed",
+      "review_verdicts": [
+        "sound",
+        "sound"
+      ]
+    },
+    "priority_miss": "审阅阶段曾放行 MathOverflow 转载页上的 Ordowski 猜想。随后模型在选题时又找到了按 OEIS 编号登记的公开反证。"
+  },
+  "changes_after_first_run": [
+    "从原帖识别显式 OEIS 编号，并复查目录中的同编号条目和原命题。",
+    "模型引用本批证据外的新链接时，未检出同题的判定降级为待复查。",
+    "补查 GitHub Gist 并保存固定版本，同时把已确认的转载原题加入排除记录。"
+  ],
+  "gist_recheck": {
+    "id": "mo:518368",
+    "status": "completed",
+    "matching_title": "MathOverflow 518368: exact classification of binomial graphs over Z/NZ",
+    "pinned_url": "https://gist.github.com/siddsg7/5326ad229bf0998fd53022db99105dbc/3ad15651f7a338fefcff437a6486157ca9db0221"
+  }
+}

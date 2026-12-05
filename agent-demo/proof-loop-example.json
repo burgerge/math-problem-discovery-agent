@@ -1,0 +1,421 @@
+{
+  "model": "gpt-6.2-sol",
+  "problem": "WOWII 343",
+  "blind_run": {
+    "run": "proof-blind-lean-20261205-343",
+    "status": "model_review_passed",
+    "inputs": [
+      "graph-certificate.json",
+      "sources/conjectures.json",
+      "sources/definitions.json"
+    ],
+    "input_sha256": {
+      "graph-certificate.json": "482542d13c90b03cb8656aaba2e0c97d4930adbbab4b74355071340d1c100b5a",
+      "sources/conjectures.json": "aebcc3c498ad15e5ddd374d314eee05e05d8226b3b2209b2e948b27b4b61dd3d",
+      "sources/definitions.json": "3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418"
+    },
+    "lean_status_in_run": "verified_finite",
+    "lean_cases_in_run": 920,
+    "lean_source_sha256_in_run": "451c4d3138e0cd2ef2c4274577327178781adbf678e3c99de564794fb5e55e22",
+    "proof_loop_sha256": "afbeeef77854004f179ce0e64014dddecb33c2b7867cd04597dc826c7196bd74",
+    "proof_loop": {
+      "target": {
+        "id": "343",
+        "statement": "<p><i>If T is a tree on n &gt; 2 vertices with degree 2 vertices,  then &gamma;<sub>t</sub> &le; A(<span style=\"text-decoration: overline\">T</span>)+ &lceil;half of number of components of &lt;D<sub>2</sub>&gt;&rceil;, where D<sub>2</sub>={v| deg(v) = 2}</i></p>",
+        "definitions": [
+          {
+            "id": 31,
+            "def": "<p><b>The complement graph of a graph <em>G</em> is denoted by <em><span style='text-decoration: overline'>G</span></em> or <em>G<sup>c</sup></em></b>. Let <em>G</em> be a graph. The complement graph of <em>G</em>, denoted <em><span style='text-decoration: overline'>G</span></em>, is the graph on the same vertex set such that <em>u</em> and <em>v</em> are adjacent in <em><span style='text-decoration: overline'>G</span></em> if and only if they are not adjacent in <em>G</em>.</p>"
+          },
+          {
+            "id": 89,
+            "def": "<p><b>Annihilation number is denoted by <em>A(G)</em> or <em>annihilation(G)</em></b> is defined as follows: let <em>d<sub>1</sub>,d<sub>2</sub>, . . . ,d<sub>n</sub></em> be the degree sequence of a graph <em>G</em> arranged in non-decreasing order. <em>A(G)</em> is the largest integer <em>k</em> such that the sum of the first <em>k</em> terms of the sequence is at most half the sum of the entire sequence (i.e. the size of G).</p>"
+          },
+          {
+            "id": 94,
+            "def": "<p><b>Total domination number of <em>G</em> is denoted by <em>&gamma;<sub>t</sub>(G)</em></b>. A subset of the vertices, <em>D<sub>t</sub></em>, of the graph is called a <i> total dominating set</i> of the graph if for every vertex <em>v</em> of the graph is adjacent to a vertex of <em>D<sub>t</sub></em>. The <i>total domination number of a graph</i> is the size of a smallest total dominating set of the graph.</p>"
+          },
+          {
+            "id": 117,
+            "def": "<p><b>A component of a graph</b> is a maximal connected subgraph. We use <em>c(G)</em> to denote the number of components of <em>G</em> and <em>c<sub>L</sub>(G)</em> is the order of a largest component of <em>G</em>.</p>"
+          }
+        ]
+      },
+      "budget": 4,
+      "seeded": false,
+      "status": "model_review_passed",
+      "rounds": [
+        {
+          "number": 1,
+          "draft": {
+            "argument": "令 k=⌊n/2⌋，取 T 中度数最大的 k 个顶点，其度数和至少为 n−1，因为最大的 k 项可逐项配对压过最小的 k 项，而 n 为奇数时，中间项至多为最大与最小 k 项之和的差，或可直接用补图中最小 k 项的平均值不超过全图平均值来得到 A(补图)≥k。设 c 为 T[D₂] 的分支数，只需证明更强的界 γₜ(T)≤⌊n/2⌋+⌈c/2⌉。若一条路 u–a–b–d–e–v 的四个内部顶点均为二度点，可删去这四点并加边 uv，得到树 T′。给定 T′ 的全支配集，若 u、v 均入集则加入 a、e，若仅 u 入集则加入 d、e，若仅 v 入集则加入 a、b，若两端均未入集则加入 b、d 中相邻的两个内部顶点 b、d，四种选择都支配四个内部顶点，并保留两端原先通过 uv 获得的支配。因此 γₜ(T)≤γₜ(T′)+2，而顶点数恰减四且二度点分支数不增，只要 T′ 仍有至少三个顶点，就可用归纳法把较强的界归约到每个二度点分支至多含三个顶点的树。",
+            "gap": "仍需对所有二度点分支至多含三个顶点的树证明较强的界，其中包括无二度点的树，还需直接处理删去四点后只剩两个顶点的六顶点路径。"
+          },
+          "review": {
+            "verdict": "revise",
+            "analysis": "按定义，右端的分支数是二度点诱导子图 T[D₂] 的连通分支数，全支配集中的顶点本身也须有集内邻点。草稿开头的逐项配对只给出最大 k 项之和至少等于最小 k 项之和，未说明奇数阶时两者之差为何至少等于中间项。不过，草稿给出的补图平均值论证独立成立。补图最小 k 项之和至多为 k/n 倍的总度数，而 k=⌊n/2⌋，故该和至多为补图边数，得到 A(补图)≥k。\n\n删去连续四个二度点并补边后仍是一棵树，保留顶点的度数不变。被缩短的二度点分支仍连通或整体消失，其余分支不变。草稿列出的四种集合扩张均满足全支配要求，包括新加入顶点自身的支配。缩减使 ⌊n/2⌋ 恰减 2，因此只要缩减后的树满足所需上界，该上界就能传回原树。归约尚未证明所有终止情形，且缩减可能消去最后一个二度点分支，使缩减后的树超出原题的量词范围。",
+            "required_fix": "首处缺乏依据的推理是从逐项配对断言奇数阶时最大与最小 k 项之和的差至少为中间项。删去这一推理，保留草稿已有的补图平均值论证即可。首处实质性缺口在归约之后。必须证明对任意阶数 n≥3、每个二度点分支至多含三个顶点的树，都有 γₜ(T)≤⌊n/2⌋+⌈c/2⌉，并覆盖 c=0 的树，以便归纳能用于消去最后一个二度点分支后的树。还须单独验证缩减后只剩两个顶点时对应的六顶点路径满足该界。"
+          }
+        },
+        {
+          "number": 2,
+          "draft": {
+            "argument": "设 \\(n=|V(T)|\\ge 3\\)，\\(D_2=\\{v\\in V(T):\\deg_T(v)=2\\}\\)，\\(c=c(T[D_2])\\)。以下直接证明 \\(\\gamma_t(T)\\le \\lfloor n/2\\rfloor+\\lceil c/2\\rceil\\)，并覆盖 \\(c=0\\) 的情形。\n\n**一、构造全支配集和等大的见证集合。** 取树 \\(T\\) 的二分划分 \\(X,Y\\)。先以 \\(X\\) 为待支配顶点集，选 \\(Y\\) 中任一顶点为根，顶点的深度是它到根的距离。每一步从尚未删除的待支配顶点中选一个深度最大的顶点 \\(v\\)，将 \\(v\\) 记入集合 \\(P_X\\)，将它的父顶点 \\(p\\in Y\\) 记入集合 \\(S_Y\\)，并删除所有与 \\(p\\) 相邻的待支配顶点。由于根在 \\(Y\\) 中，每个被选中的 \\(v\\) 都有父顶点。每步至少删除 \\(v\\)，所以过程结束时，\\(X\\) 中每个顶点都有 \\(S_Y\\) 中的邻点。一个父顶点一经选入，其所有邻点都从待支配顶点中删除，故它不会再次选入。因此 \\(|S_Y|=|P_X|\\)。\n\n\\(P_X\\) 中任意两个顶点没有共同邻点。事实上，选中 \\(v\\) 时，若另一个待支配顶点与它共有邻点 \\(w\\)，则 \\(w\\) 若是 \\(v\\) 的父顶点，该待支配顶点在这一步被删除。若 \\(w\\) 是 \\(v\\) 的子顶点，该待支配顶点必为 \\(w\\) 的子顶点，深度比 \\(v\\) 大二，与 \\(v\\) 的选择矛盾。因此，后来选中的顶点都与 \\(v\\) 没有共同邻点。\n\n交换 \\(X,Y\\) 重复该过程，得到 \\(P_Y\\subseteq Y\\) 和 \\(S_X\\subseteq X\\)。令 \\(P=P_X\\cup P_Y\\)，\\(S=S_X\\cup S_Y\\)。每个顶点都有 \\(S\\) 中的邻点，所以 \\(S\\) 是全支配集，且 \\(|S|=|P|\\)。分属二分划分两侧的顶点没有共同邻点，结合各侧的构造可知，\\(T\\) 中每个顶点至多有一个邻点属于 \\(P\\)。\n\n**二、给见证集合计数。** 写 \\(Q=V(T)\\setminus P\\)。由上述性质，\\(T[P]\\) 的每个连通分支是单点或一条边，而且 \\(Q\\) 中每个顶点至多邻接一个 \\(P\\) 中的顶点。按以下规则给 \\(P\\) 中的顶点分配互异的 \\(Q\\) 中顶点。\n\n- 对于单点分支，将该顶点分配给它的任一邻点。它的所有邻点都在 \\(Q\\) 中，并且树中没有孤立顶点。\n- 对于两个端点在 \\(T\\) 中都至少为二度的边分支，给每个端点分别分配它在 \\(Q\\) 中的一个邻点。这两个邻点互异，因为 \\(Q\\) 中每个顶点至多有一个邻点属于 \\(P\\)。\n- 对于含有叶子的边分支，设叶子为 \\(u\\)，另一端为 \\(v\\)。由于 \\(n\\ge3\\)，\\(v\\) 至少为二度。若 \\(\\deg_T(v)\\ge3\\)，就从 \\(v\\) 在 \\(Q\\) 中的邻点取两个不同的顶点，分别分配给 \\(u,v\\)。若 \\(\\deg_T(v)=2\\)，则把 \\(v\\) 在 \\(Q\\) 中的唯一邻点分配给 \\(v\\)，留下 \\(u\\) 未分配。\n\n不同分支使用的 \\(Q\\) 中顶点互异，因为每个被使用的顶点都邻接该分支中的某个顶点，而它至多有一个 \\(P\\) 中的邻点。若有 \\(b\\) 个顶点未获分配，便有 \\(|P|-b\\le |Q|=n-|P|\\)，从而 \\(\\gamma_t(T)\\le |S|=|P|\\le\\lfloor(n+b)/2\\rfloor\\)。\n\n**三、用二度点分支数控制未分配顶点。** 每个未分配的叶子都与其二度邻点组成 \\(T[P]\\) 的一个边分支，因而这些二度邻点互异。\\(T[D_2]\\) 的每个分支都是一条路径，允许只有一个顶点。每个这样的分支恰有两条边通向分支外。对单点分支，这是该二度顶点的两条边。对至少有两个顶点的分支，这是两个端点各自通向分支外的一条边。若两条边都通向叶子，则该分支和这两个叶子构成整个 \\(T\\)，因为其中每个顶点的所有邻点均已包含在内，且 \\(T\\) 连通。因此，当 \\(T\\) 不是路径时，每个二度点分支至多对应一个未分配的叶子，故 \\(b\\le c\\)。此时\n\\[\n\\gamma_t(T)\\le\\left\\lfloor\\frac{n+c}{2}\\right\\rfloor\\le\\left\\lfloor\\frac n2\\right\\rfloor+\\left\\lceil\\frac c2\\right\\rceil.\n\\]\n当 \\(T\\) 是路径时，\\(n\\ge3\\) 保证 \\(c=1\\)，且整棵树只有两个叶子，所以 \\(b\\le2\\)。同一个计数式给出 \\(\\gamma_t(T)\\le\\lfloor(n+2)/2\\rfloor=\\lfloor n/2\\rfloor+\\lceil c/2\\rceil\\)。这也覆盖六顶点路径。\n\n**四、比较补图的湮灭数。** 令 \\(k=\\lfloor n/2\\rfloor\\)，将 \\(\\overline T\\) 的度数从小到大排列为 \\(d_1,\\ldots,d_n\\)。前 \\(k\\) 项的平均值至多为全部 \\(n\\) 项的平均值，因此\n\\[\n\\sum_{i=1}^{k}d_i\\le \\frac{k}{n}\\sum_{i=1}^{n}d_i\\le\\frac12\\sum_{i=1}^{n}d_i=|E(\\overline T)|.\n\\]\n由湮灭数的定义，\\(A(\\overline T)\\ge k\\)。结合第三步即得 \\(\\gamma_t(T)\\le A(\\overline T)+\\lceil c/2\\rceil\\)。",
+            "gap": "需独立审查"
+          },
+          "review": {
+            "verdict": "sound",
+            "analysis": "原题要求对任意具有二度顶点且阶数大于 2 的树成立。草稿令 c 为二度顶点诱导子图的分支数，并覆盖了这一范围。\n\n第一步的贪心构造成立。根位于待支配顶点的对侧，因此每个被选顶点都有父顶点。若另一个尚未删除的顶点与当前顶点共享父顶点，它会在本轮被删除。若共同邻点是当前顶点的子顶点，则另一个顶点的深度更大，与贪心选择矛盾。合并两侧后，S 支配每个顶点，包括 S 自身的顶点，且 |S|=|P|。二分性质保证分属两侧的见证顶点没有共同邻点，因此每个顶点至多有一个属于 P 的邻点。\n\n第二步的分配成立。T[P] 的分支只能是单点或单边。各类分支都有草稿所需数量的 Q 中邻点，唯一留下未分配顶点的情形是叶子与其二度邻点组成的边分支。不同分支选用的 Q 中顶点互异，因此 |P|−b≤n−|P|，所给取整上界成立。\n\n第三步中，每个二度点分支是一条允许单点的路径，恰有两条出边。若两条出边都接到叶子，则该分支与这两个叶子已经包含其中所有顶点的邻点，由连通性可知它们构成整棵树。因此非路径情形有 b≤c，路径情形有 c=1 且 b≤2。两种情形的取整均得到所需上界。\n\n第四步中，补图按非降序排列的度数前 ⌊n/2⌋ 项的平均值至多为总体平均值。握手公式适用于这里的有限简单补图，因此前 ⌊n/2⌋ 项度数之和至多为补图边数。按湮灭数定义，这给出 A(补图)≥⌊n/2⌋，代入第三步即得原命题。证明给出了适用于任意规模的构造和计数。",
+            "required_fix": "none"
+          },
+          "final_review": {
+            "verdict": "sound",
+            "analysis": "原命题可分为两个界：先证明 γ_t(T) ≤ ⌊n/2⌋ + ⌈c/2⌉，再证明 A(补图) ≥ ⌊n/2⌋。草稿完整证明了两者。最深顶点贪心构造中，同侧两个见证点若共享前者的父顶点，后者当轮即被删除。若共享前者的子顶点，后者会更深，与贪心选择矛盾。异侧见证点也无法共享邻点。这保证了分配所用的补集顶点不会跨分支重复，因而得到 2|P| ≤ n+b。每个未分配叶子都通过一条出边对应到二度点分支。非路径中，同一分支的两条出边若都通向叶子，连通性就迫使整棵树成为路径，因此 b ≤ c。路径情形有 c=1、b≤2，计数界覆盖三顶点路径和六顶点路径。非路径的取整不等式对 n、c 的各奇偶组合均成立，也覆盖 c=0。最后，补图最小的 ⌊n/2⌋ 个度数的平均值至多为整体平均值，其和至多为总度数的一半，按定义得到所需的湮灭数下界。草稿覆盖原命题的全部规模。",
+            "required_fix": "none"
+          }
+        }
+      ],
+      "accepted_round": 2
+    }
+  },
+  "seeded_repair": {
+    "run": "proof-repair-20261205-343",
+    "status": "model_review_passed",
+    "inputs": [
+      "graph-certificate.json",
+      "sources/conjectures.json",
+      "sources/definitions.json"
+    ],
+    "input_sha256": {
+      "graph-certificate.json": "482542d13c90b03cb8656aaba2e0c97d4930adbbab4b74355071340d1c100b5a",
+      "sources/conjectures.json": "aebcc3c498ad15e5ddd374d314eee05e05d8226b3b2209b2e948b27b4b61dd3d",
+      "sources/definitions.json": "3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418"
+    },
+    "lean_status_in_run": "verified_finite",
+    "lean_cases_in_run": 920,
+    "lean_source_sha256_in_run": "c5c71e9a1f949460e436570395e1650055a3aedfd277b4b315d8408768abd0da",
+    "proof_loop_sha256": "92b41094eedc88bd32c9b7e3ddc63896d191311e58966f58796643e86c0d4e7a",
+    "proof_loop": {
+      "target": {
+        "id": "343",
+        "statement": "<p><i>If T is a tree on n &gt; 2 vertices with degree 2 vertices,  then &gamma;<sub>t</sub> &le; A(<span style=\"text-decoration: overline\">T</span>)+ &lceil;half of number of components of &lt;D<sub>2</sub>&gt;&rceil;, where D<sub>2</sub>={v| deg(v) = 2}</i></p>",
+        "definitions": [
+          {
+            "id": 31,
+            "def": "<p><b>The complement graph of a graph <em>G</em> is denoted by <em><span style='text-decoration: overline'>G</span></em> or <em>G<sup>c</sup></em></b>. Let <em>G</em> be a graph. The complement graph of <em>G</em>, denoted <em><span style='text-decoration: overline'>G</span></em>, is the graph on the same vertex set such that <em>u</em> and <em>v</em> are adjacent in <em><span style='text-decoration: overline'>G</span></em> if and only if they are not adjacent in <em>G</em>.</p>"
+          },
+          {
+            "id": 89,
+            "def": "<p><b>Annihilation number is denoted by <em>A(G)</em> or <em>annihilation(G)</em></b> is defined as follows: let <em>d<sub>1</sub>,d<sub>2</sub>, . . . ,d<sub>n</sub></em> be the degree sequence of a graph <em>G</em> arranged in non-decreasing order. <em>A(G)</em> is the largest integer <em>k</em> such that the sum of the first <em>k</em> terms of the sequence is at most half the sum of the entire sequence (i.e. the size of G).</p>"
+          },
+          {
+            "id": 94,
+            "def": "<p><b>Total domination number of <em>G</em> is denoted by <em>&gamma;<sub>t</sub>(G)</em></b>. A subset of the vertices, <em>D<sub>t</sub></em>, of the graph is called a <i> total dominating set</i> of the graph if for every vertex <em>v</em> of the graph is adjacent to a vertex of <em>D<sub>t</sub></em>. The <i>total domination number of a graph</i> is the size of a smallest total dominating set of the graph.</p>"
+          },
+          {
+            "id": 117,
+            "def": "<p><b>A component of a graph</b> is a maximal connected subgraph. We use <em>c(G)</em> to denote the number of components of <em>G</em> and <em>c<sub>L</sub>(G)</em> is the order of a largest component of <em>G</em>.</p>"
+          }
+        ]
+      },
+      "budget": 4,
+      "seeded": true,
+      "status": "model_review_passed",
+      "rounds": [
+        {
+          "number": 1,
+          "draft": {
+            "argument": "设树有 \\(n\\) 个顶点，度为二的顶点诱导出 \\(c\\) 个分量，则补图湮灭数恰为 \\(\\lfloor n/2\\rfloor\\)：最小的 \\(\\lfloor n/2\\rfloor\\) 个补图度数之和至多为补图边数，而对 \\(k=\\lfloor n/2\\rfloor+1\\)，任意 \\(k\\) 个顶点的补图度数之和至少为 \\(k(n-1)-2(n-1)>\\binom{n-1}{2}\\)，其中严格不等式适用于 \\(n\\ge5\\)，\\(n=3,4\\) 可直接核对。若一个度二分量至少含五个顶点，可删去其中连续四个顶点并将缺口两端连成一条边，此时 \\(c\\) 不变，目标上界恰好减少二。反向恢复时，设缺口两端在缩短后的总支配集中分别有入选指示 \\(a,b\\)，则依次令四个恢复顶点的入选指示为 \\((b,1-a,1-b,a)\\)，恰好新增两个入选顶点，并保留两端原有的支配关系，同时支配全部四个恢复顶点。因此只需证明每个度二分量至多含四个顶点时的上界。",
+            "gap": "仍需证明，当每段只含一至四个度二顶点时，任意大小、任意分叉结构的树都有大小至多为 \\(\\lfloor n/2\\rfloor+\\lceil c/2\\rceil\\) 的总支配集。"
+          },
+          "review": {
+            "verdict": "revise",
+            "analysis": "原题要求对每棵至少有一个度二顶点、且顶点数 n>2 的树成立。c 计数的是度二顶点所诱导子图的分量。草稿对补图湮灭数的下界 A(补图)≥⌊n/2⌋成立，因为排序后最小的 ⌊n/2⌋ 项之和至多为总度数的一半。首处失效是随后声称 k(n−1)−2(n−1)>C(n−1,2)，其中 k=⌊n/2⌋+1。左端在 n 为偶数时等于右端，在 n 为奇数时小于右端。所声称的湮灭数等式本身也有反例。五顶点路径的补图度序列为 2,2,2,3,3，边数为 6，所以湮灭数为 3，而 ⌊5/2⌋=2。删去连续四个度二顶点并接合缺口两端，确实保持树及 c 不变，也使数值界 ⌊n/2⌋+⌈c/2⌉ 减少 2。恢复方案恰好选入两个新顶点，替代缺口两端原先经该边获得的支配，并使每个恢复顶点都有入选邻点。草稿没有引用外部定理，也没有证明归约后覆盖任意规模和任意分叉结构的情形。",
+            "required_fix": "删除从 k(n−1)−2(n−1) 的估计推出 A(补图)=⌊n/2⌋ 的错误步骤，保留已成立的下界，并把归约所用的界明确写成 ⌊n/2⌋+⌈c/2⌉。补证如下命题：对每棵 n>2、至少有一个度二顶点且每个度二诱导分量至多含四个顶点的树，都存在大小至多为 ⌊n/2⌋+⌈c/2⌉ 的总支配集。该命题须覆盖任意规模和任意分叉结构。"
+          }
+        },
+        {
+          "number": 2,
+          "draft": {
+            "argument": "设 \\(T\\) 是一棵有 \\(n>2\\) 个顶点的树，令 \\(D_2=\\{v\\in V(T):\\deg_T(v)=2\\}\\)，并记 \\(c=c(T[D_2])\\)。证明如下更强的界\n\\[\n\\gamma_t(T)\\le \\lfloor n/2\\rfloor+\\lceil c/2\\rceil.\n\\]\n\n**引理。** 对有限集合族 \\(\\mathcal F\\)，每个成员均非空，且其关联图为森林，则命中所有成员所需的最少元素数，等于两两不交的成员的最大个数。关联图的两侧分别为元素与集合成员，元素属于某成员时连边。允许相同的集合以不同成员出现。\n\n对关联图的顶点数归纳。集合族为空时，两数均为零。若有单元素成员 \\(\\{x\\}\\)，每个命中集都须选 \\(x\\)。删去所有含 \\(x\\) 的成员及元素 \\(x\\) 后，原最小命中数恰为剩余最小命中数加一。任何两两不交的成员子族至多含一个包含 \\(x\\) 的成员，而剩余子族中的任意两两不交成员都可与 \\(\\{x\\}\\) 一同选取。因此最大不交成员数也恰好减少一，可应用归纳假设。\n\n若每个成员至少含两个元素，取关联图任一有边分量的一片叶子。它必为元素顶点，记为 \\(x\\)，且只属于一个成员 \\(F\\)。从 \\(F\\) 中删去 \\(x\\)，同时从关联图删去该元素顶点。由于 \\(x\\) 仅属于 \\(F\\)，任何包含 \\(x\\) 的命中集都可用 \\(F\\setminus\\{x\\}\\) 中的一个元素替换它，大小不会增加。修改后的命中集也命中原集合族，故最小命中数不变。不同成员之间的交集同样不变，故最大不交成员数不变。每一步所得关联图仍为森林，且所有保留成员均非空，归纳完成。\n\n将引理用于 \\(T\\) 的开邻域族 \\(\\{N_T(v):v\\in V(T)\\}\\)，其中 \\(N_T(v)\\) 是 \\(v\\) 的所有邻点组成的集合。命中每个开邻域恰是总支配集的定义。若 \\(X,Y\\) 为树的二分部，则关联图中，索引属于 \\(X\\) 的成员顶点与属于 \\(Y\\) 的元素顶点诱导出一份 \\(T\\) 的副本，索引属于 \\(Y\\) 的成员顶点与属于 \\(X\\) 的元素顶点诱导出另一份，且两份之间无边。关联图因此是森林，所有开邻域均非空。取 \\(S\\subseteq V(T)\\)，使索引属于 \\(S\\) 的开邻域两两不交且 \\(|S|\\) 最大。由引理，\\(\\gamma_t(T)=|S|\\)。\n\n令 \\(R=V(T)\\setminus S\\)。开邻域两两不交意味着每个顶点至多有一个属于 \\(S\\) 的邻点。于是 \\(T[S]\\) 的分量均为单点或单边，而每个 \\(R\\) 中的顶点至多接一条通向 \\(S\\) 的边。记 \\(e(S,R)\\) 为这类边的数目，则 \\(e(S,R)\\le |R|\\)。单点分量至少接一条通向 \\(R\\) 的边。单边分量 \\(uv\\) 接出的边数是 \\(\\deg_T(u)+\\deg_T(v)-2\\)，且因 \\(T\\) 连通、\\(n>2\\)，该数至少为一。它恰为一时，两端度数分别为一和二。设有 \\(q\\) 个这样的单边分量。对 \\(T[S]\\) 的各分量分别计数，每个分量接出的边数至少等于其顶点数，只有上述 \\(q\\) 个分量各少一条。故\n\\[\n|S|-q\\le e(S,R)\\le |R|,\\qquad 2|S|-n\\le q.\n\\]\n\n每个计入 \\(q\\) 的分量都给出一条由叶子连到度二顶点的边，将该分量对应到此度二顶点所属的 \\(T[D_2]\\) 分量。每个 \\(T[D_2]\\) 分量都是一条路径，单点也算路径。若它有 \\(k\\) 个顶点，则从其中通向外部的边恰有 \\(2k-2(k-1)=2\\) 条。若两条边都通向叶子，这条路径及两片叶子构成一个没有边通向其余顶点的连通子图。由 \\(T\\) 连通，此时整棵树就是一条路径。\n\n因此，若 \\(T\\) 并非路径，每个度二分量至多对应一个计入 \\(q\\) 的单边分量，故 \\(q\\le c\\)，从而\n\\[\n|S|\\le \\lfloor(n+c)/2\\rfloor\\le \\lfloor n/2\\rfloor+\\lceil c/2\\rceil.\n\\]\n若 \\(T\\) 是路径，则 \\(c=1\\)，且只有两片叶子，故 \\(q\\le2\\)。这给出 \\(|S|\\le\\lfloor(n+2)/2\\rfloor=\\lfloor n/2\\rfloor+\\lceil c/2\\rceil\\)。两种情形均得到所需的更强界。\n\n最后，令 \\(k=\\lfloor n/2\\rfloor\\)，并将补图 \\(\\overline T\\) 的度数按非降序排列。最小的 \\(k\\) 项可逐一与最大的 \\(k\\) 项配对，每个小项均不超过对应的大项。其余度数非负，因此最小的 \\(k\\) 项之和至多为总度数的一半。由湮灭数的定义，\\(A(\\overline T)\\ge k\\)。代入上界即得 \\(\\gamma_t(T)\\le A(\\overline T)+\\lceil c/2\\rceil\\)。",
+            "gap": "需独立审查"
+          },
+          "review": {
+            "verdict": "sound",
+            "analysis": "草稿覆盖所有满足原题条件的树。它按树中的度数定义 D₂，以诱导子图 T[D₂] 的分量数为 c，并用命中全部开邻域刻画总支配集，因而也要求集合中的顶点有集合内的邻点。补图的湮灭数按原题的度序列定义处理。\n\n命中数引理的归纳完整。出现单元素成员时，最小命中数和最大两两不交成员数均恰好减少一。其余情形中，有边分量的叶子必在元素侧，删去只属于一个成员的该元素，既保留最小命中数，也保留成员之间的交集。两种操作均缩小关联图，保留森林性质和剩余成员的非空性。树的开邻域关联图确为两份互不相连的树副本，故引理适用，得到 γₜ(T)=|S|。草稿未依赖外部定理或有限搜索。\n\n开邻域两两不交保证每个顶点至多有一个 S 中的邻点，因此 T[S] 只含单点和单边分量。跨边计数给出 2|S|−n≤q，其中 q 恰计数由一个叶子和一个度二顶点组成的单边分量。每个度二分量恰有两条外接边，若两条边都通向叶子，连通性迫使整棵树为路径。因此非路径情形有 q≤c，路径情形有 c=1 且 q≤2，两种情形的取整均正确。最后，补图度序列中最小的 ⌊n/2⌋ 项之和不超过最大同样多项之和，故不超过总度数的一半，由此得到所需的湮灭数下界和原命题。",
+            "required_fix": "none"
+          },
+          "final_review": {
+            "verdict": "sound",
+            "analysis": "原题可拆成两个界。任意 n 阶图的最小 ⌊n/2⌋ 项度数之和至多为总度数的一半，所以 A(补图) ≥ ⌊n/2⌋。草稿写出了逐项配对，并沿正确方向用 A(补图) 放宽总支配数的上界。\n\n草稿完整证明了森林关联图上的最小命中数等于最大两两不交成员数。单元素成员分支中，删除含该元素的成员使两个参数各减一。元素叶分支中，删去只属于一个成员的元素既保留命中数，也保留成员之间的交集。树的开邻域关联图确实由两份互不相连的树副本组成，故该引理适用。\n\n对所选开邻域的索引集 S，每个顶点至多有一个 S 中的邻点，故跨边数至多为 n−|S|。从 S 一侧计数，只有端点度数为 1 和 2 的单边分量会比其顶点数少贡献一条跨边，故 2|S|−n≤q。每个度二分量恰有两条外接边，两条都通向叶子时，连通性迫使整棵树为路径。因此非路径情形有 q≤c，路径情形有 q≤2 且 c=1。最小规模 P₃ 也落在路径论证内。非路径情形的取整不等式对 n 和 c 的所有奇偶组合均成立。草稿由此覆盖了原命题的全部情形。",
+            "required_fix": "none"
+          }
+        }
+      ],
+      "accepted_round": 2
+    }
+  },
+  "independent_lean_recheck": {
+    "status": "verified_finite",
+    "cases": 920,
+    "orders": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "finite_scope": "逐一核对证书列出的树及上界见证。非同构枚举的完备性由 Python 图生成器提供",
+    "general_scope": "核验开邻域打包计数与补图度数预算。任意树的支配见证构造与分量对应仍是显式前提",
+    "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "a4e7dced18efaffb2633d0cdb53321b166a5209e2bcc836a408a6f091f946eb2",
+    "axioms": {
+      "Wowii343.generalBoundFromPacking": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Wowii343.lowestHalfFitsEdgeBudget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "trees_0_checked": [
+        "propext"
+      ],
+      "trees_1_checked": [
+        "propext"
+      ],
+      "trees_2_checked": [
+        "propext"
+      ],
+      "trees_3_checked": [
+        "propext"
+      ],
+      "trees_4_checked": [
+        "propext"
+      ],
+      "trees_5_checked": [
+        "propext"
+      ],
+      "trees_6_checked": [
+        "propext"
+      ],
+      "trees_7_checked": [
+        "propext"
+      ],
+      "trees_8_checked": [
+        "propext"
+      ],
+      "trees_9_checked": [
+        "propext"
+      ],
+      "trees_10_checked": [
+        "propext"
+      ],
+      "trees_11_checked": [
+        "propext"
+      ],
+      "trees_12_checked": [
+        "propext"
+      ],
+      "trees_13_checked": [
+        "propext"
+      ],
+      "trees_14_checked": [
+        "propext"
+      ],
+      "trees_15_checked": [
+        "propext"
+      ],
+      "trees_16_checked": [
+        "propext"
+      ],
+      "trees_17_checked": [
+        "propext"
+      ],
+      "trees_18_checked": [
+        "propext"
+      ],
+      "trees_19_checked": [
+        "propext"
+      ],
+      "trees_20_checked": [
+        "propext"
+      ],
+      "trees_21_checked": [
+        "propext"
+      ],
+      "trees_22_checked": [
+        "propext"
+      ],
+      "trees_23_checked": [
+        "propext"
+      ],
+      "trees_24_checked": [
+        "propext"
+      ],
+      "trees_25_checked": [
+        "propext"
+      ],
+      "trees_26_checked": [
+        "propext"
+      ],
+      "trees_27_checked": [
+        "propext"
+      ],
+      "trees_28_checked": [
+        "propext"
+      ],
+      "trees_29_checked": [
+        "propext"
+      ],
+      "trees_30_checked": [
+        "propext"
+      ],
+      "trees_31_checked": [
+        "propext"
+      ],
+      "trees_32_checked": [
+        "propext"
+      ],
+      "trees_33_checked": [
+        "propext"
+      ],
+      "trees_34_checked": [
+        "propext"
+      ],
+      "trees_35_checked": [
+        "propext"
+      ],
+      "trees_36_checked": [
+        "propext"
+      ],
+      "trees_37_checked": [
+        "propext"
+      ],
+      "trees_38_checked": [
+        "propext"
+      ],
+      "trees_39_checked": [
+        "propext"
+      ],
+      "trees_40_checked": [
+        "propext"
+      ],
+      "trees_41_checked": [
+        "propext"
+      ],
+      "trees_42_checked": [
+        "propext"
+      ],
+      "trees_43_checked": [
+        "propext"
+      ],
+      "trees_44_checked": [
+        "propext"
+      ],
+      "trees_45_checked": [
+        "propext"
+      ],
+      "trees_46_checked": [
+        "propext"
+      ],
+      "trees_47_checked": [
+        "propext"
+      ],
+      "trees_48_checked": [
+        "propext"
+      ],
+      "trees_49_checked": [
+        "propext"
+      ],
+      "trees_50_checked": [
+        "propext"
+      ],
+      "trees_51_checked": [
+        "propext"
+      ],
+      "trees_52_checked": [
+        "propext"
+      ],
+      "trees_53_checked": [
+        "propext"
+      ],
+      "trees_54_checked": [
+        "propext"
+      ],
+      "trees_55_checked": [
+        "propext"
+      ],
+      "trees_56_checked": [
+        "propext"
+      ],
+      "trees_57_checked": [
+        "propext"
+      ],
+      "trees_58_checked": [
+        "propext"
+      ],
+      "trees_59_checked": [
+        "propext"
+      ],
+      "trees_60_checked": [
+        "propext"
+      ],
+      "trees_61_checked": [
+        "propext"
+      ],
+      "trees_62_checked": [
+        "propext"
+      ],
+      "trees_63_checked": [
+        "propext"
+      ],
+      "trees_64_checked": [
+        "propext"
+      ],
+      "trees_65_checked": [
+        "propext"
+      ],
+      "trees_66_checked": [
+        "propext"
+      ],
+      "trees_67_checked": [
+        "propext"
+      ],
+      "trees_68_checked": [
+        "propext"
+      ],
+      "trees_69_checked": [
+        "propext"
+      ],
+      "trees_70_checked": [
+        "propext"
+      ],
+      "trees_71_checked": [
+        "propext"
+      ],
+      "trees_72_checked": [
+        "propext"
+      ],
+      "trees_73_checked": [
+        "propext"
+      ],
+      "trees_74_checked": [
+        "propext"
+      ],
+      "trees_75_checked": [
+        "propext"
+      ],
+      "trees_76_checked": [
+        "propext"
+      ]
+    },
+    "run": "proof-lean-recheck-packed-20261205-343",
+    "log_sha256": "8bcfd67c1d7d6836dd261a195d4d4b72deca768e092a84ef3c023b3e0b817d84"
+  }
+}

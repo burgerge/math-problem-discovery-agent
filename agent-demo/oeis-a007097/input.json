@@ -1,0 +1,20 @@
+{
+  "observation": {
+    "candidates": [
+      {
+        "id": "oeis:A007097:log-product-correction",
+        "title": "OEIS A007097 素数迭代对数乘积的下一阶修正",
+        "source": "OEIS A007097 的本地延伸问题",
+        "url": "https://oeis.org/A007097",
+        "statement": "令 a_0=1，a_n 为第 a_{n-1} 个素数。令 P_n=∏_{j=1}^n log a_j，t_n=log a_n，L_n=log t_n，R_n=P_n/a_n。证明存在 C>0，使 R_n=C L_n (1+1/(2t_n)-1/(t_n L_n)+O(L_n/t_n²))。所有对数均为自然对数，极限取 n→∞。原始 Ordowski 猜想和主项已由他人处理，此处只核验修正项与余项。",
+        "formal_statement": "There exists C>0 such that P_n/(C a_n log log a_n)=1+1/(2 log a_n)-1/(log a_n log log a_n)+O(log log a_n/(log a_n)^2).",
+        "definitions": {
+          "pi": "π(x) 计数不超过实数 x 的素数。序列恒满足 π(a_n)=a_{n-1}。",
+          "prime_counting": "可引用经典带误差项的素数定理及其系数展开：π(x)=x/log x + x/(log x)^2 + 2x/(log x)^3 + O(x/(log x)^4)。来源为 Axler, New Bounds for the Prime Counting Function, Introduction, https://math.colgate.edu/~integers/q22/q22.pdf"
+        },
+        "domains": ["number-theory"],
+        "attention": {"tier": "long-tail"}
+      }
+    ]
+  }
+}
