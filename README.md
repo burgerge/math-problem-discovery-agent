@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 This research agent searches public mathematics problem collections, checks for prior work, and uses Codex to attempt a proof or counterexample. For MathOverflow originals, the Lean mode checks that the formal statement matches the source, revises only the locked theorem's proof, and independently replays successful results with `leanchecker`.
 
-[Run the agent](agent-demo/README.md) · [Research results and replays](agent-demo/RESULTS.md)
+[Run the agent](agent-demo/README.md) · [Research portfolio](research-results/README.md) · [Agent runs and replays](agent-demo/RESULTS.md)
 
 ## Four-machine online makespan scheduling in Lean 4
 

@@ -1,5 +1,7 @@
 # 数学结果与复跑记录
 
+装箱、调度、公平分配及图论的其他成果见[数学研究成果](../research-results/README.md)。
+
 | 案例 | 结论 | 核验记录 |
 | --- | --- | --- |
 | MathOverflow 509200 | Agent 自主选题并证明指定三角递推的每个对角项都等于 OEIS A000311 对应项。 | [完整证明、Lean 重放与查新](autonomous-run-20261205/mo-509200/README.md) |

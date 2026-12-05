@@ -4,7 +4,7 @@
 
 Agent 从公开数学题库按领域和关注度分批找原题，在 GitHub、arXiv 等来源查新，由 Codex 决定尝试哪些通过查新的问题。MathOverflow 联网模式可以审阅完整原题的 Lean 表述、根据编译反馈修订证明体，并独立重放通过的证明或反例。
 
-[运行说明](agent-demo/README.md) · [数学结果与复跑记录](agent-demo/RESULTS.md)
+[运行说明](agent-demo/README.md) · [数学研究成果](research-results/README.md) · [Agent 运行与复跑](agent-demo/RESULTS.md)
 
 ## 四机确定性在线调度的 Lean 4 证明
 

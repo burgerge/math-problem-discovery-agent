@@ -1,6 +1,6 @@
 # 数学问题自动发现与求解 Agent
 
-[查看数学结果及复跑记录](RESULTS.md)
+[Agent 数学案例及复跑记录](RESULTS.md) · [数学研究成果](../research-results/README.md)
 
 ## 多领域取题与跨平台查新
 

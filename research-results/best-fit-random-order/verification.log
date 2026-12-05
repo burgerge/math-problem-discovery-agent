@@ -1,0 +1,4 @@
+论文基线 {"states":10751,"itemTypes":19,"minimumIntegerDrift":"3708469585298646","exactLowerBound":"2225081751179187600/1925100000000000000","approximateLowerBound":1.155826581049913}
+十一层构造 {"states":51199,"itemTypes":23,"minimumIntegerDrift":"4345166166168081","exactLowerBound":"2607099699700848600/2252367000000000000","approximateLowerBound":1.1574932946987986}
+十四层构造 {"states":507903,"itemTypes":29,"minimumIntegerDrift":"10307132873156247","exactLowerBound":"12368559447787496400/10670382000000000000","approximateLowerBound":1.159148702247726}
+十七层构造 {"states":4849663,"itemTypes":35,"minimumIntegerDrift":"11704083513240250","exactLowerBound":"14044900215888300000/12105582000000000000","approximateLowerBound":1.1602003287316793}
