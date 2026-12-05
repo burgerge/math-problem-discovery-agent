@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 
 import yaml
 
-from mathoverflow_catalog import MO_VIEWS, sample_mathoverflow
+from mathoverflow_catalog import mathoverflow_views, sample_mathoverflow
 from wowii_catalog import (
     CATALOG_BASE,
     DEGREE_TWO_TREE_RULE,
@@ -166,7 +166,7 @@ def sample_left(directory, domain, sampling, offset=0):
     }
 
 
-def collect_portfolio(directory, field=None, *, source=None):
+def collect_portfolio(directory, field=None, *, source=None, topical=False):
     requested = [field] if field else list(DOMAINS)
     with ThreadPoolExecutor(max_workers=5) as pool:
         catalogue = (
@@ -188,7 +188,7 @@ def collect_portfolio(directory, field=None, *, source=None):
         feeds.extend(
             pool.submit(sample_mathoverflow, directory, domain, view)
             for domain in requested
-            for view in MO_VIEWS
+            for view in mathoverflow_views(domain, topical=topical)
         )
         wowii = catalogue.result() if catalogue else None
         erdos_data, erdos_source = erdos.result() if erdos else (b"[]", None)
@@ -302,7 +302,7 @@ def next_pages(directory, observation):
     return True
 
 
-def shortlist(pool, field=None, tier=None, limit=4, visits=None):
+def shortlist(pool, field=None, tier=None, limit=4, visits=None, *, rank=None):
     candidates = [
         card
         for card in pool
@@ -310,9 +310,11 @@ def shortlist(pool, field=None, tier=None, limit=4, visits=None):
         and (field is None or field in card["domains"])
         and (tier is None or tier == card["attention"]["tier"])
     ]
+    rank = rank or {}
     candidates.sort(
         key=lambda x: (
             x["source"] != "wowii",
+            rank.get(x["id"], len(rank)),
             x["difficulty"] or 0,
             -x.get("mathoverflow", {}).get("revision_time", 0),
             x["id"],

@@ -5,9 +5,14 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from html import unescape
 import json
+import os
 import re
-from urllib.parse import urlencode
+import subprocess
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
+
+_github_token = None
+_public_repositories = set()
 
 CATALOG_BASE = "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/"
 BLAIR_ROOT = (
@@ -88,8 +93,59 @@ def parse_rule(entry):
     return None
 
 
-def capture(directory, filename, url, *, max_bytes=2_000_000):
+def use_github_login():
+    global _github_token
+    environment = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
+    try:
+        output = subprocess.run(
+            ["git", "credential", "fill"],
+            input="protocol=https\nhost=github.com\n\n",
+            env=environment,
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=12,
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError("读取已登录的 GitHub 凭据失败") from error
+    fields = dict(line.split("=", 1) for line in output.splitlines() if "=" in line)
+    if not fields.get("password"):
+        raise ValueError("Git 凭据管理器没有返回 GitHub 凭据")
+    _github_token = fields["password"]
+
+
+def github_logged_in():
+    return bool(_github_token)
+
+
+def public_request(url):
     request = Request(url, headers={"User-Agent": "WOWII-Research-Agent-Demo/1.0"})
+    parts = urlsplit(url)
+    if _github_token and parts.scheme == "https" and parts.netloc == "api.github.com":
+        if parts.path.startswith("/search/"):
+            query = parse_qs(parts.query).get("q", [""])[0]
+            if not query.endswith(" is:public"):
+                raise ValueError("认证 GitHub 查询缺少公开可见性限制")
+        elif parts.path.startswith("/repos/"):
+            owner, name, *_ = parts.path[7:].split("/")
+            repository = f"{owner}/{name}"
+            if repository not in _public_repositories:
+                meta = Request(f"https://api.github.com/repos/{repository}")
+                meta.add_unredirected_header("Authorization", f"Bearer {_github_token}")
+                with urlopen(meta, timeout=15) as response:
+                    value = json.loads(response.read(100_000))
+                if value.get("visibility") != "public" or value.get("private") is not False:
+                    raise PermissionError("引用仓库未确认公开")
+                _public_repositories.add(repository)
+        else:
+            raise ValueError("不支持的认证 GitHub API 入口")
+        request.add_unredirected_header("Authorization", f"Bearer {_github_token}")
+        request.add_header("Accept", "application/vnd.github+json")
+    return request
+
+
+def capture(directory, filename, url, *, max_bytes=2_000_000):
+    request = public_request(url)
     with urlopen(request, timeout=15) as response:
         raw = response.read(max_bytes + 1)
     if len(raw) > max_bytes:

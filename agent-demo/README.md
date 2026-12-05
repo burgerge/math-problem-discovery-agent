@@ -1,4 +1,4 @@
-# 公开题库研究 Agent
+# 数学问题自动发现与求解 Agent
 
 [查看数学结果及复跑记录](RESULTS.md)
 
@@ -25,7 +25,15 @@ python agent-demo/run_demo.py --discover --continue-from agent-demo/portfolio-ex
 
 **查新。** 逐条读取原帖正文、评论和回答。GitHub 另按题号查直接提交和 Gist，并读取固定版本的补丁或源码。原帖明确提及 OEIS 编号时，会在 Left to Solve 复查同编号条目和对应猜想。对于已在原帖给出完整论证、只征求参考文献或只提供研究方向的帖子，保存相应判定后继续查下一题。已归档的 488560 从候选池排除，并保留其来源为早期批量运行结束后的补选。 [GitHub 提交搜索 API](https://docs.github.com/en/rest/search/search#search-commits) · [488560 归档](mo-488560/README.md)
 
-**求解。** Codex 在本批通过查新的原题中选题，尝试完整证明或反例。初审或终审发现缺口时，下一轮将具体缺口写入修订输入。未闭合的题保留每轮记录，流程继续找题。两次独立模型审阅都接受时，记录为 `model_review_passed`。MathOverflow 自动路径目前核验到独立模型审阅，内核通过的定理有各自可复跑的 Lean 档案。
+**求解。** Codex 在本批通过查新的原题中选题，尝试完整证明或反例。初审或终审发现缺口时，下一轮将具体缺口写入修订输入。未闭合的题保留每轮记录，流程继续找题。两次独立模型审阅都接受时，记录为 `model_review_passed`。启用 Lean 后，另一独立会话对照原题全文与 Lean 命题。审阅通过后锁定目标，失败时只修改证明体，并用真实编译诊断反馈。通过严格构建、公理检查、独立签名复核及 `leanchecker` 重放才记为 `kernel_verified_general`。若未通过，继续尝试本批和后续候选。
+
+```sh
+python agent-demo/run_demo.py --discover --source mathoverflow --github-auth --batch-size 4 --max-batches 28 --proof-rounds 3 --lean /path/to/lean --lean-project /path/to/formal-conjectures --lean-repair 3 --model gpt-6.2-sol --out agent-demo/runs/autonomous-lean
+```
+
+Lean 模式增加二项式、组合恒等式、数列、模运算、多项式、泛函方程等专题页，先在各领域和关注度抽取题面，再让 Codex 排序。排序影响同层先后；分批仍按领域和关注度轮换。全程无需输入目标题号。联网运行的目录内容与查新结果会随时间更新。
+
+可用 `--github-auth` 让 Git 凭据管理器提供已有 GitHub 登录，缓解匿名限流。认证请求限制为公开搜索和已确认公开的仓库。不加此选项时走匿名查询。MathOverflow 原题明确标出了数学 Stack Exchange 转帖时，也会读取转帖的回答与评论。
 
 通过查新的可计算候选由 Codex 选题，执行器求解并独立复算证书，核验完成即停止。若题库扫完时只有通过查新但未接计算器的候选，保存一次数学尝试及独立模型复核。可以用 `--batch-size` 调整每批题数，用 `--max-batches` 设置本轮上限。下次通过 `--continue-from <旧运行目录>/run.json` 沿用已有同题、局部覆盖及归约的结论。查新未完成或尚无决定的题仍可重试。执行器保留 `run.json`、同目录下的 `sources/` 和生成的证书。
 
@@ -73,7 +81,9 @@ python agent-demo/full_lean343.py --lean /path/to/lean --lean-project /path/to/f
 
 Windows 上将 `/path/to/lean` 换成 `lean.exe` 的实际路径。证明复跑在 PATH 上寻找 Lean，也可以显式传入路径。使用 Lean 4.33.1 和已构建的 Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`，其 Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`。如果还没有依赖缓存，可在 Formal Conjectures 仓库中运行 `lake exe cache get`，再用 `lake build +FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber +FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination` 构建所需数学定义。 [Formal Conjectures 固定版本](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
 
-第一条命令盲跑自然语言证明，再启用一般定理的 Lean 反馈循环。第二条独立复验已归档的 Lean 源码，无需模型。第三条只测试 Lean 反馈循环。在线 `--discover --lean ... --lean-project ...` 选择支持一般证明内核核验的候选，目前接入第 343 题。若需要独立复跑早期有限证书，可执行 `python agent-demo/lean_check.py agent-demo/runs/batch-20261205-343 --lean /path/to/lean`。
+第一条命令盲跑自然语言证明，再启用一般定理的 Lean 反馈循环。第二条独立复验已归档的 Lean 源码，无需模型。第三条只测试 Lean 反馈循环。在线 `--discover --lean ... --lean-project ...` 另支持 MathOverflow 原题的一般证明或反例。用
+`python agent-demo/open_lean.py <档案目录> --lean /path/to/lean --lean-project /path/to/formal-conjectures`
+可离线重放含 `ProblemProof.lean` 和 `open-lean.json` 的成功运行。若需要独立复跑早期有限证书，可执行 `python agent-demo/lean_check.py agent-demo/runs/batch-20261205-343 --lean /path/to/lean`。
 
 - `proof-loop.json` 保存每轮草稿、缺口、修订和终审。两次独立模型审阅通过时标记为 `model_review_passed`。
 - `lean-general/` 形式化整个一般命题。最深点贪心证明全支配集与开邻域打包的基数关系。沿度二顶点的唯一子邻点，证明同分量通向同一终点，并将例外叶子注入度二诱导子图的连通分量。无分支时由握手定理直接约束例外叶子数。

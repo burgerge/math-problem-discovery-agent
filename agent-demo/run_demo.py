@@ -157,6 +157,11 @@ def main():
     discovery.add_argument("--proof-replay", type=Path, help="只读原题快照与证书，盲跑一般证明")
     parser.add_argument("--field", help="限制跨平台取题的领域，如 number-theory")
     parser.add_argument("--source", choices=("mathoverflow",), help="只从指定公开题库取题")
+    parser.add_argument(
+        "--github-auth",
+        action="store_true",
+        help="使用 Git 已保存的 GitHub 登录读取公开查询，缓解匿名限流",
+    )
     parser.add_argument("--attention", help="筛选关注度，如 high 或 long-tail")
     parser.add_argument("--continue-from", type=Path, help="沿用旧 run.json 已判定的查新结果")
     parser.add_argument("--batch-size", type=int, help="每批查新题数，默认 4")
@@ -199,6 +204,7 @@ def main():
         args.continue_from,
         args.batch_size,
         args.max_batches,
+        True if args.github_auth else None,
     )
     if any(value is not None for value in discovery_options) and not args.discover:
         parser.error("分层、批量和续查选项需要 --discover")
@@ -212,14 +218,19 @@ def main():
             parser.error("关注度可选：" + ", ".join(ATTENTIONS))
         if args.source == "mathoverflow" and args.attention == "unmeasured":
             parser.error("MathOverflow 题目已有关注度数据，请用 high、active 或 long-tail")
-        if args.source == "mathoverflow" and args.lean:
-            parser.error("MathOverflow 自动运行目前支持模型复审。已有 Lean 档案可单独重检")
         if args.batch_size is not None and not 1 <= args.batch_size <= 8:
             parser.error("每批题数必须在 1 至 8 道之间")
         if args.max_batches is not None and args.max_batches < 1:
             parser.error("批次数上限必须是正整数")
         if args.continue_from is not None and not args.continue_from.is_file():
             parser.error("续查需要现有的 run.json 文件")
+        if args.github_auth:
+            from wowii_catalog import use_github_login
+
+            try:
+                use_github_login()
+            except ValueError as error:
+                parser.error(str(error))
     output = args.out.resolve()
     try:
         output.mkdir(parents=True, exist_ok=False)
@@ -227,9 +238,10 @@ def main():
         parser.error(f"输出需要一个可创建的新目录：{error}")
     lean = args.lean.resolve() if args.lean else None
     proof_rounds = args.proof_rounds or 4
-    general_check = None
+    general_check = open_check = None
     if lean is not None:
         from full_lean343 import verify_general
+        from open_lean import verify_open
 
         general_check = partial(
             verify_general,
@@ -237,6 +249,13 @@ def main():
             project=args.lean_project.resolve(),
             model=args.model,
             repair_rounds=args.lean_repair or 0,
+        )
+        open_check = partial(
+            verify_open,
+            lean=lean,
+            project=args.lean_project.resolve(),
+            drafts=proof_rounds,
+            repair_rounds=args.lean_repair or 3,
         )
     if args.proof_replay:
         from portfolio_run import run_proof_replay
@@ -263,6 +282,7 @@ def main():
             proof_rounds=proof_rounds,
             lean=lean,
             general_check=general_check,
+            open_check=open_check,
         )
     if args.wowii_only:
         from discover import run_discovery

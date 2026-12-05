@@ -1,6 +1,12 @@
-# Four-Machine Online Makespan Scheduling in Lean 4 — A Deterministic Competitive-Ratio Lower Bound of 1.732539
+# Math Problem Discovery Agent
 
 English · [简体中文](README.zh-CN.md)
+
+This research agent searches public mathematics problem collections, checks for prior work, and uses Codex to attempt a proof or counterexample. For MathOverflow originals, the Lean mode checks that the formal statement matches the source, revises only the locked theorem's proof, and independently replays successful results with `leanchecker`.
+
+[Run the agent](agent-demo/README.md) · [Research results and replays](agent-demo/RESULTS.md)
+
+## Four-machine online makespan scheduling in Lean 4
 
 张晨阳 · 28 November 2026
 
@@ -22,10 +28,6 @@ Jobs have positive integer processing times and arrive one at a time. The algori
 | Compact integer certificate | 235001 / 135641 | 279,677 |
 
 Independent replay of the strongest certificate checks 1,911 symmetry-reduced states and 44,555 states with labelled machines. The search experiments compare early branching with reoptimizing a common prefix. [Controlled comparisons](README.zh-CN.md#提前分支的效果) · [Search code](model/branch_search.py)
-
-## Codex Agent 演示
-
-从 MathOverflow、Left to Solve 和 WOWII 按领域和关注度分批找原题，跨 GitHub、arXiv 等平台查新，再由 Codex 选题、尝试求解并复审。仓库同时保留四机证书与此前的数学结果。 [运行入口](agent-demo/README.md) · [数学结果与核验索引](agent-demo/RESULTS.md)
 
 ## Verification
 

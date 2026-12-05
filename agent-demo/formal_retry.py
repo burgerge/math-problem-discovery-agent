@@ -14,7 +14,8 @@ BEGIN = "  -- AGENT_PROOF_BEGIN"
 END = "  -- AGENT_PROOF_END"
 FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|native_decide|run_tac|run_cmd|elab|unsafe|extern|implemented_by|"
-    r"set_option|macro|command|include|omit|syntax|declaration|eval|IO|Lean|axiom)\b"
+    r"set_option|macro|command|include|omit|syntax|declaration|eval|IO|Lean|axiom|"
+    r"run_elab|run_meta|theorem|import|declare_syntax_cat)\b"
 )
 
 

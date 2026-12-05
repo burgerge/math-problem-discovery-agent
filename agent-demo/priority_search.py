@@ -15,7 +15,7 @@ from agent_runtime import call_codex, read_json, write_json
 from github_priority import mathoverflow_commits, mathoverflow_gists, repository_lookup
 from mathoverflow_catalog import api_url, discussion_lookup
 from research_pool import LEFT_TO_SOLVE, WOWII_ALIAS
-from wowii_catalog import CROSSREF, PALOMAR, TREE_RULES, capture, plain
+from wowii_catalog import CROSSREF, PALOMAR, TREE_RULES, capture, github_logged_in, plain
 
 ARXIV = "https://export.arxiv.org/api/query"
 GITHUB = "https://api.github.com/search/issues"
@@ -141,7 +141,7 @@ def source_queries(card, topics=()):
             full=1,
         )
     queries = {
-        "github": query_url(GITHUB, q=github_query, per_page=6),
+        "github": query_url(GITHUB, q=github_query + " is:public", per_page=6),
         "arxiv": query_url(ARXIV, search_query=arxiv_query, max_results=8),
         "left_to_solve": platform,
         "palomar": query_url(PALOMAR, q=identity),
@@ -162,6 +162,20 @@ def source_queries(card, topics=()):
             queries[f"mathoverflow_{kind}"] = api_url(
                 f"questions/{number}/{kind}", pagesize=50, sort="votes", order="desc"
             )
+        original = re.match(
+            r"(?is).{0,300}?(?:cross[- ]?post|twin|posted earlier|originally posted)"
+            r".{0,200}?https?://math\.stackexchange\.com/(?:q|questions)/(\d+)(?:[/\s?\]]|$)",
+            card["statement"],
+        )
+        if original:
+            for kind in ("answers", "comments"):
+                queries[f"mathoverflow_crosspost_{kind}"] = api_url(
+                    f"questions/{original[1]}/{kind}",
+                    site="math",
+                    pagesize=50,
+                    sort="votes",
+                    order="desc",
+                )
         accessions = sorted(set(re.findall(r"\bA\d{6}\b", card["title"] + " " + card["statement"])))
         for accession in accessions[:3]:
             queries[f"left_to_solve_alias_{accession.lower()}"] = query_url(
@@ -303,13 +317,14 @@ def lookup(directory, card, platform, url, index):
 
 def check_interval():
     next_at = 0.0
+    interval = 2.2 if github_logged_in() else REQUEST_INTERVAL
 
     def wait():
         nonlocal next_at
         pause = next_at - monotonic()
         if pause > 0:
             sleep(pause)
-        next_at = monotonic() + REQUEST_INTERVAL
+        next_at = monotonic() + interval
 
     return wait
 

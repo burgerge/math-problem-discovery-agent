@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 import json
 from threading import Lock
 from time import monotonic, sleep
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from wowii_catalog import capture
 
@@ -22,7 +22,27 @@ MO_TAGS = {
     "optimization": "optimization",
 }
 MO_VIEWS = {"famous": "votes", "active": "activity", "recent": "creation"}
+TOPICAL_TAGS = {
+    "combinatorics": (
+        "binomial-coefficients",
+        "combinatorial-identities",
+        "recurrences",
+        "partition-theory",
+    ),
+    "number-theory": ("integer-sequences", "modular-arithmetic"),
+    "algebra-geometry": ("polynomials", "abstract-algebra"),
+    "analysis": ("inequalities", "functional-equations"),
+}
 PAGE_SIZE = 8
+TOPICAL_PAGE_SIZE = 40
+
+
+def mathoverflow_views(domain, topical=False):
+    yield from MO_VIEWS
+    if topical:
+        yield from ("tag-" + tag for tag in TOPICAL_TAGS.get(domain, ()))
+
+
 _lock = Lock()
 _backoff_until = 0.0
 
@@ -123,13 +143,14 @@ def normalize_question(row, domain):
 
 
 def sample_mathoverflow(directory, domain, sampling, page_number=1):
+    topical = sampling.startswith("tag-")
     url = api_url(
         "questions/no-answers",
-        tagged=MO_TAGS[domain],
-        sort=MO_VIEWS[sampling],
+        tagged=sampling[4:] if topical else MO_TAGS[domain],
+        sort="creation" if topical else MO_VIEWS[sampling],
         order="desc",
         page=page_number,
-        pagesize=PAGE_SIZE,
+        pagesize=TOPICAL_PAGE_SIZE if topical else PAGE_SIZE,
     )
     page = {"provider": "mathoverflow", "domain": domain, "sample": sampling, "page": page_number}
     try:
@@ -147,8 +168,11 @@ def discussion_lookup(directory, card, kind, url, index):
     try:
         data, meta = load_api(directory, f"coverage-{index}-{kind}.json", url)
         hits = []
+        site = parse_qs(urlsplit(url).query).get("site", ["mathoverflow"])[0]
+        host = "math.stackexchange.com" if site == "math" else "mathoverflow.net"
+        label = "数学 Stack Exchange 转帖" if site == "math" else "MathOverflow 原题"
         for entry in data["items"]:
-            is_answer = kind == "mathoverflow_answers"
+            is_answer = urlsplit(url).path.endswith("/answers")
             marker = (
                 f"a/{entry['answer_id']}"
                 if is_answer
@@ -157,8 +181,8 @@ def discussion_lookup(directory, card, kind, url, index):
             body, references = unpack_body(entry["body"])
             hits.append(
                 {
-                    "title": "MathOverflow 原题回答" if is_answer else "MathOverflow 原题评论",
-                    "url": f"https://mathoverflow.net/{marker}",
+                    "title": label + ("回答" if is_answer else "评论"),
+                    "url": f"https://{host}/{marker}",
                     "summary": body[:2400],
                     "references": references[:12],
                     "artifact": "source_discussion",

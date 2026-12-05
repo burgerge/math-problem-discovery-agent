@@ -40,7 +40,9 @@ def repository_query(card, identity):
     return (
         SEARCH
         + "?"
-        + urlencode({"q": query + " in:name,description,readme", "per_page": TOP_REPOSITORIES})
+        + urlencode(
+            {"q": query + " in:name,description,readme is:public", "per_page": TOP_REPOSITORIES}
+        )
     )
 
 
@@ -66,7 +68,7 @@ def matcher(card, identity):
 def mathoverflow_commits(directory, card, index):
     """查直接提交的原题结果，并保存优先命中的补丁正文。"""
     number = card["id"].split(":", 1)[1]
-    query = f'"mo-{number}" OR "MO {number}" OR "MathOverflow {number}"'
+    query = f'"mo-{number}" OR "MO {number}" OR "MathOverflow {number}" is:public'
     url = API + "/search/commits?" + urlencode({"q": query, "per_page": 8})
     result = {"platform": "github_commits", "url": url}
     try:
@@ -77,6 +79,8 @@ def mathoverflow_commits(directory, card, index):
         incomplete = data["incomplete_results"]
         for entry in data["items"]:
             sha = entry["sha"]
+            if entry["repository"].get("private"):
+                continue
             repo = entry["repository"]["full_name"]
             message = entry["commit"]["message"]
             if not SHA.fullmatch(sha) or not re.fullmatch(NAME, repo):
@@ -314,6 +318,7 @@ def repository_lookup(directory, card, identity, index):
         queue = deque(
             (row["full_name"], row["default_branch"], 0)
             for row in search["items"][:TOP_REPOSITORIES]
+            if not row.get("private")
         )
     except LOOKUP_ERRORS as error:
         return {**report, "status": "failed", "errors": errors or [{"error": str(error)}]}
