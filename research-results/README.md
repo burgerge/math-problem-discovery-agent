@@ -18,6 +18,7 @@
 
 | 题目 | 已建立的结论 | 证明与核验 |
 | --- | --- | --- |
+| Gowers–Long 二递增序列 · 宽度五 | 渐近精确常数是 $24/11$。所有 $n\ge2$ 满足 $F(5,n,n)=\lfloor24n/11\rfloor$，任意矩形有 $F(5,b,c)\le\lfloor12(b+c)/11\rfloor$。 | [证明与出处](https://github.com/burgerge/gowers-long-width-five-lean/blob/9bf5460b47c2b60087c1bbf3114ad9164d9148c8/docs/PROOF.md) · [Lean 主定理](https://github.com/burgerge/gowers-long-width-five-lean/blob/9bf5460b47c2b60087c1bbf3114ad9164d9148c8/WidthFiveTheorem.lean) · [内核和公理日志](https://github.com/burgerge/gowers-long-width-five-lean/blob/9bf5460b47c2b60087c1bbf3114ad9164d9148c8/docs/kernel-audit.log) · [引用](gowers-long-width-five/README.md) |
 | Graffiti WOWII 255、256 | 最小反例阶数分别为 $11$ 和 $14$，最大普适系数均为 $1$。256 在连通二分图中也有尖锐族。 | [Lean 档案、署名和复跑](https://github.com/burgerge/wowii255-total-domination/blob/691eb10878a6d3dca25099797b670097245ad472/README.zh-CN.md) · [核验脚本](https://github.com/burgerge/wowii255-total-domination/blob/691eb10878a6d3dca25099797b670097245ad472/Verify.ps1) |
 | WOWII 310、343 | 310 的广度优先树推导和有限复算，以及 343 的一般定理和 Lean 独立重放，均有同题在先公开成果。 | [310 推导与证据](../agent-demo/discovery-310-review.md) · [343 一般证明](../agent-demo/wowii-343-proof.md) · [343 Lean 核验](../agent-demo/proof-general-example.json) |
 | 诱导匹配 H2 | 对最大度至少为 $2$ 的图，H2 的分数上界与去掉两项结构额外条件后的上界等价，使用相同的加性常数。推广到所有有限图时取 $\max(C,3/8)$。 | [论证、Lean 适用范围和复跑](https://github.com/burgerge/induced-matching-h2-amplification/blob/f56100eb51cbc0fdfc22025f1670f4d200dad1e3/README.zh-CN.md) · [归约源码](https://github.com/burgerge/induced-matching-h2-amplification/blob/f56100eb51cbc0fdfc22025f1670f4d200dad1e3/Amplification.lean) |
